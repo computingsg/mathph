@@ -18,7 +18,7 @@ const t02 = {
   img: { src: 'img/p6/t02-banner.webp', alt: 'Three excited kids watch a long curving line of colorful dominoes topple across a classroom floor' },
   explore: {
     setup: 'It is Math Week. Ma\'am Santos pins a speed challenge on the class bulletin board: work out ' + F(1, '1 × 2') + ' + ' + F(1, '2 × 3') + ' + ' + F(1, '3 × 4') + ' + … + ' + F(1, '9 × 10') + ' without a calculator.',
-    img: { src: 'img/p6/t02-explore.webp', alt: 'Migo, Amina, Kidlat and Tala look up at a challenge sheet pinned on the class bulletin board while their teacher, Ma\'am Santos, in an orange sari, smiles beside it' },
+    img: { src: 'img/p6/t02-explore.webp', alt: 'Migo, Amina, Kidlat and Tala look up at a challenge sheet pinned on the class bulletin board while their teacher, Ma\'am Santos, in a Filipiniana blouse, smiles beside it' },
     steps: [
       { who: 'weiming', mood: 'think', text: 'Nine fractions with different denominators? Finding a common denominator will take forever!' },
       { who: 'leo', mood: 'think', text: 'Look closely at one piece. ' + F(1, '2 × 3') + ' = ' + F(1, 6) + '. Now try ' + F(1, 2) + ' − ' + F(1, 3) + ' = ' + F(3, 6) + ' − ' + F(2, 6) + ' = ' + F(1, 6) + '. The same! When the two numbers below differ by 1, ' + F(1, 'n × (n + 1)') + ' = ' + F(1, 'n') + ' − ' + F(1, 'n + 1') + '.' },

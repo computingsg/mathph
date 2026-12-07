@@ -504,6 +504,7 @@ const L2 = {
   title: 'Beautiful Tessellations',
   intro: 'Look down at the floor of a carinderia, a condo lobby or an old bahay na bato in Vigan. The tiles fit together perfectly, with no gaps! What is the secret? It\'s all about angles.',
   skills: ['Tiling patterns', 'Angles at a point', 'Real life'],
+  img: { src: 'img/p4/l2-banner.webp', alt: 'Colorful patterned Machuca tiles on the floor of an old ancestral house in Vigan, with capiz-shell windows and carved wooden furniture' },
   art: L2banner,
   explore: {
     setup: 'On a school trip to Vigan, Amina visits an old ancestral house with beautiful patterned <b>Machuca tiles</b>. Back home, she notices that the ground-floor lobby of her apartment building has <b>hexagon</b> tiles.',

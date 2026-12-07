@@ -179,11 +179,11 @@ const t03 = {
   title: 'Proper Fractions, Improper Fractions and Mixed Numbers',
   intro: 'At the bibingka stall near the church, every bibingka is cut into equal pieces. What happens when you eat <i>more</i> than one whole bibingka? Meet improper fractions and mixed numbers!',
   skills: ['Fractions', 'Mixed numbers', 'Converting'],
-  img: { src: 'img/p4/t03-banner.webp', alt: 'A cook at a food stall cooking round flat cakes on a hot griddle, with plates ready to serve' },
+  img: { src: 'img/p4/t03-banner.webp', alt: 'A vendor cooking bibingka in clay pots over hot coals at a stall outside a church at dawn in the Christmas season' },
   art: prataArt,
   explore: {
     setup: 'In the Christmas season, Mang Ramon at the bibingka stall cuts every bibingka into <b>4 equal pieces</b>. Each piece is [[f:1/4]] of a bibingka.',
-    img: { src: 'img/p4/t03-explore.webp', alt: 'Amina and Migo at a food stall table with round cakes cut into quarters' },
+    img: { src: 'img/p4/t03-explore.webp', alt: 'Amina and Migo at a bibingka stall table with round bibingka cut into quarters' },
     svgArt: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff4dd"/>
       <rect x="0" y="0" width="340" height="60" rx="20" fill="#ffd8a8"/><path d="M0 40 h340" stroke="#ff6b5b" stroke-width="10" stroke-dasharray="26 14"/>
       ${kid('aisyah', { x: 85, y: 110, s: .9, pose: 'wave' })}${kid('weiming', { x: 255, y: 110, s: .9, pose: 'cheer' })}
@@ -257,11 +257,11 @@ const t04 = {
   title: 'Using Letters to Stand for Numbers',
   intro: 'What if you don\'t know a number yet? Give it a letter! Letters let us write rules that work for <i>any</i> number.',
   skills: ['Patterns', 'Expressions', 'Substitution'],
-  img: { src: 'img/p4/t04-banner.webp', alt: 'A friendly man at a breakfast counter serving bread with soft-boiled eggs and coffee' },
+  img: { src: 'img/p4/t04-banner.webp', alt: 'A friendly baker at a panaderya counter handing over a paper bag of pandesal' },
   art: toastArt,
   explore: {
     setup: 'At the panaderya near Tala\'s house in Cebu City, one pandesal costs <b>₱4</b>.',
-    img: { src: 'img/p4/t04-explore.webp', alt: 'Tala at a breakfast table thinking, with bread, eggs and coffee in front of her' },
+    img: { src: 'img/p4/t04-explore.webp', alt: 'Tala at the panaderya counter thinking, with trays of pandesal in front of her' },
     art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#eafaf0"/>
       <rect x="40" y="18" width="260" height="56" rx="12" fill="#fff" stroke="${A.ink}" stroke-width="3"/>
       <text x="170" y="44" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="18" fill="#0f9d94">PANADERYA</text>

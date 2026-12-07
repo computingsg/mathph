@@ -478,7 +478,7 @@ const t07 = {
   skills: ['Friendly pairs', 'Distributive law', 'Rounding and adjusting'],
   img: { src: 'img/p5/t07-banner.webp', alt: 'A boy racing a calculator in mental sums at a school math fair while classmates cheer' },
   explore: {
-    img: { src: 'img/p5/t07-explore.webp', alt: 'Two learners buying food at a busy food court stall' },
+    img: { src: 'img/p5/t07-explore.webp', alt: 'Tala and Amina at a carinderia counter while the cook ladles lugaw into bowls' },
     setup: 'At a carinderia in Batangas, Aling Rosa buys <b>8</b> bowls of lugaw at <b>₱42.50</b> each for her family, and Mang Jun buys <b>2</b> more at the same price for his. Tala and Amina try to find the total in their heads.',
     steps: [
       { who: 'chloe', mood: 'think', text: '8 × 42.50 = … and then 2 × 42.50 = … and then add them. That\'s a lot of steps!' },
@@ -633,7 +633,7 @@ const S1 = {
   title: 'Math Story: Climbing the Condo Stairs',
   intro: 'Migo climbs the stairs up from the ground floor of his apartment building in Quezon City every day, taking one or two steps at a time. How many different ways can he do it? The answer hides one of the most famous number patterns in the world!',
   skills: ['Patterns', 'Counting ways', 'Fibonacci numbers'],
-  img: { src: 'img/p5/s1-banner.webp', alt: 'Learners and their teacher admiring the spiral pattern of a giant sunflower and pine cones in a glass-house garden' },
+  img: { src: 'img/p5/s1-banner.webp', alt: 'Learners and their teacher admiring the spiral pattern of a giant sunflower and pine cones in a flower garden in Baguio' },
   explore: {
     img: { src: 'img/p5/s1-explore.webp', alt: 'A boy climbing the stairs of an apartment building one or two steps at a time while a friend counts from the landing' },
     setup: 'The elevator in Building 128 is under repair, so Migo walks up. Each time, he climbs either <b>1 step</b> or <b>2 steps</b>. Amina wonders: "How many different ways can you climb a flight of <b>10 steps</b>?"',

@@ -49,10 +49,10 @@ const t16 = {
   title: 'Number Patterns',
   intro: 'In a number pattern, look at how each number <b>changes</b> to the next one. Does it go up by the same amount each time? Down? Does the jump get bigger? Write the jumps between the numbers, and the rule will pop out.',
   skills: ['Find the jump', 'Jumps that grow', 'Two patterns mixed together'],
-  img: { src: 'img/p1/t16-banner.webp', alt: 'A row of colorful old shophouses with shuttered windows, like those in Binondo, Manila. People walk past along the covered sidewalk.' },
+  img: { src: 'img/p1/t16-banner.webp', alt: 'A row of old houses with capiz-shell windows and wooden balconies in Binondo, Manila. Families walk past and a kalesa rolls by.' },
   explore: {
     setup: 'Kidlat walks along a row of old shophouses in Binondo, Manila. The door numbers on his side go <b>1, 4, 7, 10, …</b> What is the number on the <b>next</b> door?',
-    img: { src: 'img/p1/t16-explore.webp', alt: 'Kidlat walks along the patterned tiles in front of a row of shophouses with carved doors.' },
+    img: { src: 'img/p1/t16-explore.webp', alt: 'Kidlat walks along the sidewalk past old houses with big carved wooden doors in Binondo.' },
     art: () => svg('0 0 330 70', [1, 4, 7, 10].map((n, i) => `<rect x="${10 + i * 64}" y="12" width="48" height="40" rx="6" fill="#fff" stroke="${INK}" stroke-width="2"/>` + T(34 + i * 64, 40, n, { size: 20, font: 'Baloo 2, sans-serif' })).join('') + `<rect x="266" y="12" width="48" height="40" rx="6" fill="#fff4d1" stroke="#ff6b5b" stroke-width="2" stroke-dasharray="5 4"/>` + T(290, 40, '?', { size: 20, fill: '#ff6b5b' }), 'Door numbers 1, 4, 7, 10 and a missing next number', 'style="max-width:340px"'),
     steps: [
       { who: 'arjun', mood: 'think', text: '1, 4, 7, 10… they skip some numbers.' },

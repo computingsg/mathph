@@ -152,7 +152,7 @@ const t09 = {
   title: 'Planning Time Wisely',
   intro: 'Why stand around waiting? Smart planners do jobs at the same time, keep the pan full and let the quickest person go first. Let\'s save some minutes!',
   skills: ['Timelines', 'Overlapping jobs', 'Best order'],
-  img: { src: 'img/p4/t09-banner.webp', alt: 'A kitchen in a condo unit in the morning with a kettle, a toaster, a jar of coco jam and mugs of Milo' },
+  img: { src: 'img/p4/t09-banner.webp', alt: 'A family kitchen in a condo unit in Cebu City in the morning with a kettle, a toaster, a jar of coco jam, pandesal and mugs of chocolate drink' },
   art: () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#fff4dd"/>
     <rect x="0" y="0" width="360" height="60" rx="20" fill="#ffe1b0"/>
     ${clock(44, 32, 22, 20)}
@@ -164,7 +164,7 @@ const t09 = {
     <text x="282" y="176" text-anchor="middle" ${NF} font-size="15" fill="${INK}">boils by itself</text>`, 'A frying pan with two hotcakes on a stove, a boiling kettle and a clock'),
   explore: {
     setup: 'It is Saturday morning. Tala wants to make Milo and toast with coco jam for her family <b>as quickly as possible</b>. She has 6 jobs to do.',
-    img: { src: 'img/p4/t09-explore.webp', alt: 'Tala making Milo and toast with coco jam in her family kitchen in Cebu City in the morning' },
+    img: { src: 'img/p4/t09-explore.webp', alt: 'Tala spreading coco jam on toast in her family kitchen in Cebu City in the morning while the kettle heats' },
     svgArt: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#eaf6ff"/>
       <rect x="0" y="0" width="340" height="150" rx="20" fill="#dff0ff"/>
       <rect x="226" y="24" width="90" height="70" rx="8" fill="#fff" ${S}/><path d="M271 24 v70 M226 59 h90" stroke="${INK}" stroke-width="3"/>

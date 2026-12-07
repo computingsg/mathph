@@ -145,16 +145,18 @@ function renderIndex() {
 
 // Level home heroes. img: an AI scene (P1 and P2 scenes showed the old lion mascot, so they use the SVG scene instead).
 const HEROES = {
-  p1: { h: ["Hello, I'm ", 'Tarsi!'], p: 'Grade 1 is here! Tarsi the tarsier brings tens and ones, balances and races, shapes and patterns, counting puzzles and more, all set around the Philippines.' },
-  p2: { h: ["Let's think with ", 'Tarsi!'], p: 'Grade 2 is here! Tarsi the tarsier brings odd and even numbers, magic squares, cube puzzles, tree-planting problems, bar models and more, all set around the Philippines.' },
+  p1: { h: ["Hello, I'm ", 'Tarsi!'], p: 'Grade 1 is here! Tarsi the tarsier brings tens and ones, balances and races, shapes and patterns, counting puzzles and more, all set around the Philippines.',
+    img: { src: 'img/p1/hero.webp', h: 675, alt: 'Amina, Migo, Kidlat and Tala sorting pebbles, seeds and leaves into groups on a woven mat in front of the Chocolate Hills in Bohol' } },
+  p2: { h: ["Let's think with ", 'Tarsi!'], p: 'Grade 2 is here! Tarsi the tarsier brings odd and even numbers, magic squares, cube puzzles, tree-planting problems, bar models and more, all set around the Philippines.',
+    img: { src: 'img/p2/hero.webp', h: 675, alt: 'Amina, Migo, Kidlat and Tala packing candies and pandesal into paper bags at a sari-sari store while a jeepney waits nearby' } },
   p3: { h: ['Puzzle time with ', 'Tarsi!'], p: 'Grade 3 is here! Tarsi the tarsier brings clever ways to add and multiply, magic number shapes, catch-up races, counting tricks and more, all set around the Philippines.',
-    img: { src: 'img/p3/hero.webp', h: 676, alt: 'Four learners in school uniform playing hopscotch on a grid of colored shapes in a park beside apartment buildings' } },
+    img: { src: 'img/p3/hero.webp', h: 675, alt: 'Amina, Migo, Kidlat and Tala measuring and sketching the Banaue rice terraces from a stone path' } },
   p4: { h: ['Think like a ', 'math detective!'], p: 'Join Tarsi the tarsier and friends for Grade 4 puzzles set around the Philippines: the sari-sari store, the jeepney, the night market and more.',
-    img: { src: 'img/p4/hero.webp', h: 675, alt: 'Migo, Amina, Kidlat and Tala solving math puzzles together at a picnic table under a tree near apartment buildings' } },
+    img: { src: 'img/p4/hero.webp', h: 675, alt: 'Amina, Migo, Kidlat and Tala solving a pattern-tile puzzle at a table while Sinulog dancers parade past in Cebu City' } },
   p5: { h: ['Level up your ', 'math thinking!'], p: 'Grade 5 is here! Tarsi the tarsier is back with new puzzles about factors, areas, journeys, clever counting and more, all set around the Philippines.',
-    img: { src: 'img/p5/hero.webp', h: 676, alt: 'Four learners in school uniform solving number puzzles at a round stone table on the ground floor of an apartment building' } },
+    img: { src: 'img/p5/hero.webp', h: 675, alt: 'Amina, Migo, Kidlat and Tala planning a route on a hand-drawn map on the old stone walls of Intramuros, with a kalesa nearby' } },
   p6: { h: ['Ready for the ', 'big leagues?'], p: 'Grade 6 is here! Tarsi the tarsier brings numbers below zero, clever circle shortcuts, arrangements, clock hands, teamwork problems and more, all set around the Philippines.',
-    img: { src: 'img/p6/hero.webp', h: 676, alt: 'Four learners in school uniform solving shape puzzles at a round table in a sunny rooftop garden among condo buildings' } },
+    img: { src: 'img/p6/hero.webp', h: 675, alt: 'Amina, Migo, Kidlat and Tala marking out a circle with sticks, string and shells on a white-sand beach in Palawan' } },
 };
 function renderHome() {
   const L = current, H = HEROES[L.key];

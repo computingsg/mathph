@@ -156,14 +156,18 @@ export const FIL = {
     "Narito na ang Baitang 5! Bumalik si Tarsi ang tarsier dala ang mga bagong palaisipan tungkol sa factor, area, paglalakbay, matalinong pagbilang at marami pang iba, sa iba't ibang lugar sa Pilipinas.",
   'Grade 6 is here! Tarsi the tarsier brings numbers below zero, clever circle shortcuts, arrangements, clock hands, teamwork problems and more, all set around the Philippines.':
     "Narito na ang Baitang 6! Hatid ni Tarsi ang tarsier ang mga bilang na mas mababa sa sero, matatalinong shortcut sa bilog, mga pagkakaayos, mga kamay ng orasan, mga problema sa pagtutulungan at marami pang iba, sa iba't ibang lugar sa Pilipinas.",
-  'Four learners in school uniform playing hopscotch on a grid of colored shapes in a park beside apartment buildings':
-    'Apat na batang naka-uniporme na naglalaro ng piko sa mga parisukat na may iba\'t ibang kulay na hugis, sa isang parke sa tabi ng mga gusaling paupahan',
-  'Migo, Amina, Kidlat and Tala solving math puzzles together at a picnic table under a tree near apartment buildings':
-    'Sina Migo, Amina, Kidlat at Tala na sama-samang lumulutas ng mga palaisipan sa matematika sa isang mesang kahoy sa ilalim ng puno, malapit sa mga gusaling paupahan',
-  'Four learners in school uniform solving number puzzles at a round stone table on the ground floor of an apartment building':
-    'Apat na batang naka-uniporme na lumulutas ng mga palaisipan sa bilang sa isang bilog na mesang bato sa unang palapag ng isang gusaling paupahan',
-  'Four learners in school uniform solving shape puzzles at a round table in a sunny rooftop garden among condo buildings':
-    'Apat na batang naka-uniporme na lumulutas ng mga palaisipan sa hugis sa isang bilog na mesa sa maaraw na hardin sa bubungan, napaliligiran ng mga condo',
+  'Amina, Migo, Kidlat and Tala sorting pebbles, seeds and leaves into groups on a woven mat in front of the Chocolate Hills in Bohol':
+    'Sina Amina, Migo, Kidlat at Tala na nagpapangkat-pangkat ng mga bato, buto at dahon sa isang banig sa harap ng Chocolate Hills sa Bohol',
+  'Amina, Migo, Kidlat and Tala packing candies and pandesal into paper bags at a sari-sari store while a jeepney waits nearby':
+    'Sina Amina, Migo, Kidlat at Tala na naglalagay ng kendi at pandesal sa mga supot na papel sa isang sari-sari store habang may jeep na nakaparada sa malapit',
+  'Amina, Migo, Kidlat and Tala measuring and sketching the Banaue rice terraces from a stone path':
+    'Sina Amina, Migo, Kidlat at Tala na sumusukat at gumuguhit ng Banaue Rice Terraces mula sa isang daang bato',
+  'Amina, Migo, Kidlat and Tala solving a pattern-tile puzzle at a table while Sinulog dancers parade past in Cebu City':
+    'Sina Amina, Migo, Kidlat at Tala na lumulutas ng palaisipan ng may-padron na tisa sa isang mesa habang dumaraan ang mga mananayaw ng Sinulog sa Cebu City',
+  'Amina, Migo, Kidlat and Tala planning a route on a hand-drawn map on the old stone walls of Intramuros, with a kalesa nearby':
+    'Sina Amina, Migo, Kidlat at Tala na nagpaplano ng ruta sa isang mapang iginuhit-kamay sa ibabaw ng lumang pader na bato ng Intramuros, may kalesa sa malapit',
+  'Amina, Migo, Kidlat and Tala marking out a circle with sticks, string and shells on a white-sand beach in Palawan':
+    'Sina Amina, Migo, Kidlat at Tala na bumubuo ng bilog gamit ang mga patpat, tali at kabibe sa isang dalampasigang may puting buhangin sa Palawan',
   // topic page
   "That page isn't ready yet": 'Hindi pa handa ang pahinang iyan',
   'Back to all grades': 'Bumalik sa lahat ng baitang',

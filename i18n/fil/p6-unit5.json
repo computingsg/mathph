@@ -91,7 +91,7 @@
  "p6t16|skills.1": "Rate = 1 ÷ oras",
  "p6t16|skills.2": "Gawing \"magkasama\" ang \"sunud-sunod\"",
  "p6t16|explore.setup": "Sa isang araw ng bayanihan, nagpinta ang dalawang team ng boluntaryo ng malaking mural sa unang palapag ng kanilang apartment building. Kung <b>magkasama</b> silang gagawa, matatapos sila sa loob ng <b>12 araw</b>. Sa halip, mag-isang nagpinta ang Team Blue nang <b>8 araw</b>, saka pumalit ang Team Red at mag-isang tinapos ito sa loob ng <b>18 araw</b>. Gaano katagal ang Team Red kung mag-isa ito?",
- "p6t16|explore.img.alt": "Tapos nang pintahan ng mga boluntaryong naka-asul na T-shirt ang kaliwang kalahati ng isang mural sa unang palapag ng isang apartment building, habang pinipintahan pa ng mga boluntaryong naka-pulang T-shirt ang kanang kalahati.",
+ "p6t16|explore.img.alt": "Tapos nang pinturahan ng mga boluntaryong nakaasul na T-shirt ang kaliwang kalahati ng isang mural ng Bulkang Mayon at palayan sa unang palapag ng isang gusaling paupahan, habang pinipinturahan pa ng mga boluntaryong nakapulang T-shirt ang kanang kalahati.",
  "p6t16|explore.steps.0.text": "Hindi natin alam ang bilis ng alinmang team nang mag-isa. Saan tayo magsisimula?",
  "p6t16|explore.steps.1.text": "Tawaging <b>1</b> ang buong mural. Kapag magkasama, 1/12 nito ang nagagawa nila bawat araw. Ngayon, hatiin ang 18 araw ng Red sa 8 + 10, at isiping ang 8 araw ng Blue at ang unang 8 araw ng Red ay nangyari <b>nang sabay</b>.",
  "p6t16|explore.steps.2.text": "8 araw ng Blue + 8 araw ng Red = 8 araw na magkasama = 8 × 1/12 = <b>2/3</b> ng mural.",

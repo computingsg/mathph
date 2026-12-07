@@ -119,7 +119,7 @@ const t02 = {
   title: 'Writing Numbers',
   intro: 'To write a number, start from the <b>biggest</b> place and work right. If a place has <b>nothing</b> in it, write a <b>0</b> there to hold the place. Without the 0, 1 hundred and 5 ones would look like 15 instead of <b>105</b>!',
   skills: ['Write from the biggest place', 'Zero holds a place', 'Numbers from an abacus'],
-  img: { src: 'img/p1/t02-banner.webp', alt: 'At a bank counter, a boy holding an alkansya watches his mother hand money to a smiling teller.' },
+  img: { src: 'img/p1/t02-banner.webp', alt: 'At a small bank, a boy hugging his bamboo alkansya watches his nanay hand an envelope to a smiling teller.' },
   explore: {
     setup: 'At the bank, Migo\'s nanay changes money. She gets <b>1</b> ₱100 bill, <b>no</b> ₱10 coins and <b>4</b> ₱1 coins. Migo writes the amount as <b>₱14</b>. Is he right?',
     art: () => pvChart(['hundreds', 'tens', 'ones'], [1, '?', 4], { label: 'Place-value chart: 1 hundred, a missing tens digit, 4 ones' }),
@@ -168,10 +168,10 @@ const t03 = {
   title: 'Reading Numbers',
   intro: 'We read numbers from the <b>left</b>: hundreds, then tens, then ones. Say "hundred", then "<b>and</b>", then the rest: <b>245</b> is "two hundred and forty-five". A <b>0</b> is not read out: <b>307</b> is "three hundred and seven", and <b>50</b> is just "fifty".',
   skills: ['Read from the left', 'Zeros are silent', 'Number words'],
-  img: { src: 'img/p1/t03-banner.webp', alt: 'Children on a bus wave out of the window at a green double-decker bus pulling into a bus stop where people wait.' },
+  img: { src: 'img/p1/t03-banner.webp', alt: 'Children wave from a city bus window at a colorful jeepney and a bus at a waiting shed on a sunny street.' },
   explore: {
     setup: 'On the bus, Amina sees the number <b>170</b> on the front of a bus. Kidlat reads it as "one seven zero". Amina reads it as "one hundred and seventy". Who is reading it the right way?',
-    img: { src: 'img/p1/t03-explore.webp', alt: 'Kidlat and Amina sit on a bus seat. Amina points out of the window at a green double-decker bus while Kidlat thinks.' },
+    img: { src: 'img/p1/t03-explore.webp', alt: 'Kidlat and Amina sit on a city bus seat. Amina points out of the window at another bus while Kidlat thinks.' },
     art: () => pvChart(['hundreds', 'tens', 'ones'], [1, 7, 0], { label: 'Place-value chart: 1 hundred, 7 tens, 0 ones' }),
     steps: [
       { who: 'arjun', mood: 'think', text: 'I just say each digit. One, seven, zero.' },

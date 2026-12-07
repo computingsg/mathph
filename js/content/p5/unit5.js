@@ -40,7 +40,7 @@ const t15 = {
   title: 'Reading Journey Graphs',
   intro: 'A journey graph tells a whole story: when you set off, how fast you went, when you stopped and when you came home. Learn to read it like a pro!',
   skills: ['Line graphs', 'Speed from a graph', 'Two journeys'],
-  img: { src: 'img/p5/t15-banner.webp', alt: 'A double-decker bus leaving a bus terminal while learners wave from the sidewalk' },
+  img: { src: 'img/p5/t15-banner.webp', alt: 'A provincial bus leaving a bus terminal while learners wave from the sidewalk' },
   explore: {
     img: { src: 'img/p5/t15-explore.webp', alt: 'A boy cycling along a riverside park path with his father jogging behind' },
     setup: 'Jun-jun cycles along the Iloilo River Esplanade from home to the city library to return a book, then cycles home. The graph shows his <b>distance from home</b> during the trip.',

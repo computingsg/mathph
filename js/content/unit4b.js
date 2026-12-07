@@ -139,7 +139,7 @@ const t12 = {
   title: 'Multiplication Digit Puzzles',
   intro: 'Some digits in a multiplication have gone missing! Use the <b>last digit</b> and some smart <b>estimating</b> to track them down, like a math detective.',
   skills: ['Multiplication', 'Last-digit clues', 'Estimation'],
-  img: { src: 'img/p4/t12-banner.webp', alt: 'Migo doing his homework at a carinderia table beside a cup of coffee' },
+  img: { src: 'img/p4/t12-banner.webp', alt: 'Migo doing his homework at a carinderia table beside a cup of coffee, with pots of food on the counter and a jeepney outside' },
   art: () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#fff6e4"/>
     ${paper(26, 18, 170, 188, -4)}
     ${placed(mulInner({ a: 'a6', b: '7', p: 'b52' }), 52, 30, .95)}
@@ -235,7 +235,7 @@ const t13 = {
   title: 'Division Digit Puzzles',
   intro: 'A long division has lost some of its digits. Every row is a clue: the products, the bring-downs and the remainders. Can you rebuild it?',
   skills: ['Long division', 'Remainders', 'Working backwards'],
-  img: { src: 'img/p4/t13-banner.webp', alt: 'Children with umbrellas at a bus stop as a bus arrives in the rain' },
+  img: { src: 'img/p4/t13-banner.webp', alt: 'Schoolchildren with umbrellas at a roadside waiting shed as a jeepney arrives in the rain' },
   art: () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#eaf6ff"/>
     <rect x="18" y="14" width="214" height="194" rx="12" fill="#c98b55" stroke="${A.ink}" stroke-width="3"/>
     <rect x="28" y="24" width="194" height="174" rx="6" fill="#2f6f5e"/>

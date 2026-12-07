@@ -253,7 +253,7 @@ const S2 = {
   title: 'Math Story: Breakfast in Record Time',
   intro: 'When you have many jobs to do, look for jobs that can happen <b>at the same time</b>. While the kettle is boiling, your hands are free for other jobs. Planning the order can save lots of time!',
   skills: ['Do jobs at the same time', 'Find the longest job', 'Draw a time line'],
-  img: { src: 'img/p1/s2-banner.webp', alt: 'A kitchen counter with toast and spread, two cups of coffee, a kettle on the stove and some oranges.' },
+  img: { src: 'img/p1/s2-banner.webp', alt: 'A kitchen counter with pandesal and coco jam, two cups of coffee, a kettle on the stove and a bowl of mangoes.' },
   explore: {
     title: 'Making Milo for Lolo',
     setup: 'On Saturday morning, Tala wants to make Milo for Lolo. The jobs are: fill the kettle (<b>1</b> min), boil the water (<b>8</b> min), wash the cup (<b>2</b> min), find the Milo tin (<b>1</b> min), stir the Milo with hot water (<b>1</b> min). Doing them one by one takes 13 minutes. Can she be faster?',

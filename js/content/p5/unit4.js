@@ -217,7 +217,7 @@ const t14 = {
   skills: ['Patterns', 'Rules with n', 'Working backwards'],
   img: { src: 'img/p5/t14-banner.webp', alt: 'Learners building growing patterns of squares with ice-cream sticks' },
   explore: {
-    img: { src: 'img/p5/t14-explore.webp', alt: 'A long row of tables at an Eid\'l Fitr handaan with families seated along both sides' },
+    img: { src: 'img/p5/t14-explore.webp', alt: 'A long row of joined tables at an Eid\'l Fitr handaan in Marawi with families seated along both sides' },
     setup: 'For an Eid\'l Fitr handaan at the barangay hall in Marawi, square tables are joined in a row. Each side of a table seats <b>2</b> people. How many guests can sit at <b>15</b> tables joined in a row?',
     steps: [
       { who: 'chloe', text: 'Let me draw 1, 2 and 3 tables and count the seats.', art: () => `<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end">${tables(1)}${tables(2)}${tables(3)}</div>` },

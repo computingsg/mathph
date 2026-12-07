@@ -181,6 +181,7 @@ const t22 = {
   title: 'Trying Out Specific Numbers',
   intro: 'Some problems never tell you the total: "a tank", "a batch", "her money". The trick? <b>Suppose</b> a friendly number for it, and the problem becomes easy!',
   skills: ['Supposition', 'Common multiples', 'Rates'],
+  img: { src: 'img/p4/t22-banner.webp', alt: 'Neighbors folding red, blue, white and yellow paper stars for Independence Day on the ground floor of an apartment building in Marawi, with Lake Lanao beyond' },
   art: () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#e9f7ff"/>
     <rect x="14" y="34" width="132" height="12" rx="5" fill="#b9c3d6" ${S} stroke-width="2.4"/><rect x="128" y="34" width="14" height="30" rx="4" fill="#b9c3d6" ${S} stroke-width="2.4"/>
     <rect x="216" y="34" width="54" height="12" rx="5" fill="#b9c3d6" ${S} stroke-width="2.4"/><rect x="216" y="34" width="14" height="30" rx="4" fill="#b9c3d6" ${S} stroke-width="2.4"/>
@@ -406,6 +407,7 @@ const S3 = {
   explore: {
     title: 'The Story: The Wrong Door',
     setup: 'Migo\'s cousin <b>Kristine</b> comes to the family\'s Christmas handaan for the first time. Migo texts her his address: Tower B, <b>Unit 5-12</b>. A few minutes later, she calls him… from <b>Level 12</b>!',
+    img: { src: 'img/p4/s3-explore.webp', alt: 'Kristine in a red party dress, holding a Christmas gift and her phone, looks puzzled in a condo lift lobby with a wreath on a door and a parol in the window' },
     art: corridorScene,
     steps: [
       { who: 'arjun', mood: 'think', text: 'Kristine remembered the numbers 5 and 12, but she went to <b>Unit 12-05</b> and rang a stranger\'s doorbell! The tita there was very kind and sent her down to Level 5.' },

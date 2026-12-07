@@ -369,6 +369,7 @@ const L3 = {
   title: 'Math in Life: The Strong Triangle',
   intro: 'Make a square frame from 4 sticks and push a corner: it <b>leans over</b>. Make a triangle from 3 sticks and push: it <b>stays firm</b>. Once its 3 sides are fixed, a triangle cannot change shape. That is why bridges, cranes and roofs are full of triangles.',
   skills: ['Triangles stay firm', 'A brace makes triangles', 'Count triangles in frames'],
+  img: { src: 'img/p1/l3-banner.webp', alt: 'A steel bridge full of triangles carries a jeepney and a tricycle over a river, with bahay kubo houses on stilts, rice fields and green mountains beyond.' },
   explore: {
     setup: 'Migo and Amina build frames with ice-cream sticks and paper fasteners. Migo\'s square frame wobbles and leans over. Amina\'s triangle frame stays firm. How can Migo fix his square?',
     img: { src: 'img/p1/l3-explore.webp', alt: 'Migo frowns at his wobbly square frame of ice-cream sticks while Amina smiles and holds up a firm triangle frame.' },
