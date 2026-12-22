@@ -290,11 +290,11 @@ const t26 = {
   title: 'The Pigeonhole Principle',
   intro: 'Four pigeons, three holes: someone has to share! This simple idea lets you be <b>100% sure</b> of things without checking. The trick is to imagine the <b>unluckiest</b> case.',
   skills: ['Worst-case thinking', 'Division with remainder', 'Finding the boxes'],
-  img: { src: 'img/p4/t26-banner.webp', alt: 'Pigeons resting on the corridor railing of an apartment building' },
+  img: { src: 'img/p4/t26-banner.webp', alt: 'Pigeons rest on a high balcony railing above the rooftops and the bay in Cagayan de Oro.' },
   art: bannerArt,
   explore: {
     setup: 'On the 9th floor of an apartment building in Cagayan de Oro, Kidlat and Amina are waiting for the elevator. Pillars split the corridor railing into <b>3 sections</b>, A, B and C, and pigeons like to rest there. (Remember: feeding pigeons is not allowed!)',
-    img: { src: 'img/p4/t26-explore.webp', alt: 'Kidlat and Amina waiting for the elevator on a high floor while pigeons perch on the railing' },
+    img: { src: 'img/p4/t26-explore.webp', alt: 'Kidlat and Amina wait by the elevator on a high floor and look at the pigeons on the railing, with rooftops and a river below.' },
     art: exploreArt,
     steps: [
       { who: 'arjun', mood: 'think', text: 'Look, <b>4</b> pigeons have landed on the railing, and two of them are squeezed into section C. Was that just bad luck for them?' },

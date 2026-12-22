@@ -105,7 +105,7 @@ const t18 = {
   title: 'Climbing Stairs',
   intro: 'From level 1 to level 3, you climb <b>2</b> flights of stairs, not 3! The number of flights = top level − bottom level. Like the gaps between trees, the <b>flights</b> are what take time and steps.',
   skills: ['Flights = top − bottom', 'Time per flight', 'Work it out for any level'],
-  img: { src: 'img/p2/t18-banner.webp', alt: 'A cut-away condo building: the elevator in the ground-floor lobby is closed off with a barrier and cones, so residents climb the stairs carrying shopping and a pot of orchids.' },
+  img: { src: 'img/p2/t18-banner.webp', alt: 'A cut-away condo building with star parols: the elevator is closed off with a barrier and cones, so residents climb the stairs with vegetables, orchids and a covered dish.' },
   explore: {
     setup: 'The elevator in Migo\'s condo building in Quezon City is being repaired. He walks up from level <b>1</b> to level <b>4</b> in <b>6</b> minutes. He is bringing his Lola, who lives on level 7, a pack of pancit for lunch. At the same speed, how long will it take him to walk from level 1 to level <b>7</b>?',
     img: { src: 'img/p2/t18-explore.webp', alt: 'Migo, hot and tired in his school uniform, checks his watch on the stair landing of his condo building while sparrows sit on the ledge.' },

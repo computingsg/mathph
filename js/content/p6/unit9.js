@@ -20,9 +20,9 @@ const cz = {
   intro: 'You have a full Grade 6 toolbox now: clever calculation, numbers below zero, circles and solids, counting arrangements, work and clock problems, letters for unknowns, equations and extremes. These problems don\'t tell you which tool to use. Choose wisely!',
   skills: ['Choosing a strategy', 'Build up from small cases', 'Checking'],
   explore: {
-    img: { src: 'img/p6/cz-explore.webp', alt: 'Two workers lay a long, narrow path of small white tiles and longer red and blue tiles at the ground floor of an apartment building while two learners point at the pattern.' },
+    img: { src: 'img/p6/cz-explore.webp', alt: 'Two workers lay a path of white, red and blue tiles beside a seaside playground in Dumaguete while two learners point at the tiles.' },
     title: 'Build Up from Small Cases',
-    setup: 'The barangay in Dumaguete is tiling a path <b>5 squares long</b> beside the playground of an apartment building. It has <b>white</b> 1 × 1 tiles, and 1 × 2 tiles in <b>two colors</b>: blue and red. In how many different ways can the path be tiled?',
+    setup: 'The barangay in Dumaguete is tiling a path <b>5 squares long</b> beside a seaside playground. It has <b>white</b> 1 × 1 tiles, and 1 × 2 tiles in <b>two colors</b>: blue and red. In how many different ways can the path be tiled?',
     art: () => tilePath([1, 2, { n: 2, c: '#ff6b5b' }], { label: 'One way to tile a path 5 squares long: a white 1 by 1 tile, a blue 1 by 2 tile, then a red 1 by 2 tile' }),
     steps: [
       { who: 'leo', text: '<b>1. Understand.</b> Order matters, and so do colors: "blue then red" is different from "red then blue".' },

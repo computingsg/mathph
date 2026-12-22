@@ -101,7 +101,7 @@
  "t13|skills.2": "Paggawa nang paurong",
  "t13|img.alt": "Mga batang mag-aaral na may payong sa isang waiting shed sa tabi ng kalsada habang dumarating ang isang jeep sa ulan",
  "t13|explore.setup": "Naulanan sa hintuan ng bus ang worksheet ni Amina sa long division. Nabura ng ulan ang ilang digit! Bawat kahong may titik ay nagtatago ng isang digit.",
- "t13|explore.img.alt": "Si Amina sa isang may-bubong na hintuan ng bus habang umuulan, hawak ang basang worksheet",
+ "t13|explore.img.alt": "Tinitingnan ni Amina, na nakaputing hijab at uniporme, ang basa niyang worksheet sa waiting shed na may bubong na nipa habang dumaraan ang jeepney sa ulan.",
  "t13|explore.steps.0.text": "Hinati ko sa <b>5</b>, pero limang digit na ang nawawala. Saan ako magsisimula?",
  "t13|explore.steps.1.text": "Magsimula sa <b>ibaba</b>. 0 ang remainder, kaya magkapareho ang huling dalawang hilera: 2<i>e</i> = 20, at <i>e</i> = <b>0</b>. Ang 0 na iyon ay <b>ibinaba</b> mula sa itaas, kaya <i>b</i> = <b>0</b> din.",
  "t13|explore.steps.2.text": "Bawat hilera ng produkto ay <b>5 × isang digit ng kusyente</b>. Ang hilerang 30 ay nasa ilalim ng digit ng kusyente na <i>c</i>, at 5 × 6 = 30, kaya <i>c</i> = <b>6</b>. At 5 × 4 = 20 ✓.",

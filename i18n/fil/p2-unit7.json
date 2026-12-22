@@ -63,7 +63,7 @@
  "p2t18|skills.0": "Hagdanan = itaas − ibaba",
  "p2t18|skills.1": "Oras bawat hagdanan",
  "p2t18|skills.2": "Kuwentahin para sa kahit anong level",
- "p2t18|img.alt": "Isang hiniwang larawan ng condo building: nakaharang ng barrier at cones ang elevator sa lobby sa ground floor, kaya umaakyat sa hagdan ang mga residente na may dalang pinamili at isang paso ng orkidyas.",
+ "p2t18|img.alt": "Nakabukas na tanawin ng condo building na may mga parol na bituin: sarado ang elevator na may harang at mga cone, kaya umaakyat sa hagdan ang mga residente na may dalang gulay, orkidyas at ulam na may takip.",
  "p2t18|explore.setup": "Inaayos ang elevator sa condo building nina Migo sa Quezon City. Umakyat siya mula level <b>1</b> hanggang level <b>4</b> sa loob ng <b>6</b> minuto. May dala siyang pancit na pananghalian para sa kanyang Lola, na nakatira sa level 7. Sa parehong bilis, gaano katagal siyang aakyat mula level 1 hanggang level <b>7</b>?",
  "p2t18|explore.img.alt": "Mainit at pagod si Migo na nakauniporme, at tinitingnan niya ang relo sa landing ng hagdan ng kanilang condo building habang may mga maya sa pasimano.",
  "p2t18|explore.steps.0.text": "Level 4 sa 6 na minuto… kaya ang bawat level ay 6 ÷ 4 na minuto?",

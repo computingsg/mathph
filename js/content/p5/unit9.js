@@ -64,7 +64,7 @@ const t22 = {
   title: 'Counting Shortest Routes',
   intro: 'How many different shortest ways are there to walk from home to school on a grid of streets? Too many to draw one by one, but a clever <b>adding trick</b> counts them all.',
   skills: ['Addition principle', 'Labeling points', 'Grids'],
-  img: { src: 'img/p5/t22-banner.webp', alt: 'A grid of streets between colorful houses and apartment buildings in a subdivision, seen from above' },
+  img: { src: 'img/p5/t22-banner.webp', alt: 'Streets between colorful roofs in a subdivision seen from above, with jeepneys, tricycles, a covered court, a chapel and a train line far off.' },
   explore: {
     img: { src: 'img/p5/t22-explore.webp', alt: 'Two learners tracing routes with their fingers on a big street map on a classroom table' },
     setup: 'On a visit to Quezon City, Amina walks from her Tita\'s apartment building <b>A</b> to the MRT station <b>B</b>. The paths make a grid, 4 blocks across and 2 blocks up. She always walks <b>right</b> or <b>up</b>, so every route is a shortest route. How many different shortest routes are there?',
@@ -132,7 +132,7 @@ const t23 = {
   title: 'Shortest Routes on Tricky Maps',
   intro: 'Real maps are not perfect rectangles. There are ponds, staircases, closed roads and shortcuts. The adding trick still works: you just have to be careful at the tricky corners.',
   skills: ['Irregular grids', 'Closed roads', 'Shortcuts'],
-  img: { src: 'img/p5/t23-banner.webp', alt: 'Children walking along a path around a park pond with a wooden bridge and condo buildings behind' },
+  img: { src: 'img/p5/t23-banner.webp', alt: 'Children walk round a lotus pond in a city park, past a bamboo bridge, wide stone steps and a taho vendor.' },
   explore: {
     img: { src: 'img/p5/t23-explore.webp', alt: 'A boy climbing wide stone steps in a park' },
     setup: 'The wide stone steps in the park have tiles that make a grid shaped like a staircase. Migo starts at the bottom-left corner <b>A</b> and climbs to the top-right corner <b>B</b>, always moving <b>right</b> or <b>up</b> along the lines. How many shortest routes are there?',

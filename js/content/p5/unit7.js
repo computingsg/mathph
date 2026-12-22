@@ -31,8 +31,8 @@ const t18 = {
   skills: ['Fractions of a job', 'Working together', 'Rates per day'],
   img: { src: 'img/p5/t18-banner.webp', alt: 'Learners filling a garden pond with two hoses of different sizes' },
   explore: {
-    img: { src: 'img/p5/t18-explore.webp', alt: 'Two barangay workers painting the wall on the ground floor of an apartment building from opposite ends while two children watch' },
-    setup: 'The barangay is repainting the wall on the ground floor of Amina\'s apartment building in Marawi. Mang Ramon alone would take <b>6 days</b>. Aling Nena alone would take <b>3 days</b>. Amina and Migo bring them cold drinks. If they work together, how many days will it take?',
+    img: { src: 'img/p5/t18-explore.webp', alt: 'Mang Ramon and Aling Nena paint a long wall from opposite ends beside Lake Lanao while Amina and Migo bring cold drinks.' },
+    setup: 'The barangay is repainting a long wall near Amina\'s home in Marawi. Mang Ramon alone would take <b>6 days</b>. Aling Nena alone would take <b>3 days</b>. Amina and Migo bring them cold drinks. If they work together, how many days will it take?',
     steps: [
       { who: 'weiming', mood: 'think', text: 'We don\'t know how long the wall is. How can we work anything out?' },
       { who: 'leo', text: 'Call the whole wall <b>1</b>. Mang Ramon paints ' + frac(1, 6) + ' of the wall each day, and Aling Nena paints ' + frac(1, 3) + ' of the wall each day.' },
@@ -94,7 +94,7 @@ const t19 = {
   title: 'Grass That Keeps Growing',
   intro: 'Goats eat the grass, but the grass keeps growing! A queue shrinks at the ticket gates, but people keep joining. These "growing" problems look impossible until you find the hidden growth.',
   skills: ['Supposition', 'Growth per day', 'Comparing two cases'],
-  img: { src: 'img/p5/t19-banner.webp', alt: 'Commuters tapping through MRT ticket gates while more people join the queue' },
+  img: { src: 'img/p5/t19-banner.webp', alt: 'Goats graze in a green meadow in Bukidnon while a farmer and a child watch from a bamboo fence, with pineapple fields and mountains behind.' },
   explore: {
     img: { src: 'img/p5/t19-explore.webp', alt: 'Goats grazing in a field while a farmer and two children watch from the fence' },
     setup: 'At a goat farm in Bukidnon, a field of grass grows at a steady rate. <b>10 goats</b> would finish it in <b>20 days</b>. <b>15 goats</b> would finish it in <b>10 days</b>. How long would <b>25 goats</b> take?',

@@ -168,7 +168,7 @@ const t14 = {
     { id: 'g', level: 2, type: 'blanks', prompt: 'Lola Malou shares <b>15</b> identical polvorón among her <b>3</b> grandchildren. Each child gets <b>at least one</b>. In how many different ways can she share them?',
       art: starsBars(15, [4, 10]),
       template: '{0} ways', blanks: [{ answer: 91 }],
-      hint: 'Line up the 15 polvorón. There are 14 gaps between them. Two dividers split the tarts into 3 groups. Choose 2 of the 14 gaps.',
+      hint: 'Line up the 15 polvorón. There are 14 gaps between them. Two dividers split the polvorón into 3 groups. Choose 2 of the 14 gaps.',
       solution: ['15 polvorón in a row have 14 gaps between them.', 'Choosing 2 gaps for dividers gives 3 non-empty groups (first child, second, third).', 'Choose 2 from 14 = 14 × 13 ÷ 2 = <b>91</b> ways'] },
     { id: 'h', level: 3, type: 'blanks', prompt: 'A box of <b>20</b> calculators has <b>5</b> faulty ones. A teacher picks <b>3</b> calculators. In how many ways can she pick <b>at least one</b> faulty calculator?',
       template: '{0} ways', blanks: [{ answer: 685 }],

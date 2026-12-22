@@ -129,11 +129,11 @@ const t23 = {
   title: 'Page Number Problems',
   intro: 'How many digits does it take to number every page of a book? Instead of counting one by one, split the pages into groups, count each group, and <b>add</b>. That is the <b>addition principle</b>!',
   skills: ['Splitting into cases', 'Place value', 'Working backwards'],
-  img: { src: 'img/p4/t23-banner.webp', alt: 'Rows of mailboxes on the ground floor of a condo building' },
+  img: { src: 'img/p4/t23-banner.webp', alt: 'The lobby of a condo building in Davao City, with a wall of plain metal mailboxes, rattan chairs and pots of orchids.' },
   art: t23art,
   explore: {
     setup: 'At a condo building in Davao City, the ground-floor lobby has <b>128</b> new mailboxes, numbered 1 to 128. Mang Ramon from the Residents\' Association will number them with digit stickers, one sticker for each digit. So mailbox 7 needs 1 sticker, and mailbox 25 needs 2 stickers.',
-    img: { src: 'img/p4/t23-explore.webp', alt: 'Mang Ramon sticking labels on the mailboxes while Kidlat and Amina watch' },
+    img: { src: 'img/p4/t23-explore.webp', alt: 'Mang Ramon sticks labels on the mailboxes while Kidlat and Amina watch.' },
     art: exploreArt,
     steps: [
       { who: 'arjun', mood: 'think', text: 'How many stickers must Mang Ramon buy? Do we have to write 1, 2, 3, … all the way to 128 and count every digit?' },

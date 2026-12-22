@@ -86,9 +86,9 @@ const t03 = {
   title: 'Repeating Decimals to Fractions',
   intro: 'Some decimals never end: 0.272727… goes on forever. Yet every recurring decimal is secretly a fraction. Learn the multiply-and-subtract trick that makes the endless tail vanish.',
   skills: ['Recurring decimals', 'Multiply and subtract', 'Simplest form'],
-  img: { src: 'img/p6/t03-banner.webp', alt: 'Amina at a stone table on the open ground floor of her apartment building, delighted as a never-ending rainbow ribbon streams out of her calculator' },
+  img: { src: 'img/p6/t03-banner.webp', alt: 'Amina sits on a carved wooden porch above Lake Lanao, delighted as a long rainbow ribbon streams out of her calculator.' },
   explore: {
-    setup: 'Amina is doing homework at the study table on the ground floor of her apartment building in Marawi City. She works out 3 ÷ 11 on her calculator and the screen shows <b>0.27272727…</b> The 27 repeats forever. We write it as ' + R('0.(27)') + ', with dots over the first and last digit of the repeating block.',
+    setup: 'Amina is doing homework at a table on the porch of her family\'s house in Marawi City. She works out 3 ÷ 11 on her calculator and the screen shows <b>0.27272727…</b> The 27 repeats forever. We write it as ' + R('0.(27)') + ', with dots over the first and last digit of the repeating block.',
     img: { src: 'img/p6/t03-explore.webp', alt: 'Amina and Kidlat doing homework together at a stone table on a sunny ground floor, with worksheets and a calculator' },
     steps: [
       { who: 'aisyah', mood: 'think', text: 'If someone just showed me 0.272727…, could I find the fraction it came from?' },
@@ -391,10 +391,10 @@ const S2 = {
   title: 'The Knotted Rope at the Community Garden',
   intro: 'How do you mark a perfect square corner with no carpenter\'s square? Mang Ramon\'s community garden needs one, and a simple knotted rope holds the secret of one of the most famous facts in math.',
   skills: ['Right angles', 'Squares on the sides', 'a² + b² = c²'],
-  img: { src: 'img/p6/s2-banner.webp', alt: 'Residents of all ages tend chili, vegetables and climbing gourds in raised planter beds at the foot of an apartment building' },
+  img: { src: 'img/p6/s2-banner.webp', alt: 'Neighbors of all ages tend chili, upo and ampalaya in the raised beds of a barangay garden in Quezon City.' },
   explore: {
     setup: 'Mang Ramon is building a new rectangular planter bed at the community garden of their barangay in Quezon City. Its corners must be perfect right angles, but no carpenter\'s square is big enough. Tarsi hands Amina and Migo a rope with knots tied at <b>12 equal gaps</b>.',
-    img: { src: 'img/p6/s2-explore.webp', alt: 'Mang Ramon, Amina and Migo stretch a knotted rope into a right-angled triangle on the grass beside an unfinished planter frame' },
+    img: { src: 'img/p6/s2-explore.webp', alt: 'Mang Ramon, Amina and Migo stretch a rope into a triangle on the grass beside an unfinished wooden planter.' },
     steps: [
       { who: 'aisyah', mood: 'think', text: 'How can a rope make a right angle?' },
       { who: 'leo', mood: 'teach', text: 'Stretch it tight into a triangle with sides of <b>3 gaps, 4 gaps and 5 gaps</b> (3 + 4 + 5 = 12). The corner between the 3-side and the 4-side is exactly a right angle!',

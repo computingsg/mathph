@@ -276,10 +276,10 @@ const t18 = {
   title: 'Work Problems with Ratios',
   intro: 'Sometimes we know how much faster one worker is than another: a <b>ratio</b> of their rates. Then we can give each worker a number of <b>units of work per day</b>, and count the whole job in units, often without any fractions.',
   skills: ['Rates as units', 'Total units of work', 'Time ratio is the rate ratio turned round'],
-  img: { src: 'img/p6/t18-banner.webp', alt: 'An Eid\'l Fitr table set with pineapple tarts, layered cakes, jars of cookies, a teapot and gift boxes, with woven-leaf decorations and small oil lamps around the room.' },
+  img: { src: 'img/p6/t18-banner.webp', alt: 'An Eid\'l Fitr table in a Maranao home beside Lake Lanao: a brass stand of leaf-wrapped kakanin and crispy sweets, fruit, gift boxes and a teapot.' },
   explore: {
-    setup: 'Amina and her older brother Hakim pack boxes of pineapple tarts for Eid\'l Fitr orders. Hakim packs at a rate of <b>3 boxes</b> for every <b>2</b> that Amina packs. Amina packs alone for <b>2 hours</b>, then Hakim joins, and after <b>4 more hours</b> together, <b>half</b> the order is packed. How long would Hakim take to pack the whole order alone?',
-    img: { src: 'img/p6/t18-explore.webp', alt: 'Amina, in a white hijab, and her older brother Hakim pack pineapple tarts from a big tray into small green boxes, with a stack of finished boxes beside them.' },
+    setup: 'Amina and her older brother Hakim pack boxes of kakanin (rice cakes) for Eid\'l Fitr orders. Hakim packs at a rate of <b>3 boxes</b> for every <b>2</b> that Amina packs. Amina packs alone for <b>2 hours</b>, then Hakim joins, and after <b>4 more hours</b> together, <b>half</b> the order is packed. How long would Hakim take to pack the whole order alone?',
+    img: { src: 'img/p6/t18-explore.webp', alt: 'Amina, in a white hijab, and her older brother Hakim pack leaf-wrapped kakanin from a big tray into small green boxes.' },
     steps: [
       { who: 'aisyah', mood: 'think', text: 'We don\'t know how many boxes there are. Can we still do it?' },
       { who: 'leo', mood: 'teach', text: 'Yes! Use the ratio. Say Amina packs <b>2 units</b> an hour and Hakim <b>3 units</b> an hour. Together: 2 + 3 = 5 units an hour.' },

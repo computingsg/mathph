@@ -141,7 +141,7 @@
  "p2S1|skills.2": "Suriin ang bawat linya",
  "p2S1|img.alt": "Isang kalye sa Binondo, Manila, sa gabi ng Mid-Autumn Festival, puno ng mga parol at isang malaking kumikinang na parol na isda; dumaraan ang mga pamilyang may dalang parol na kuneho at dragon sa isang tindahan ng mooncake.",
  "p2S1|explore.setup": "Sa Mid-Autumn (Mooncake) Festival sa Binondo, Manila, nagsabit ang Lolo ni Migo ng parol na may puzzle ng mga bilang. \"Ilagay ang 1 hanggang 9 sa grid para pare-pareho ang kabuuan ng bawat hilera, hanay at diagonal.\" May ilang bilang nang nakalagay. Ano ang A, B at C?",
- "p2S1|explore.img.alt": "Sa pasilyo ng isang apartment building sa gabi, itinuturo ng Lolo ni Migo ang isang bilog na parol na papel na may 3 by 3 na grid ng mga parisukat. May mooncake at tsaa sa maliit na mesa at kabilugan ng buwan sa itaas.",
+ "p2S1|explore.img.alt": "Gabi sa lumang Binondo: nakatingala sina Migo at ang kaniyang Lolo sa malaking maliwanag na parol na papel na may 3 by 3 na grid. May mooncake at tsaa sa maliit na mesa, at may kalesa at bilog na buwan sa likuran.",
  "p2S1|explore.steps.0.text": "Kailangan ko munang malaman ang magic total.",
  "p2S1|explore.steps.1.text": "Maghanap ng buong linya. Ang diagonal na 8, 5, 2 ay may kabuuang <b>15</b>. Kaya 15 dapat ang bawat linya.",
  "p2S1|explore.steps.2.text": "Unang hilera: 8 + A + 6 = 15, kaya A = <b>1</b>.",

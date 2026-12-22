@@ -148,7 +148,7 @@ const t03 = {
     <g transform="translate(196 78)"><rect width="128" height="62" rx="12" fill="#7b61ff" stroke="${INK}" stroke-width="2.5"/><rect x="10" y="10" width="26" height="20" rx="4" fill="#cfefff"/><rect x="42" y="10" width="26" height="20" rx="4" fill="#cfefff"/><rect x="74" y="10" width="26" height="20" rx="4" fill="#cfefff"/><rect x="104" y="10" width="18" height="34" rx="4" fill="#cfefff"/><circle cx="28" cy="64" r="10" fill="${INK}"/><circle cx="100" cy="64" r="10" fill="${INK}"/>${T(56, 52, 0, '63', { size: 16, fill: '#fff' })}</g>
     ${T(180, 188, 0, 'Together again in … minutes?', { size: 16, font: 'Baloo 2, sans-serif' })}`, 'Two buses at a bus terminal with different departure intervals'),
   explore: {
-    img: { src: 'img/p5/t03-explore.webp', alt: 'A teacher holding up a painted cloth with a grid of square patterns while two children paint at a barangay hall class' },
+    img: { src: 'img/p5/t03-explore.webp', alt: 'Tita Lorna holds up a cloth painted with diamond patterns while two children paint leaves on fabric in an open barangay hall.' },
     setup: 'At the barangay hall\'s fabric-painting class, Tita Lorna has a piece of cloth <b>42 cm</b> long and <b>30 cm</b> wide. She wants to cut it into <b>squares that are as big as possible</b>, all the same size, with no cloth wasted.',
     art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff0f5"/>
       <g transform="translate(44 44)">${(() => { let g = ''; const k = 6; g += `<rect width="${42 * k}" height="${30 * k}" fill="#ffc94a" stroke="${INK}" stroke-width="3"/>`; for (let i = 0; i < 7; i++) for (let j = 0; j < 5; j++) if ((i + j) % 2 === 0) g += `<rect x="${i * 36}" y="${j * 36}" width="36" height="36" fill="#ff8a7a" opacity=".55"/>`; for (let i = 0; i < 7; i++) for (let j = 0; j < 5; j++) g += `<circle cx="${i * 36 + 18}" cy="${j * 36 + 18}" r="7" fill="none" stroke="#7b61ff" stroke-width="2"/>`; return g; })()}</g>
@@ -635,7 +635,7 @@ const S1 = {
   skills: ['Patterns', 'Counting ways', 'Fibonacci numbers'],
   img: { src: 'img/p5/s1-banner.webp', alt: 'Learners and their teacher admiring the spiral pattern of a giant sunflower and pine cones in a flower garden in Baguio' },
   explore: {
-    img: { src: 'img/p5/s1-explore.webp', alt: 'A boy climbing the stairs of an apartment building one or two steps at a time while a friend counts from the landing' },
+    img: { src: 'img/p5/s1-explore.webp', alt: 'Migo runs up the stairs of a building while Amina watches from the landing above; a jeepney passes on the street below.' },
     setup: 'The elevator in Building 128 is under repair, so Migo walks up. Each time, he climbs either <b>1 step</b> or <b>2 steps</b>. Amina wonders: "How many different ways can you climb a flight of <b>10 steps</b>?"',
     steps: [
       { who: 'weiming', mood: 'think', text: 'Ten steps is too many to list. Let me start small. 1 step: only (1). 2 steps: (1,1) or (2), which is 2 ways. 3 steps: (1,1,1), (1,2), (2,1): 3 ways.' },

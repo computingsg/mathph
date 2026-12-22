@@ -195,8 +195,8 @@ const t22 = {
     <g transform="rotate(6 312 132)"><rect x="268" y="92" width="88" height="82" rx="4" fill="#fff3b0" ${S} stroke-width="2.4"/>
       <text x="312" y="120" text-anchor="middle" ${HF} font-size="16" fill="#7b61ff">Suppose</text><text x="312" y="140" text-anchor="middle" ${HF} font-size="16" fill="#7b61ff">it holds</text><text x="312" y="162" text-anchor="middle" ${HF} font-size="20" fill="#d6453a">12 L!</text></g>`, 'Two taps filling a tank of unknown size, with a note saying suppose it holds 12 liters'),
   explore: {
-    setup: 'For Independence Day, the residents\' association needs a batch of paper stars to decorate the ground floor of their apartment building in Marawi. <b>Amina</b> can fold the whole batch by herself in <b>3 hours</b>. <b>Kidlat</b> needs <b>6 hours</b>. Nobody has said how many stars are in the batch!',
-    img: { src: 'img/p4/t22-explore.webp', alt: 'Amina and Kidlat folding red and white paper stars on the ground floor of an apartment building' },
+    setup: 'For Independence Day, the neighborhood association needs a batch of paper stars to decorate the community hall in Marawi. <b>Amina</b> can fold the whole batch by herself in <b>3 hours</b>. <b>Kidlat</b> needs <b>6 hours</b>. Nobody has said how many stars are in the batch!',
+    img: { src: 'img/p4/t22-explore.webp', alt: 'Amina and Kidlat fold red, blue and yellow paper stars in an open hall with carved Maranao okir panels, with Lake Lanao behind them.' },
     svgArt: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#eef4fb"/>
       <rect x="0" y="0" width="340" height="40" rx="20" fill="#d9e3f2"/>
       <rect x="18" y="40" width="26" height="250" fill="#f3e3c8" ${S} stroke-width="2.4"/><rect x="296" y="40" width="26" height="250" fill="#f3e3c8" ${S} stroke-width="2.4"/>
@@ -392,7 +392,7 @@ const S3 = {
   title: 'Two Numbers, One Place',
   intro: 'Migo lives in Tower B, in <b>Unit 5-12</b>. His cousin went to <b>Unit 12-05</b> instead and knocked on a stranger\'s door! Find out why one place needs <b>two numbers</b>, and why their <b>order</b> matters so much.',
   skills: ['Order matters', 'Grids and coordinates', 'Area on a grid'],
-  img: { src: 'img/p4/s3-banner.webp', alt: 'A tall apartment building with many floors of corridors and a playground' },
+  img: { src: 'img/p4/s3-banner.webp', alt: 'Two condo towers at sunset, with star-shaped parols on the balconies and a jeepney and a tricycle passing the gate.' },
   art: () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#dff1ff"/>
     ${A.cloud(250, 70, .55)}${A.cloud(150, 2, .45)}
     <path d="M0 196 h360 v4 q0 20 -20 20 h-320 q-20 0 -20 -20z" fill="#9edcaa"/>

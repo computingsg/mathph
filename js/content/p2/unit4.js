@@ -224,7 +224,7 @@ const S1 = {
   img: { src: 'img/p2/s1-banner.webp', alt: 'A Mid-Autumn night street in Binondo, Manila, hung with lanterns and a big glowing fish lantern; families with rabbit and dragon lanterns stroll past a mooncake stall.' },
   explore: {
     setup: 'At the Mid-Autumn (Mooncake) Festival in Binondo, Manila, Migo\'s Lolo hangs a lantern with a number puzzle on it. "Put 1 to 9 in the grid so that every row, column and diagonal adds up to the same number." Some numbers are already there. What are A, B and C?',
-    img: { src: 'img/p2/s1-explore.webp', alt: 'On the corridor of an apartment building at night, Migo\'s Lolo points up at a round paper lantern marked with a 3 by 3 grid of squares, with mooncakes and tea on a small table and a full moon above.' },
+    img: { src: 'img/p2/s1-explore.webp', alt: 'In old Binondo at night, Migo and his Lolo look up at a big glowing paper lantern marked with a 3 by 3 grid. Mooncakes and tea are on a small table, with a kalesa and a full moon behind.' },
     art: () => magic([8, 'A', 6, 3, 5, 'B', 4, 'C', 2], { label: 'A 3 by 3 magic square: top row 8, A, 6; middle row 3, 5, B; bottom row 4, C, 2' }),
     steps: [
       { who: 'chloe', mood: 'think', text: 'First I need to know the magic total.' },

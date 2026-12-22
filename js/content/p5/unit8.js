@@ -33,7 +33,7 @@ const t20 = {
   skills: ['Distance = speed × time', 'Writing an equation', 'Two-part journeys'],
   img: { src: 'img/p5/t20-banner.webp', alt: 'A field trip bus of waving learners driving along a winding road towards a farm' },
   explore: {
-    img: { src: 'img/p5/t20-explore.webp', alt: 'A boy cycling past his grandmother\'s apartment building as she waves from the balcony, then walking his bicycle home' },
+    img: { src: 'img/p5/t20-explore.webp', alt: 'Migo cycles up to Lola\'s apartment with groceries in his basket as she waves from her balcony.' },
     setup: 'Migo cycles to Lola\'s apartment at <b>12 km/h</b> to bring her some groceries. When he is ready to leave, his tire is flat, but he does not fuss: he walks his bicycle home along the same route at <b>4 km/h</b>. The whole trip takes <b>2 hours</b>. How far is Lola\'s apartment?',
     steps: [
       { who: 'chloe', mood: 'think', text: 'We know the speeds and the total time, but not the distance or each part\'s time.' },
@@ -97,7 +97,7 @@ const t21 = {
   title: 'Heads and Legs with Equations',
   intro: 'Chickens and rabbits, cars and motorcycles, right and wrong answers: two kinds of things mixed together. Name one unknown, write the total, and the equation does the rest.',
   skills: ['Supposition', 'One unknown', 'Checking both totals'],
-  img: { src: 'img/p5/t21-banner.webp', alt: 'A parking lot beside apartment buildings with cars and a row of motorcycles' },
+  img: { src: 'img/p5/t21-banner.webp', alt: 'Amina and Kidlat lean on a bamboo fence and watch chickens and rabbits feeding on a farm in Batangas.' },
   explore: {
     img: { src: 'img/p5/t21-explore.webp', alt: 'Three learners leaning on a fence to count the chickens and rabbits in a farm pen' },
     setup: 'At a farm in Lipa, Batangas, a pen holds chickens and rabbits. Amina counts <b>20 heads</b>. Kidlat counts <b>56 legs</b>. How many of each animal are there?',
@@ -162,7 +162,7 @@ const s3 = {
   title: 'Math Story: Counting Across the River',
   intro: 'Two groups of friends at the Marikina River Park shout to each other across the river. "Send one over and we\'ll be equal!" Can you find how many are in each group?',
   skills: ['Giving and taking', 'Ages', 'Two unknowns'],
-  img: { src: 'img/p5/s3-banner.webp', alt: 'A footbridge over the river in a city park in Marikina with children walking across' },
+  img: { src: 'img/p5/s3-banner.webp', alt: 'Two groups of friends on opposite banks of a river in Marikina call to each other while a boy crosses the footbridge.' },
   explore: {
     img: { src: 'img/p5/s3-explore.webp', alt: 'Two groups of children waving to each other from opposite banks of a park river, with a footbridge behind' },
     setup: 'Dindo\'s group and Ana Mae\'s group are on opposite banks. Dindo calls: "If one of you crosses the bridge to us, our groups will be <b>equal</b>!" Ana Mae replies: "If one of <i>you</i> crosses to us, we\'ll have <b>twice as many</b> as you!" How many are in each group?',

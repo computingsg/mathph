@@ -325,7 +325,7 @@ const L2 = {
   title: 'Math in Life: Why Are Wheels Round?',
   intro: 'Every point on the edge of a circle is the <b>same distance</b> from its center. So when a round wheel rolls, its center (where the axle is) stays at the <b>same height</b>, and the ride is smooth. A square wheel\'s center would bump up and down at every corner!',
   skills: ['The center of a circle', 'Same distance all around', 'Shapes that roll'],
-  img: { src: 'img/p1/l2-banner.webp', alt: 'Children ride bikes and scooters along a bike lane in a riverside park, where otters swim and kingfishers perch.' },
+  img: { src: 'img/p1/l2-banner.webp', alt: 'Children ride a bicycle, a scooter and a pedicab along a seaside promenade, past a kakanin cart with big wooden wheels and bangkas on the bay.' },
   explore: {
     setup: 'Kidlat draws a bicycle with <b>square</b> wheels for fun. "Why not?" he asks. "A square has 4 equal sides!" Why are real wheels round?',
     img: { src: 'img/p1/l2-explore.webp', alt: 'Under a mango tree, Kidlat holds up his drawing of a bicycle with square wheels and Tala laughs beside him. A real bicycle with round wheels stands by a nipa hut.' },

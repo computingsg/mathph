@@ -356,7 +356,7 @@ const t09 = {
   title: 'Clever Circle Areas I',
   intro: 'Many curvy shapes are just circles, semicircles or quarter circles with pieces added or taken away. Find the simple shapes hiding inside, then add or subtract.',
   skills: ['Area of a circle', 'Add and subtract shapes', 'The leaf shape'],
-  img: { src: 'img/p6/t09-banner.webp', alt: 'Four painted cloths with circle, petal, ring and leaf patterns hang on a line in a school art room' },
+  img: { src: 'img/p6/t09-banner.webp', alt: 'Tala paints at the Sinulog festival in Cebu City beside four tiles with circle, petal, ring and leaf patterns, as dancers in red and gold perform.' },
   explore: {
     setup: 'For a Sinulog festival art contest in Cebu City, Tala is designing a painted tile. It is a <b>10 cm</b> square with two quarter circles, centered at opposite corners. Where they overlap is a leaf shape, which she will paint green. What is the area of the leaf? (π = 3.14)',
     img: { src: 'img/p6/t09-explore.webp', alt: 'Tala paints a green leaf shape on a square tile at an art lesson while classmates work behind her' },
@@ -424,10 +424,10 @@ const t10 = {
   title: 'Clever Circle Areas II',
   intro: 'Some shaded areas look impossible until you move a piece, or notice that two shaded parts are equal. Then the answer falls out with almost no work.',
   skills: ['Equal shaded parts', 'Cut and move', 'Scaling circles'],
-  img: { src: 'img/p6/t10-banner.webp', alt: 'A curved lawn with two trees beside a rectangular flower bed in a subdivision garden, with residents walking on the path' },
+  img: { src: 'img/p6/t10-banner.webp', alt: 'A curved lawn beside a rectangular flower bed of sampaguita, gumamela and santan in a barangay garden, where a lola and a girl walk their dog.' },
   explore: {
     setup: 'Kidlat is planning the community garden. A quarter-circle lawn of radius <b>20 m</b> and a rectangular flower bed <b>20 m</b> long share one corner. The part of the lawn outside the bed has the <b>same area</b> as the part of the bed outside the lawn. How wide is the bed? (π = 3.14)',
-    img: { src: 'img/p6/t10-explore.webp', alt: 'Kidlat kneels with a clipboard plan beside a curved lawn and a roped-off rectangular flower bed while a resident waters plants' },
+    img: { src: 'img/p6/t10-explore.webp', alt: 'Kidlat kneels with a clipboard beside a roped-off rectangular bed on the grass while a lola waters the flowers.' },
     art: () => quarterRect(20, 15.7),
     steps: [
       { who: 'arjun', mood: 'think', text: 'Neither of those two odd-shaped parts has a formula. How can I compare them?' },
@@ -624,10 +624,10 @@ const L1 = {
   title: 'Sprinklers on the Rooftop Farm',
   intro: 'In Philippine cities, some vegetables now grow on rooftops, even on top of parking buildings! Each sprinkler waters a circle. Where should they go, and how much ground stays dry?',
   skills: ['Circle areas in real life', 'Overlaps and gaps', 'Quarter circles at corners'],
-  img: { src: 'img/p6/l1-banner.webp', alt: 'Rows of raised vegetable beds with spinning sprinklers on top of a multi-level parking building among apartment buildings' },
+  img: { src: 'img/p6/l1-banner.webp', alt: 'A rooftop farm in Metro Manila at sunset: beds of pechay, kangkong and tomatoes with sprinklers, above the city and the bay.' },
   explore: {
     setup: 'A rooftop farm on top of a multi-level parking building is a <b>20 m</b> by <b>10 m</b> rectangle. Mr. Tan has two sprinklers that each water a circle of radius <b>5 m</b>. (π = 3.14)',
-    img: { src: 'img/p6/l1-explore.webp', alt: 'Mr. Tan in a straw hat adjusts a sprinkler between vegetable beds on a rooftop farm while Migo and Amina watch' },
+    img: { src: 'img/p6/l1-explore.webp', alt: 'Mr. Tan, in a straw hat, adjusts a sprinkler between vegetable beds on a rooftop farm while Migo and Amina laugh at the spray.' },
     art: () => farm(20, 10, [[5, 5, 5], [15, 5, 5]], { label: 'A 20 m by 10 m rooftop farm with two sprinklers, each watering a circle of radius 5 m that fits inside one half of the farm' }),
     steps: [
       { who: 'weiming', mood: 'think', text: 'Where should the sprinklers go so that the circles stay on the farm and don\'t waste water?' },

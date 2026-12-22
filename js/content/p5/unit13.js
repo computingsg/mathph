@@ -19,7 +19,7 @@ const cz = {
   skills: ['Choosing a strategy', 'Spotting patterns', 'Checking'],
   img: { src: 'img/p5/cz-banner.webp', alt: 'Learners climbing a colorful staircase toward a golden trophy' },
   explore: {
-    img: { src: 'img/p5/cz-explore.webp', alt: 'A girl in school uniform running up the steps to the elevator lobby of a condo building' },
+    img: { src: 'img/p5/cz-explore.webp', alt: 'Amina runs up the steps of a condo building to her Tita, who waits with open arms under star-shaped parols.' },
     title: 'How to Tackle a Tough Problem',
     setup: 'Amina is visiting her Tita in Quezon City. She climbs the <b>5</b> steps up to the elevator lobby of the condo building. Each time she climbs <b>1</b> step or <b>2</b> steps. In how many different ways can she reach the top?',
     art: () => stairs(5),

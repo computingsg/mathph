@@ -150,7 +150,7 @@ const t13 = {
   title: 'Winning Strategies',
   intro: 'Some games can be won <b>every single time</b>, if you know the secret! Learn to work backwards from the end of a game and always stay in control.',
   skills: ['Working backwards', 'Remainders', 'Key positions'],
-  img: { src: 'img/p5/t13-banner.webp', alt: 'A lolo and his grandson playing sungka at a stone table on the ground floor of an apartment building' },
+  img: { src: 'img/p5/t13-banner.webp', alt: 'A lolo and his grandson play sungka at a school fair while other children cheer them on.' },
   explore: {
     img: { src: 'img/p5/t13-explore.webp', alt: 'Two children playing a take-away game with a pile of candies at a school fair booth' },
     setup: 'At the school fair, Paolo runs a game booth to raise money for a children\'s charity. There are <b>30 ice-cream sticks</b>. Two players take turns removing <b>1, 2 or 3</b> sticks. Whoever takes the <b>last stick</b> wins a prize. Paolo always seems to win… what is his secret?',

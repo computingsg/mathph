@@ -28,7 +28,7 @@ const t09 = {
   intro: 'Strange shapes are easy when you <b>cut</b> them into pieces you know, or <b>fill</b> them up into a bigger shape and take away the extra. Become a shape surgeon!',
   skills: ['Cutting', 'Filling up', 'Composite figures'],
   explore: {
-    img: { src: 'img/p5/t09-explore.webp', alt: 'A grandfather and two children building a rectangular planter in a triangular corner of a community garden' },
+    img: { src: 'img/p5/t09-explore.webp', alt: 'Lolo Ramon and two children build a rectangular wooden planter beside a bamboo fence in a community garden.' },
     setup: 'At the barangay community garden, Lolo Ramon has a plot shaped like a <b>right triangle</b>. He builds a rectangular planter in the corner with the right angle so that its far corner just touches the slanted fence. The fence leaves a gap of <b>3 m</b> above the planter and <b>5 m</b> beside it. What is the area of the planter?',
     steps: [
       { who: 'arjun', mood: 'think', text: 'We don\'t know the length or the width of the planter at all! How can we find its area?', art: () => triRect(3, 5) },
@@ -267,7 +267,7 @@ const L1 = {
   title: 'Math in Life: Packing with the Least Material',
   intro: 'Delivery riders, shops and families all wrap parcels. Stack the boxes the smart way and you save paper, tape and money, and help the environment too!',
   skills: ['Surface area', 'Comparing arrangements', 'Real-life saving'],
-  img: { src: 'img/p5/l1-banner.webp', alt: 'A delivery rider stacking parcels on a trolley at the elevator lobby of a condo building with two children helping' },
+  img: { src: 'img/p5/l1-banner.webp', alt: 'A delivery rider stacks parcels on a trolley beside his motorcycle outside a house gate while two children help.' },
   explore: {
     img: { src: 'img/p5/l1-explore.webp', alt: 'A boy and his mother wrapping three stacked gift boxes in brown paper' },
     setup: 'Paolo is sending three identical gift boxes to his cousins in Davao by courier. Each box is <b>8 cm × 5 cm × 2 cm</b>. He will stack them into one block and wrap it in brown paper. Which way uses the <b>least</b> paper?',
