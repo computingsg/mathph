@@ -105,7 +105,7 @@ const t05 = {
   title: 'Heavier or Lighter?',
   intro: 'On a balance, the <b>heavier</b> side goes <b>down</b> and the lighter side goes up. When the two sides are <b>level</b>, they weigh the same. Then you can <b>swap</b> one side for the other: if 1 pineapple balances 3 apples, a pineapple can be swapped for 3 apples.',
   skills: ['Heavier side goes down', 'Level means equal', 'Swap equal things'],
-  img: { src: 'img/p1/t05-banner.webp', alt: 'A smiling fruit seller at a palengke in Davao stands behind a balance scale, with durians, mangoes, pineapples, apples, mangosteens and rambutans.' },
+  img: { src: 'img/p1/t05-banner.webp', alt: 'A smiling fruit seller at a palengke in Davao holds up a balance scale, surrounded by durians, mangoes, pineapples, apples, mangosteens and rambutans.' },
   explore: {
     setup: 'At the palengke in Davao, Amina sees a balance. <b>1 pineapple</b> balances <b>3 apples</b>. Then <b>1 durian</b> balances <b>2 pineapples</b>. How many apples would balance the durian?',
     img: { src: 'img/p1/t05-explore.webp', alt: 'Amina watches the fruit seller at a hanging balance: one durian on one pan and two pineapples on the other.' },
@@ -257,7 +257,7 @@ const S2 = {
   explore: {
     title: 'Making Milo for Lolo',
     setup: 'On Saturday morning, Tala wants to make Milo for Lolo. The jobs are: fill the kettle (<b>1</b> min), boil the water (<b>8</b> min), wash the cup (<b>2</b> min), find the Milo tin (<b>1</b> min), stir the Milo with hot water (<b>1</b> min). Doing them one by one takes 13 minutes. Can she be faster?',
-    img: { src: 'img/p1/s2-explore.webp', alt: 'Tala stands on a stool to wash a cup at the kitchen sink while Lolo reads the newspaper at the table beside a teapot.' },
+    img: { src: 'img/p1/s2-explore.webp', alt: 'Tala stands on a stool to wash a cup at the kitchen sink while Lolo reads the newspaper at the table with a cup beside him.' },
     art: () => timeline([{ name: 'fill kettle', from: 0, len: 1 }, { name: 'boil water', from: 1, len: 8 }, { name: 'wash cup', from: 1, len: 2 }, { name: 'find Milo', from: 3, len: 1 }, { name: 'stir', from: 9, len: 1 }], { n: 10, label: 'Time line: fill kettle 0 to 1, boil water 1 to 9, wash cup 1 to 3, find Milo 3 to 4, stir 9 to 10' }),
     steps: [
       { who: 'chloe', mood: 'think', text: '1 + 8 + 2 + 1 + 1 = 13 minutes. That\'s a long wait for Lolo.' },

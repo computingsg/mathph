@@ -189,10 +189,10 @@ const L4 = {
   title: 'Math in Life: How Many Games?',
   intro: 'In a <b>round robin</b>, every player plays every other player <b>once</b>. To count the games, draw each player as a dot and join every pair with a line. Each line is one game. It is the same as counting line segments: 1 + 2 + 3 + …',
   skills: ['Draw dots and lines', 'Each pair plays once', 'Spot the pattern'],
-  img: { src: 'img/p1/l4-banner.webp', alt: 'At the barangay hall, children cheer as two of them play carrom on a wooden board.' },
+  img: { src: 'img/p1/l4-banner.webp', alt: 'At the barangay hall, decorated for the fiesta, children cheer as two of them play sungka with shells on a long wooden board.' },
   explore: {
-    setup: 'During the town fiesta in Bacolod, <b>6</b> children enter a carrom competition at the barangay hall. Every pair of children plays each other <b>once</b>. How many games will be played?',
-    img: { src: 'img/p1/l4-explore.webp', alt: 'Children gather around a carrom board at a low table, watching a game.' },
+    setup: 'During the town fiesta in Bacolod, <b>6</b> children enter a sungka competition at the barangay hall. Every pair of children plays each other <b>once</b>. How many games will be played?',
+    img: { src: 'img/p1/l4-explore.webp', alt: 'Six children gather around a sungka board on a low bamboo table, two playing and the others watching.' },
     art: () => roundRobin(6, { label: '6 players in a circle, every pair joined by a line: 15 lines' }),
     steps: [
       { who: 'chloe', mood: 'think', text: 'Each child plays 5 others. So is it 6 × 5 = 30 games?' },

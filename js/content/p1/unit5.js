@@ -188,7 +188,7 @@ const t13 = {
   img: { src: 'img/p1/t13-banner.webp', alt: 'Four children build with wooden cubes on a playmat: a tall tower, some steps and a pile of blocks.' },
   explore: {
     setup: 'Kidlat builds stairs with cubes for his toy cars. When he finishes playing, he will pack every cube back into the box. How many cubes did he use? (No cubes are hidden behind.)',
-    img: { src: 'img/p1/t13-explore.webp', alt: 'Kidlat builds a stepped wall of wooden blocks for his toy cars while Tala watches with her chin in her hand.' },
+    img: { src: 'img/p1/t13-explore.webp', alt: 'Kidlat builds a stepped wall of wooden blocks for his red toy car while Tala watches with her chin in her hands.' },
     art: () => isoCubes(wall([3, 2, 1]), { label: 'A staircase of cubes in one row: towers 3, 2 and 1 high', maxw: 200 }),
     steps: [
       { who: 'arjun', mood: 'think', text: 'I can see lots of faces. Do I count the faces?' },

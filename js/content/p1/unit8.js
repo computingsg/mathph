@@ -13,7 +13,7 @@ const t22 = {
   img: { src: 'img/p1/t22-banner.webp', alt: 'A sorbetero (ice-cream vendor) at his cart under a big umbrella serves a family in the park.' },
   explore: {
     setup: 'At Mang Ramon\'s sorbetes cart in Rizal Park, Tala waits patiently for her turn. She is <b>4th from the front</b> and <b>3rd from the back</b> of the queue. How many people are in the queue?',
-    img: { src: 'img/p1/t22-explore.webp', alt: 'Six children line up at a sorbetes cart in the shade of the trees. The sorbetero cuts a block of ice cream.' },
+    img: { src: 'img/p1/t22-explore.webp', alt: 'Six children line up at a painted sorbetes cart with a big umbrella. The sorbetero holds an ice-cream cone.' },
     art: () => queue(6, { hl: [4], label: 'A queue of 6 people; the 4th from the front, Tala, is in red' }),
     steps: [
       { who: 'chloe', mood: 'think', text: '4 + 3 = 7 people?' },
@@ -107,7 +107,7 @@ const t24 = {
   title: 'Sum and Difference',
   intro: 'If you know how many two people have <b>altogether</b> (the sum) and how many <b>more</b> one has (the difference), draw two bars. Take away the extra part: what is left is <b>two equal parts</b>. Halve it to find the smaller amount, then add the extra for the bigger amount.',
   skills: ['Draw two bars', 'Take away the extra', 'Halve, then add back'],
-  img: { src: 'img/p1/t24-banner.webp', alt: 'Children play marbles (holen) in a chalk circle under a tree near apartment buildings, with a dragon slide in the playground.' },
+  img: { src: 'img/p1/t24-banner.webp', alt: 'Children play marbles (holen) in a chalk circle under a big tree in the barangay plaza, near a basketball hoop and a parked tricycle.' },
   explore: {
     setup: 'Tala and Kidlat have <b>10</b> marbles altogether. Tala has <b>2 more</b> than Kidlat. How many marbles does each of them have?',
     img: { src: 'img/p1/t24-explore.webp', alt: 'Tala and Kidlat squat on the ground outside a nipa hut and play holen (marbles) around a ring drawn in the soil.' },

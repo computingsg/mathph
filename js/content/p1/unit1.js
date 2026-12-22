@@ -60,10 +60,10 @@ const t01 = {
   title: 'Tens and Ones: Place Value',
   intro: 'In a number, <b>where</b> a digit sits tells you what it is worth. In <b>36</b>, the 3 is in the <b>tens</b> place, so it means 3 tens, or 30. The 6 is in the <b>ones</b> place, so it means 6 ones. The same digit can be worth different amounts in different places!',
   skills: ['Tens and ones', 'The same digit, different values', 'Hundreds (a peek ahead)'],
-  img: { src: 'img/p1/t01-banner.webp', alt: 'In a Grade 1 classroom, children bundle ice-cream sticks into tens with rubber bands while their teacher smiles.' },
+  img: { src: 'img/p1/t01-banner.webp', alt: 'In a Grade 1 classroom, two children bundle ice-cream sticks into tens with rubber bands while their teacher smiles.' },
   explore: {
     setup: 'Tala\'s apartment building in Cebu City is Building <b>66</b>. "The two 6s look the same," she says. "Do they mean the same thing?"',
-    img: { src: 'img/p1/t01-explore.webp', alt: 'Tala, in a yellow dress, points up at her apartment building in Cebu City. A sari-sari store is on the ground floor and a tricycle is parked outside.' },
+    img: { src: 'img/p1/t01-explore.webp', alt: 'Tala points up at her apartment building in Cebu City. A sari-sari store is on the ground floor and a tricycle is parked outside.' },
     art: () => blocks(0, 6, 6, { label: '66 in base-ten blocks: 6 tens rods and 6 ones cubes' }),
     steps: [
       { who: 'chloe', mood: 'think', text: 'They are both 6. So they must be the same… right?' },
@@ -168,7 +168,7 @@ const t03 = {
   title: 'Reading Numbers',
   intro: 'We read numbers from the <b>left</b>: hundreds, then tens, then ones. Say the <b>hundreds</b>, then the rest: <b>245</b> is "two hundred forty-five". A <b>0</b> is not read out: <b>307</b> is "three hundred seven", and <b>50</b> is just "fifty".',
   skills: ['Read from the left', 'Zeros are silent', 'Number words'],
-  img: { src: 'img/p1/t03-banner.webp', alt: 'Children wave from a city bus window at a colorful jeepney and a bus at a waiting shed on a sunny street.' },
+  img: { src: 'img/p1/t03-banner.webp', alt: 'Children wave from a city bus window at a colorful jeepney passing a waiting shed on a shady street.' },
   explore: {
     setup: 'On the bus, Amina sees the number <b>170</b> on the front of a bus. Kidlat reads it as "one seven zero". Amina reads it as "one hundred seventy". Who is reading it the right way?',
     img: { src: 'img/p1/t03-explore.webp', alt: 'Kidlat and Amina sit on a city bus seat. Amina points out of the window at another bus while Kidlat thinks.' },

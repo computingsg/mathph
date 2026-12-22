@@ -145,7 +145,7 @@ const t18 = {
   title: 'Missing Digits in + and −',
   intro: 'Some digits in a column sum are hidden. Start with the <b>ones</b> column: what digit makes it work? Then do the <b>tens</b>. Watch out for <b>carrying</b> (when the ones make 10 or more) and <b>borrowing</b> (when you subtract a bigger ones digit). Always check by working out the whole sum.',
   skills: ['Ones column first', 'Carry and borrow', 'Check the whole sum'],
-  img: { src: 'img/p1/t18-banner.webp', alt: 'Two children do their homework at a kitchen table set with sandwiches and cups of tea.' },
+  img: { src: 'img/p1/t18-banner.webp', alt: 'Two children do their homework at a kitchen table set with pandesal, green pandan jam and two cups.' },
   explore: {
     setup: 'Tala spilled pandan jam on her homework. She wipes it up and does not give up. Two digits are hidden: <b>3A + B4 = 59</b>. What are A and B?',
     img: { src: 'img/p1/t18-explore.webp', alt: 'Tala holds her face in dismay: a blob of green pandan jam has landed on her open homework book.' },
