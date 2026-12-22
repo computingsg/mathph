@@ -232,7 +232,7 @@ const t22 = {
       solution: ['Suppose Aling Nena has ₱12.', 'Palengke: [[f:1/3]] of ₱12 = ₱4. Panaderya: [[f:1/4]] of ₱12 = ₱3.',
         unitBar(12, [{ k: 4, c: '#c9bdff', t: '₱4' }, { k: 3, c: '#ffd2cc', t: '₱3' }, { k: 5, c: '#fff', t: '₱5 left' }], { label: 'A bar of ₱12 split into ₱4, ₱3 and ₱5' }),
         'Left: ₱12 − ₱4 − ₱3 = ₱5, which is [[f:5/12]] of ₱12.', 'So <b>[[f:5/12]]</b> of her money is left. (Try supposing ₱24: ₱8 + ₱6 spent, ₱10 left, and [[f:10/24]] = [[f:5/12]] ✓)'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: 'At the school supply store, a folder costs <b>3 times</b> as much as a pencil. A school bag costs <b>5 times</b> as much as a file. With the money for <b>2 school bags</b>, how many pencils can you buy?',
+    { id: 'b', level: 1, type: 'blanks', prompt: 'At the school supply store, a folder costs <b>3 times</b> as much as a pencil. A school bag costs <b>5 times</b> as much as a folder. With the money for <b>2 school bags</b>, how many pencils can you buy?',
       template: '{0} pencils', blanks: [{ answer: 30 }],
       hint: 'No prices are given, so suppose a pencil costs ₱1. Then work out the folder and the school bag.',
       solution: ['Suppose a pencil costs ₱1.', 'A folder costs 3 × ₱1 = ₱3. A school bag costs 5 × ₱3 = ₱15.', '2 school bags cost 2 × ₱15 = ₱30.', '₱30 buys 30 ÷ 1 = <b>30 pencils</b>. (Supposing the pencil costs ₱5 gives the same answer!)'] },

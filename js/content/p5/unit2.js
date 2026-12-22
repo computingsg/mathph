@@ -179,7 +179,7 @@ const t03 = {
       hint: '"As long as possible" and "nothing wasted" means the GCF of 45 and 75.',
       solution: ['Factors of 45: 1, 3, 5, 9, 15, 45. Factors of 75: 1, 3, 5, 15, 25, 75.', 'GCF = <b>15</b>, so each piece is 15 cm long.', '45 ÷ 15 = 3 and 75 ÷ 15 = 5, so there are 3 + 5 = <b>8</b> pieces.'] },
     { id: 'c', level: 1, type: 'mcq', prompt: 'Which of these problems are solved by finding the <b>LCM</b>?',
-      options: ['Two lights blink every 4 s and every 6 s. When do they next blink together?', 'Share 24 apples and 36 oranges equally among as many baskets as possible.', 'Find the smallest number of sweets that can be packed in 5s or in 8s with none left over.', 'Cut a 20 cm by 28 cm card into the biggest squares possible.'], answer: [0, 2],
+      options: ['Two lights blink every 4 s and every 6 s. When do they next blink together?', 'Share 24 apples and 36 oranges equally among as many baskets as possible.', 'Find the smallest number of candies that can be packed in 5s or in 8s with none left over.', 'Cut a 20 cm by 28 cm card into the biggest squares possible.'], answer: [0, 2],
       hint: '"Together again" and "smallest number that fits both" point to the LCM. "Biggest pieces" and "as many groups as possible" point to the GCF.',
       solution: ['A: blinking together again happens at common multiples of 4 and 6, so this is the LCM (12 s) ✓.', 'B: as many baskets as possible is the GCF of 24 and 36 (12 baskets) ✗.', 'C: the smallest number that 5 and 8 both divide into is the LCM (40) ✓.', 'D: the biggest square is the GCF of 20 and 28 (4 cm) ✗.'] },
     { id: 'd', level: 2, type: 'blanks', prompt: 'At a bus terminal in Cubao, the Route 10 bus leaves every <b>12 minutes</b> and the Route 63 bus leaves every <b>15 minutes</b>. Both buses leave together at <b>6:30 a.m.</b> When do they next leave together?',
@@ -353,7 +353,7 @@ const t05 = {
   },
   keys: [
     { title: 'Prime factorization', text: 'Write a number as a product of primes: 84 = 2 × 2 × 3 × 7. Use a factor tree, or keep dividing by 2, 3, 5, 7, 11, … Every number has only <b>one</b> prime factorization.' },
-    { title: 'Index notation', text: '2 × 2 × 2 is written 2<sup>3</sup> ("2 cubed"). So 360 = 2<sup>3</sup> × 3<sup>2</sup> × 5.' },
+    { title: 'Exponent notation', text: '2 × 2 × 2 is written 2<sup>3</sup> ("2 cubed"). So 360 = 2<sup>3</sup> × 3<sup>2</sup> × 5.' },
     { title: 'Counting factors', text: 'Add 1 to each power and multiply: 360 = 2<sup>3</sup> × 3<sup>2</sup> × 5<sup>1</sup> has (3+1) × (2+1) × (1+1) = 24 factors.' },
     { title: 'Puzzle power', text: 'When numbers multiply to a given product (ages, room numbers, prices), factorize the product first. The primes show you every possibility.' },
   ],
@@ -410,7 +410,7 @@ const t06 = {
     ${leo({ x: 290, y: 120, s: .72, pose: 'point', mood: 'think' })}`, 'Number cards and a magnifying glass, with Tarsi the tarsier'),
   explore: {
     img: { src: 'img/p5/t06-explore.webp', alt: 'Two children examining a smudged receipt at a neighborhood sari-sari store' },
-    setup: 'Mang Ramon\'s sari-sari store sold <b>72 identical packets</b> of biscuits to a school canteen. The receipt got wet: the total shows <b>₱□67.9□</b>, with the first and last digits smudged. Mang Ramon wants to charge the canteen exactly the right amount, not a centavo more. Every packet costs the same. What was the total?',
+    setup: 'Mang Ramon\'s sari-sari store sold <b>72 identical packets</b> of crackers to a school canteen. The receipt got wet: the total shows <b>₱□67.9□</b>, with the first and last digits smudged. Mang Ramon wants to charge the canteen exactly the right amount, not a centavo more. Every packet costs the same. What was the total?',
     steps: [
       { who: 'weiming', mood: 'think', text: 'In centavos, the total is a 5-digit number □679□. It must be a multiple of 72, because 72 packets cost the same. But I can\'t divide by 72 without knowing the digits!' },
       { who: 'leo', text: 'Split 72 into <b>8 × 9</b> (they share no common factor). The total must divide by 8 <b>and</b> by 9. Each has a quick test that only needs some of the digits.' },
@@ -562,7 +562,7 @@ const t08 = {
     steps: [
       { who: 'aisyah', text: 'Let me try 6 ' + STAR + ' 4. Put a = 6 and b = 4 into the rule: 2 × 6 − 4 + 5 = <b>13</b>.', art: () => machine(6, 4, '2a − b + 5', 13) },
       { who: 'weiming', mood: 'think', text: 'Is 4 ' + STAR + ' 6 the same? 2 × 4 − 6 + 5 = <b>7</b>. Different! The <b>order matters</b> for this rule: the first number is always a.' },
-      { who: 'leo', text: 'With brackets, work <b>inside first</b>. 6 ' + STAR + ' (3 ' + STAR + ' 4): first 3 ' + STAR + ' 4 = 2 × 3 − 4 + 5 = 7. Then 6 ' + STAR + ' 7 = 12 − 7 + 5 = <b>10</b>.' },
+      { who: 'leo', text: 'With parentheses, work <b>inside first</b>. 6 ' + STAR + ' (3 ' + STAR + ' 4): first 3 ' + STAR + ' 4 = 2 × 3 − 4 + 5 = 7. Then 6 ' + STAR + ' 7 = 12 − 7 + 5 = <b>10</b>.' },
       { who: 'arjun', mood: 'think', text: 'Can we go backwards? If x ' + STAR + ' 3 = 20, then 2 × x − 3 + 5 = 20, so 2 × x + 2 = 20, 2 × x = 18 and <b>x = 9</b>.' },
       { who: 'chloe', text: 'Some rules are written in words, like "a ' + TRI + ' b means add b numbers in a row, starting from a". Then 4 ' + TRI + ' 3 = 4 + 5 + 6 = <b>15</b>. Read the rule slowly and copy the pattern exactly!' },
     ],
@@ -570,7 +570,7 @@ const t08 = {
   keys: [
     { title: 'Substitute carefully', text: 'Replace a with the first number and b with the second, everywhere in the rule. Then follow the normal order of operations.' },
     { title: 'Order may matter', text: 'For many new rules, a ' + STAR + ' b ≠ b ' + STAR + ' a. Never swap the numbers unless you have checked the rule.' },
-    { title: 'Brackets first', text: 'Work out the inside of the brackets first. With no brackets, go from left to right.' },
+    { title: 'Parentheses first', text: 'Work out the inside of the parentheses first. With no parentheses, go from left to right.' },
     { title: 'Working backwards', text: 'If the answer is given, write the rule as a number sentence with an unknown, then undo the steps.' },
   ],
   practice: [
@@ -588,7 +588,7 @@ const t08 = {
       solution: ['5 ' + STAR + ' 2 = 2 × 5 + 2 = <b>12</b>', '2 ' + STAR + ' 5 = 2 × 2 + 5 = <b>9</b>', 'The order matters for this rule!'] },
     { id: 'd', level: 2, type: 'blanks', prompt: 'a ' + DIA + ' b = a × b + 1. Work out (2 ' + DIA + ' 3) ' + DIA + ' 4.',
       template: '{0}', blanks: [{ answer: 29 }],
-      hint: 'Brackets first: 2 ' + DIA + ' 3 = ?',
+      hint: 'Parentheses first: 2 ' + DIA + ' 3 = ?',
       solution: ['2 ' + DIA + ' 3 = 2 × 3 + 1 = 7', '7 ' + DIA + ' 4 = 7 × 4 + 1 = <b>29</b>'] },
     { id: 'e', level: 2, type: 'blanks', prompt: 'a ' + STAR + ' b = 3 × a − b + 1. If x ' + STAR + ' 5 = 23, find x.',
       template: 'x = {0}', blanks: [{ answer: 9 }],
@@ -600,7 +600,7 @@ const t08 = {
       solution: ['10 ' + TRI + ' 4 = 10 + 11 + 12 + 13 = <b>46</b>', 'x ' + TRI + ' 4 = 4 × x + 6 = 50, so 4 × x = 44 and x = <b>11</b>.'] },
     { id: 'g', level: 2, type: 'blanks', prompt: 'In a game at the playground, a ' + HASH + ' b means "the <b>larger</b> of a and b" and a ' + DIA + ' b means "the <b>smaller</b> of a and b". Work out (2.5 ' + HASH + ' 1.9) ' + DIA + ' (3 ' + DIA + ' 2.2).',
       template: '{0}', blanks: [{ answer: 2.2 }],
-      hint: 'Work out each bracket first.',
+      hint: 'Work out each pair of parentheses first.',
       solution: ['2.5 ' + HASH + ' 1.9 = 2.5 (the larger)', '3 ' + DIA + ' 2.2 = 2.2 (the smaller)', '2.5 ' + DIA + ' 2.2 = <b>2.2</b> (the smaller)'] },
     { id: 'h', level: 3, type: 'blanks', prompt: 'a ' + HASH + ' b = a × b + a + b. Work out 1 ' + HASH + ' 2 ' + HASH + ' 3 (from left to right). Then find the whole number x for which x ' + HASH + ' x = 35.',
       template: '1 ' + HASH + ' 2 ' + HASH + ' 3 = {0} &nbsp; x = {1}', blanks: [{ answer: 23 }, { answer: 5, label: 'x' }],
@@ -608,10 +608,10 @@ const t08 = {
       solution: ['1 ' + HASH + ' 2 = 2 + 1 + 2 = 5, then 5 ' + HASH + ' 3 = 15 + 5 + 3 = <b>23</b>.', 'x × x + 2 × x = 35. Try x = 5: 25 + 10 = 35 ✓. So x = <b>5</b>.'] },
     { id: 'i', level: 3, type: 'blanks', prompt: 'a ' + STAR + ' b = (a + b) ÷ 2, the number halfway between a and b. Tarsi works out 1 ' + STAR + ' (2 ' + STAR + ' (3 ' + STAR + ' 5)). What does he get?',
       template: '{0}', blanks: [{ answer: 2 }],
-      hint: 'Start with the innermost bracket: 3 ' + STAR + ' 5.',
+      hint: 'Start with the innermost parentheses: 3 ' + STAR + ' 5.',
       solution: ['3 ' + STAR + ' 5 = (3 + 5) ÷ 2 = 4', '2 ' + STAR + ' 4 = (2 + 4) ÷ 2 = 3', '1 ' + STAR + ' 3 = (1 + 3) ÷ 2 = <b>2</b>'] },
   ],
-  adult: '<b>MATATAG link:</b> "defined operations" are not in MATATAG Mathematics Grades 1–6, but they practice <b>GMDAS</b> (order of operations, Grade 5, Q1) and finding unknowns in number sentences (Grade 4, Q4), and prepare children for <b>algebra</b> (Grade 7), where letters stand for numbers. This topic is <b>Enrichment (higher-order thinking)</b>, common in olympiad papers.<br><b>Common mistakes:</b> swapping a and b; ignoring brackets; forgetting the normal order of operations inside the rule.<br><b>Tip:</b> let children invent their own operation and test a friend. Checking whether a ' + STAR + ' b = b ' + STAR + ' a is a lovely early look at "commutative" rules.',
+  adult: '<b>MATATAG link:</b> "defined operations" are not in MATATAG Mathematics Grades 1–6, but they practice <b>GMDAS</b> (order of operations, Grade 5, Q1) and finding unknowns in number sentences (Grade 4, Q4), and prepare children for <b>algebra</b> (Grade 7), where letters stand for numbers. This topic is <b>Enrichment (higher-order thinking)</b>, common in olympiad papers.<br><b>Common mistakes:</b> swapping a and b; ignoring parentheses; forgetting the normal order of operations inside the rule.<br><b>Tip:</b> let children invent their own operation and test a friend. Checking whether a ' + STAR + ' b = b ' + STAR + ' a is a lovely early look at "commutative" rules.',
 };
 
 /* ===================== Story 1: Climbing the Block Stairs ===================== */

@@ -22,12 +22,14 @@ export function fmt(str) {
     .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
 }
 
+// Commas only count as thousands separators ("1,200"), so "2,5" is not read as 25.
+const THOUSANDS = /(^|[^\d.,])([1-9]\d{0,2}(?:,\d{3})+)(?![\d,])/g;
 // Parse what a child types: "0.625", ".5", "7/4", "1 3/4", "1,200", "₱12.50", "PHP 12", "P12", "12 cm", "15 minuto"
 const UNIT = /\s*(km\/h|kph|m\/s|cm²|m²|cm2|m2|hours?|hrs?|oras|seconds?|secs?|segundo|pages?|pahina|pesos?|piso|centavos?|sentimo|cents?|¢|cm|m|km|kg|g|l|ml|years?|taon|minutes?|minuto|mins?|s|h|°|degrees?|digri)$/;
 export function parseNum(raw) {
   if (raw == null) return NaN;
   let s = String(raw).trim().toLowerCase()
-    .replace(/^(?:₱|php|p)\s*(?=[-−–]?[\d.])/, '').replace(/[₱$,]/g, '').replace(/(\d) (?=\d{3}\b)/g, '$1').replace(UNIT, '')
+    .replace(/^(?:₱|php|p)\s*(?=[-−–]?[\d.])/, '').replace(/[₱$]/g, '').replace(THOUSANDS, (_, pre, n) => pre + n.replace(/,/g, '')).replace(/(\d) (?=\d{3}\b)/g, '$1').replace(UNIT, '')
     .replace(/[−–]/g, '-').replace(/÷/g, '/').trim();
   if (s === '') return NaN;
   let m = s.match(/^(-?\d+)\s+(\d+)\s*\/\s*(\d+)$/);

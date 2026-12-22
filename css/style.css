@@ -379,3 +379,15 @@ input.blank.wide{width:12em}
 }
 @media (max-width:400px){.brand-text{font-size:16px}.brand-logo{width:32px;height:32px}.brand{gap:6px}.topnav a{padding:6px 6px;font-size:12.5px}}
 .loading{min-height:200px;display:grid;place-items:center;color:var(--ink-soft);font-weight:800}
+/* Phones: long menu labels (Filipino) wrap to two lines instead of widening the page */
+@media (max-width:560px){
+  .topbar{gap:8px}
+  .brand{flex:0 0 auto}
+  .brand-text small{font-size:10.5px;letter-spacing:.02em}
+  .topnav{flex:0 1 auto;min-width:0;align-items:center}
+  .topnav a{flex:0 1 auto;min-width:min-content;white-space:normal;text-align:center;justify-content:center;line-height:1.15}
+  .lang-toggle{flex:none}
+  .opts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .opts .opt,.opts .opt>span:last-child{min-width:0;overflow-wrap:anywhere}
+}
+@media (max-width:400px){.brand-text b{display:block}.topnav a{padding:6px 4px;font-size:12px}}

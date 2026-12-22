@@ -53,6 +53,9 @@ pc.push([{ kind: 'set', answer: [3, 5] }, '5 or 3', true], [{ kind: 'set', answe
   [{ kind: 'pair', answer: [2, -1] }, '(2, −1)', true], [{ kind: 'pair', answer: [2, -1] }, '(-1, 2)', false],
   [{ kind: 'ineq', answer: 'm<2' }, '2>m', true], [{ kind: 'ineq', answer: 'm<2' }, 'm<=2', false], [{ kind: 'ineq', answer: '-1<=x<3' }, '-1 ≤ x < 3', true],
   [{ kind: 'expr', answer: '3x-4' }, '-(4-3x)', true], [{ kind: 'expr', answer: '3x-4', simplified: true }, '-(4-3x)', false], [{ kind: 'expr', answer: '3x-4' }, '3x+4', false]);
+// Commas: thousands only
+pc.push([{ answer: 25 }, '2,5', false], [{ answer: 125 }, '12,5', false], [{ answer: 250 }, '0,250', false], [{ answer: 1200 }, '1,20,0', false], [{ answer: 1200 }, '1,200', true], [{ answer: 1200 }, '1 200', true],
+  [{ answer: 1000000 }, '1,000,000', true], [{ answer: 1200.5 }, '₱1,200.50', true], [{ answer: 1200 }, '1,200 cm', true], [{ answer: 400 }, '1,200/3', true], [{ kind: 'set', answer: [3, 5] }, '3,5', true]);
 // Philippine money and units (English and Filipino)
 pc.push([{ answer: 12.5 }, '₱12.50', true], [{ answer: 12 }, 'PHP 12', true], [{ answer: 12 }, 'P12', true], [{ answer: 12 }, 'p 12', true], [{ answer: 1200 }, '₱1,200', true],
   [{ answer: 50 }, '50 centavos', true], [{ answer: 50 }, '50 sentimo', true], [{ answer: 20 }, '20 pesos', true], [{ answer: 20 }, '20 piso', true],

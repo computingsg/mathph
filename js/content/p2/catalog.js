@@ -16,7 +16,7 @@ export const UNITS = [
   { id: 3, part: 'A', title: 'Symbol Sense', icon: 'logic', color: '#7b61ff',
     topics: [
       { id: 'p2t04', n: 4, title: 'What × and ÷ Mean' },
-      { id: 'p2t05', n: 5, title: 'Brackets Go First' },
+      { id: 'p2t05', n: 5, title: 'Parentheses Go First' },
     ] },
   { id: 4, part: 'A', title: 'Calculation Power', icon: 'calc', color: '#ff6b5b',
     topics: [

@@ -138,7 +138,7 @@ const t14 = {
     { title: 'Order matters or not?', text: 'Lining up, jobs with different names, or digits in a number: order matters. A team, a handful, a fruit cup or a handshake: it does not.' },
     { title: 'Divide away the repeats', text: 'Choose k from n = (n × (n − 1) × … with k numbers) ÷ (k × (k − 1) × … × 1). Choose 3 from 8 = 8 × 7 × 6 ÷ 6 = 56.' },
     { title: 'Choose or leave out', text: 'Choosing k to take is the same as choosing the rest to leave: choose 8 from 10 = choose 2 from 10 = 45.' },
-    { title: 'At least one each', text: 'To share 12 identical sweets among 3 children, each getting at least 1: line up the sweets and place 2 dividers in the 11 gaps: choose 2 from 11 = 55.' },
+    { title: 'At least one each', text: 'To share 12 identical candies among 3 children, each getting at least 1: line up the candies and place 2 dividers in the 11 gaps: choose 2 from 11 = 55.' },
   ],
   practice: [
     { id: 'a', level: 1, type: 'blanks', prompt: '<b>6</b> friends meet at the MRT station and every pair shakes hands once. How many handshakes are there?',

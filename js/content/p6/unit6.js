@@ -68,7 +68,7 @@ const t19 = {
       solution: ['b × (a + 1) − a × (b + 1) = ab + b − ab − a = b − a', '24 681 − 4681 = <b>20 000</b>'] },
     { id: 'b', level: 1, type: 'blanks', prompt: 'Let x = ' + F(1, 2) + ' + ' + F(1, 3) + ' + ' + F(1, 4) + '. Calculate<br>(1 + x) × (x + ' + F(1, 5) + ') − (1 + x + ' + F(1, 5) + ') × x',
       template: '{f:0,1}', blanks: [{ answer: 1, label: 'numerator' }, { answer: 5, label: 'denominator' }],
-      hint: 'Expand both brackets. x × x appears on both sides; so does x.',
+      hint: 'Expand both pairs of parentheses. x × x appears on both sides; so does x.',
       solution: ['(1 + x)(x + ' + F(1, 5) + ') = x + ' + F(1, 5) + ' + x × x + ' + F(1, 5) + 'x', '(1 + x + ' + F(1, 5) + ') × x = x + x × x + ' + F(1, 5) + 'x', 'Difference: <b>' + F(1, 5) + '</b>'] },
     { id: 'c', level: 1, type: 'blanks', prompt: 'A = 2025 × 2028 and B = 2026 × 2027. Which is bigger, and by how much?',
       template: 'B − A = {0}', blanks: [{ answer: 2 }],
@@ -99,7 +99,7 @@ const t19 = {
       hint: 'Peel off one layer at a time. ' + CF([1, 2, 'x']) + ' = 0.7 = ' + F(7, 10) + ', so 1 + ' + F(1, '2 + ' + F(1, 'x')) + ' = ' + F(10, 7) + '.',
       solution: [CF([1, 2, 'x']) + ' = ' + F(7, 10) + ', so 1 + ' + F(1, '2 + ' + F(1, 'x')) + ' = ' + F(10, 7), F(1, '2 + ' + F(1, 'x')) + ' = ' + F(3, 7) + ', so 2 + ' + F(1, 'x') + ' = ' + F(7, 3), F(1, 'x') + ' = ' + F(1, 3) + ', so <b>x = 3</b>'] },
   ],
-  adult: '<b>MATATAG link:</b> Enrichment (higher-order thinking), building on missing numbers in number sentences (MATATAG Grade 4, Q4) and Grade 6 operations with fractions and decimals (Grade 6, Q1) and GEMDAS (Grade 6, Q2). Using letters in expressions is Grade 7 algebra in the Philippines, and letting a letter stand for a repeated chunk (substitution) and multiplying out a(b + 1) (expanding brackets) are Junior High School ideas.<br><b>Common mistakes:</b> trying to multiply the huge numbers anyway; forgetting a term when multiplying out (a + 1)(b) = ab + b, not ab + 1; working a fraction-inside-a-fraction from the top instead of the bottom.<br><b>Tip:</b> check the idea on small numbers first. For 12 × 35 − 13 × 34, let a = 12 and b = 34: a × (b + 1) − (a + 1) × b = a − b = −22. Check: 420 − 442 = −22 ✓',
+  adult: '<b>MATATAG link:</b> Enrichment (higher-order thinking), building on missing numbers in number sentences (MATATAG Grade 4, Q4) and Grade 6 operations with fractions and decimals (Grade 6, Q1) and GEMDAS (Grade 6, Q2). Using letters in expressions is Grade 7 algebra in the Philippines, and letting a letter stand for a repeated chunk (substitution) and multiplying out a(b + 1) (expanding parentheses) are Junior High School ideas.<br><b>Common mistakes:</b> trying to multiply the huge numbers anyway; forgetting a term when multiplying out (a + 1)(b) = ab + b, not ab + 1; working a fraction-inside-a-fraction from the top instead of the bottom.<br><b>Tip:</b> check the idea on small numbers first. For 12 × 35 − 13 × 34, let a = 12 and b = 34: a × (b + 1) − (a + 1) × b = a − b = −22. Check: 420 − 442 = −22 ✓',
 };
 
 // ---------- L3 · Pizza sizes ----------

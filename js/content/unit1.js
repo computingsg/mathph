@@ -299,7 +299,7 @@ const t04 = {
       solution: `She started with ₱${v('m')} and took away ₱7, so she has <b>₱(${v('m')} − 7)</b> left.` },
     { id: 'd', level: 2, type: 'blanks', prompt: `A rectangle is ${v('l')} cm long and 6 cm wide. Its perimeter is 2 × (${v('l')} + 6) cm. Find the perimeter when ${v('l')} = 9.`,
       template: 'Perimeter = {0} cm', blanks: [{ answer: 30 }],
-      hint: 'Work out the brackets first: 9 + 6.',
+      hint: 'Work out the parentheses first: 9 + 6.',
       solution: ['9 + 6 = 15', '2 × 15 = <b>30 cm</b>'] },
     { id: 'e', level: 2, type: 'mcq', prompt: `Sittie is ${v('y')} years old. Her father is 30 years older than her. How old will her father be in 5 years' time?`,
       options: [`${v('y')} + 35`, `${v('y')} + 30`, `${v('y')} + 5`, `35${v('y')}`], answer: 0,

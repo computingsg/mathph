@@ -211,9 +211,9 @@ const kuihBar = svg('0 0 330 112', `
   <path d="M110 74 v8 h200 v-8" fill="none" stroke="${INK}" stroke-width="2.2"/>${tx(210, 102, '2 units = 2 + 20 = 22', { size: 15, b: true })}`,
   'Bar model: the whole is 3 equal units. Aling Malou takes 1 unit and 2 more; the 20 left and those 2 make up the other 2 units, which is 22', 'style="max-width:360px"');
 
-const mulGrid = (vals = ['S', 'I', 'N', 'G'], res = ['G', 'N', 'I', 'S']) => {
+const mulGrid = (vals = ['M', 'I', 'G', 'O'], res = ['O', 'G', 'I', 'M']) => {
   const cell = (x, y, t, c) => `<rect x="${x}" y="${y}" width="40" height="40" rx="8" fill="${c}" ${S} stroke-width="2.4"/>` + tx(x + 20, y + 29, t, { size: 22, b: true });
-  const col = { S: SUN_L, I: GRAPE_L, N: TEAL_L, G: CORAL_L, 2: SUN_L, 1: GRAPE_L, 7: TEAL_L, 8: CORAL_L };
+  const col = { M: SUN_L, I: GRAPE_L, G: TEAL_L, O: CORAL_L, 2: SUN_L, 1: GRAPE_L, 7: TEAL_L, 8: CORAL_L };
   let g = vals.map((v, i) => cell(70 + i * 46, 8, v, col[v])).join('');
   g += tx(48, 84, '×', { size: 24, b: true }) + cell(70 + 3 * 46, 56, '4', '#fff');
   g += `<path d="M40 106 h220" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`;
@@ -281,7 +281,7 @@ const CZ = {
     { title: 'Pattern or worst case', text: 'Something repeats? Look for the <b>pattern</b> and use remainders. (Units 1, 6) "How many to be <b>sure</b>?" Imagine the unluckiest case, then add 1. (Unit 12)' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'blanks', prompt: 'On a Grade 4 learning journey, <b>37</b> parents and <b>37</b> children take a boat ride along the Loboc River in Bohol. A ticket costs <b>₱180</b> for an adult and <b>₱120</b> for a child. How much do they pay altogether?',
+    { id: 'a', level: 1, type: 'blanks', prompt: 'On a Grade 4 field trip, <b>37</b> parents and <b>37</b> children take a boat ride along the Loboc River in Bohol. A ticket costs <b>₱180</b> for an adult and <b>₱120</b> for a child. How much do they pay altogether?',
       art: tickets,
       template: 'They pay ₱{0} altogether.', blanks: [{ answer: 11100 }],
       hint: 'Think <b>Unit 2 (smart calculation)</b>: put each parent with a child. How much does one pair of tickets cost? How many pairs are there?',
@@ -309,11 +309,11 @@ const CZ = {
       template: '{0} polvoron', blanks: [{ answer: 33 }],
       hint: 'Think <b>Unit 7 (working backwards)</b>: start from the 7 at the end and undo Jun Wei first. For Aling Malou\'s step, draw a model with 3 units (Unit 6).',
       solution: ['Undo Jun Wei: before his "3 more", there were 7 + 3 = 10 left. That was half of what he found, so he found 10 × 2 = <b>20</b> in the tin.', 'Undo Aling Malou: she took 1 unit and 2 more, leaving 20. So the other 2 units = 2 + 20 = 22.', kuihBar, '1 unit = 22 ÷ 2 = 11, so the tin had 3 × 11 = 33 at first.', 'Check forwards: Aling Malou takes 11 + 2 = 13, leaving 20. Jun Wei takes 10 + 3 = 13, leaving 7 ✓', 'There were <b>33</b> polvoron at first.'] },
-    { id: 'g', level: 3, type: 'blanks', prompt: 'A puzzle on the Math Week trail: in the multiplication below, each letter stands for a digit. The same letter is always the same digit, and different letters are different digits. Multiplying <b>SING</b> by 4 turns it back to front! Find the digits.',
+    { id: 'g', level: 3, type: 'blanks', prompt: 'A puzzle on the Math Week trail: in the multiplication below, each letter stands for a digit. The same letter is always the same digit, and different letters are different digits. Multiplying <b>MIGO</b> by 4 turns it back to front! Find the digits.',
       art: mulGrid(),
-      template: 'S = {0} &nbsp; I = {1} &nbsp; N = {2} &nbsp; G = {3}', blanks: [{ answer: 2, size: 'sm' }, { answer: 1, size: 'sm' }, { answer: 7, size: 'sm' }, { answer: 8, size: 'sm' }],
-      hint: 'Think <b>Unit 4 (digit puzzles)</b>: start with S. SING × 4 is still a 4-digit number, so S is small. GNIS ends in S, and 4 × G is always even. Then find G.',
-      solution: ['SING × 4 is still a 4-digit number, so S × 4 is less than 10: S is 1 or 2.', 'The answer GNIS ends in S, and anything × 4 is even, so S is even. So <b>S = 2</b>.', 'G × 4 ends in 2, so G is 3 or 8. But G is the first digit of the answer and 2 × 4 = 8, so G is at least 8. So <b>G = 8</b>.', 'Since 2 × 4 = 8 exactly, nothing can be carried into the thousands, so I × 4 plus the carry is less than 10. I is 0 or 1 (2 is taken).', 'Ones: 8 × 4 = 32. Write 2, carry 3. Tens: N × 4 + 3 must end in I. N × 4 + 3 is odd, so I is odd: <b>I = 1</b>.', 'N × 4 + 3 ends in 1, so N × 4 ends in 8: N is 2 or 7. 2 is taken, so <b>N = 7</b>. Check: 2178 × 4 = 8712 ✓', mulGrid(['2', '1', '7', '8'], ['8', '7', '1', '2']), 'So <b>S = 2, I = 1, N = 7, G = 8</b>: 2178 × 4 = 8712.'] },
+      template: 'M = {0} &nbsp; I = {1} &nbsp; G = {2} &nbsp; O = {3}', blanks: [{ answer: 2, size: 'sm' }, { answer: 1, size: 'sm' }, { answer: 7, size: 'sm' }, { answer: 8, size: 'sm' }],
+      hint: 'Think <b>Unit 4 (digit puzzles)</b>: start with M. MIGO × 4 is still a 4-digit number, so M is small. OGIM ends in M, and 4 × O is always even. Then find O.',
+      solution: ['MIGO × 4 is still a 4-digit number, so M × 4 is less than 10: M is 1 or 2.', 'The answer OGIM ends in M, and anything × 4 is even, so M is even. So <b>M = 2</b>.', 'O × 4 ends in 2, so O is 3 or 8. But O is the first digit of the answer and 2 × 4 = 8, so O is at least 8. So <b>O = 8</b>.', 'Since 2 × 4 = 8 exactly, nothing can be carried into the thousands, so I × 4 plus the carry is less than 10. I is 0 or 1 (2 is taken).', 'Ones: 8 × 4 = 32. Write 2, carry 3. Tens: G × 4 + 3 must end in I. G × 4 + 3 is odd, so I is odd: <b>I = 1</b>.', 'G × 4 + 3 ends in 1, so G × 4 ends in 8: G is 2 or 7. 2 is taken, so <b>G = 7</b>. Check: 2178 × 4 = 8712 ✓', mulGrid(['2', '1', '7', '8'], ['8', '7', '1', '2']), 'So <b>M = 2, I = 1, G = 7, O = 8</b>: 2178 × 4 = 8712.'] },
     { id: 'h', level: 3, type: 'blanks', prompt: 'Teacher Joy asks the <b>40</b> learners in her class which Filipino foods they like. <b>22</b> like adobo, <b>18</b> like pancit and <b>20</b> like lumpia. <b>9</b> like both adobo and pancit, <b>7</b> like both pancit and lumpia, and <b>10</b> like both adobo and lumpia. <b>4</b> learners like all three. How many learners like <b>none</b> of the three? How many like <b>exactly one</b> of them?',
       art: venn(),
       template: 'None: {0} learners &nbsp;&nbsp; Exactly one: {1} learners', blanks: [{ answer: 2 }, { answer: 20 }],

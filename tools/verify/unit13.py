@@ -82,7 +82,7 @@ f = [n for n in range(1, 1000) if run(n) == 7]
 assert len(f) == 1, f
 computed['CZ/f'] = f
 
-# ---------------- g: SING x 4 = GNIS, all digit assignments ----------------
+# ---------------- g: MIGO x 4 = OGIM, all digit assignments ----------------
 g = [p for p in itertools.permutations(range(10), 4)
      if p[0] and p[3] and (1000 * p[0] + 100 * p[1] + 10 * p[2] + p[3]) * 4 == 1000 * p[3] + 100 * p[2] + 10 * p[1] + p[0]]
 assert len(g) == 1, g

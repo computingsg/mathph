@@ -121,7 +121,7 @@ const t04 = {
       { who: 'weiming', mood: 'think', text: '1 L and 650 mL use different units. How do I subtract?' },
       { who: 'leo', mood: 'teach', text: 'Change them into the same unit. <b>1 L = 1000 mL</b>. So he needs 1000 − 650 = <b>350 mL</b> more.' },
       { who: 'arjun', mood: 'think', text: 'And what is a cm³?' },
-      { who: 'leo', mood: 'think', text: 'Think of a small cube, 1 cm on every edge, like a dice. Its volume is <b>1 cm³</b>. Fill a 1 cm³ box with water and you have exactly <b>1 mL</b>.',
+      { who: 'leo', mood: 'think', text: 'Think of a small cube, 1 cm on every edge, like a die. Its volume is <b>1 cm³</b>. Fill a 1 cm³ box with water and you have exactly <b>1 mL</b>.',
         art: () => isoCubes([[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0], [0, 0, 1], [1, 0, 1], [0, 1, 1], [1, 1, 1]], { label: 'A cube built from 8 small 1 cm cubes, 2 on each edge', maxw: 160 }) },
       { who: 'chloe', mood: 'happy', text: 'So this cube made of 8 small cubes has a volume of 8 cm³, and could hold 8 mL of water!' },
     ],

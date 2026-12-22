@@ -37,7 +37,7 @@ const t25 = {
     { id: 'd', level: 2, type: 'blanks', prompt: 'Kidlat thinks of a number. He adds <b>3</b>, then takes away <b>2</b>, and gets <b>9</b>. What is his number?',
       art: flow([['+ 3', '− 3'], ['− 2', '+ 2']], 9), template: '{0}', blanks: [{ answer: 8 }],
       hint: 'Undo − 2 first, then undo + 3.', solution: ['9 + 2 = 11. 11 − 3 = <b>8</b>.', 'Check: 8 + 3 = 11, 11 − 2 = 9 ✓.'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'Some people are on a jeepney in Cebu City. At the first stop, <b>4</b> get off and <b>6</b> get on. Now there are <b>15</b> people. How many were on the bus at first?',
+    { id: 'e', level: 2, type: 'blanks', prompt: 'Some people are on a jeepney in Cebu City. At the first stop, <b>4</b> get off and <b>6</b> get on. Now there are <b>15</b> people. How many were on the jeepney at first?',
       template: '{0} people', blanks: [{ answer: 13 }], hint: 'Undo: 6 get off, then 4 get back on.', solution: ['15 − 6 = 9. 9 + 4 = <b>13</b>.', 'Check: 13 − 4 = 9, 9 + 6 = 15 ✓.'] },
     { id: 'f', level: 2, type: 'blanks', prompt: 'Amina thinks of a number. She adds <b>7</b>, then takes away <b>3</b>, and gets <b>12</b>. What is her number?',
       template: '{0}', blanks: [{ answer: 8 }], hint: '12 + 3, then − 7.', solution: ['12 + 3 = 15. 15 − 7 = <b>8</b>.'] },

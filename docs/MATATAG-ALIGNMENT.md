@@ -56,7 +56,7 @@ Sources: DepEd MATATAG Mathematics Curriculum Guide (Grades 1, 4 and 7 edition, 
 |---|---|---|---|---|
 | p1t01 | Tens and Ones: Place Value | Grade 1, Q2 (Number and Algebra: tens and ones) | Core | Question g (hundreds) previews Grade 2, Q1 (numbers to 1 000). |
 | p1t02 | Writing Numbers | Grade 1, Q1 (numbers to 100: read and write) | Core | Three-digit numbers with zeros (c, d, f) preview Grade 2, Q1. |
-| p1t03 | Reading Numbers | Grade 1, Q1 (numbers to 100: read and write in words) | Core | Numbers above 100 are Grade 2, Q1. English uses "one hundred and seventy"; "one hundred seventy" is also common in the Philippines. |
+| p1t03 | Reading Numbers | Grade 1, Q1 (numbers to 100: read and write in words) | Core | Numbers above 100 are Grade 2, Q1. English uses "one hundred seventy"; "one hundred and seventy" is also accepted. |
 | p1t04 | Longer or Shorter? | Grade 1, Q2 (length with non-standard units) | Core | Ordering from chained clues (c, e, h) is higher-order thinking. |
 | p1t05 | Heavier or Lighter? | Enrichment (links to Grade 1 comparing and addition) | Enrichment | Mass is not a Grade 1 topic in MATATAG; g and kg come in Grade 3, Q2. Swapping equal masses previews substitution. |
 | p1t06 | Faster or Slower? | Enrichment (uses Grade 1, Q4 time) | Enrichment | Speed as a rate is not in MATATAG Grades 1–6 (rates: Grade 7). Informal comparison only. |
@@ -95,7 +95,7 @@ Sources: DepEd MATATAG Mathematics Curriculum Guide (Grades 1, 4 and 7 edition, 
 | p2t02 | Units of Length | Grade 2, Q2 (Measurement and Geometry: length in m and cm) | Core | Converting mixed units (2 m 40 cm = 240 cm) is formally Grade 4, Q2; kept to ★★ and ★★★ questions. |
 | p2t03 | Units of Mass | Grade 3, Q2 (Measurement and Geometry: mass in g and kg) | Partly | Mass is taught in Grade 3 in MATATAG, so this is a preview for Grade 2. Balance substitution puzzles are higher-order thinking; converting kg and g is Grade 4, Q2. |
 | p2t04 | What × and ÷ Mean | Grade 2, Q3 (Number and Algebra: × and ÷ facts for 2, 3, 4, 5, 10 as repeated addition, arrays, equal groups) | Core | A few facts (6 × 4, 3 × 8, 30 ÷ 6) reach into Grade 3, Q3 (facts 6 to 9). |
-| p2t05 | Brackets Go First | Enrichment (order of operations: Grade 3, Q2; MDAS: Grade 4, Q2; grouping symbols: GMDAS Grade 5, Q1 and GEMDAS Grade 6, Q2) | Enrichment | Well beyond Grade 2. Nested square brackets [ ] are Grade 5–6 work. Philippine textbooks call ( ) "parentheses"; the page keeps "brackets" to match the topic title. |
+| p2t05 | Parentheses Go First | Enrichment (order of operations: Grade 3, Q2; MDAS: Grade 4, Q2; grouping symbols: GMDAS Grade 5, Q1 and GEMDAS Grade 6, Q2) | Enrichment | Well beyond Grade 2. Nested square brackets [ ] are Grade 5–6 work. Philippine textbooks call ( ) "parentheses"; the page keeps "brackets" to match the topic title. |
 | p2t06 | Split and Make Tens | Grade 2, Q1 (addition to 1 000 with regrouping) and Q2 (subtraction under 1 000 with regrouping) | Core | Mental strategies (round and adjust, make tens). Question h (sum 1 107) goes past 1 000, previewing Grade 3, Q2. |
 | p2t07 | How Multiplication Works | Grade 2, Q3 (× facts for 2, 3, 4, 5, 10; equal groups, arrays) leading to Grade 3, Q3 (products to 10 000) | Partly | 2- and 3-digit × 1-digit (14 × 3, 123 × 3, 60 × 4) is Grade 3 work in MATATAG. |
 | p2t08 | How Division Works | Grade 2, Q3 (÷ facts for 2, 3, 4, 5, 10) leading to Grade 3, Q4 (division with and without remainders) | Partly | Dividing 2- and 3-digit numbers (48 ÷ 2, 248 ÷ 2) is Grade 3 work in MATATAG. |

@@ -47,7 +47,7 @@ const t23 = {
       template: '{0}', blanks: [{ answer: 18 }], hint: 'Double 9.', solution: ['9 × 2 = <b>18</b>.'] },
     { id: 'b', level: 1, type: 'blanks', prompt: 'A rope is cut in half, then one piece is cut in half again. The shortest piece is <b>5 m</b>. How long was the rope?',
       template: '{0} m', blanks: [{ answer: 20 }], hint: 'Double twice.', solution: ['5 × 2 = 10, 10 × 2 = <b>20 m</b>.'] },
-    { id: 'c', level: 1, type: 'blanks', prompt: 'Tala eats <b>half</b> of a packet of biscuits, then <b>half</b> of what is left. <b>3</b> biscuits are left. How many were in the packet?',
+    { id: 'c', level: 1, type: 'blanks', prompt: 'Tala eats <b>half</b> of a packet of crackers, then <b>half</b> of what is left. <b>3</b> crackers are left. How many were in the packet?',
       template: '{0}', blanks: [{ answer: 12 }], hint: '3 × 2 × 2.', solution: ['3 × 2 = 6, 6 × 2 = <b>12</b>.'] },
     { id: 'd', level: 2, type: 'blanks', prompt: 'Migo spends <b>half</b> of his money, and then <b>₱2</b> more. He has <b>₱5</b> left. How much did he have?',
       art: flow([['half', '× 2'], ['− ₱2', '+ ₱2']], '₱5', { label: 'Flow chart: money, spend half, spend ₱2 more, gives ₱5; undo by adding 2 then doubling' }),

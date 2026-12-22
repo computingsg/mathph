@@ -92,9 +92,9 @@ const t18 = {
 const t19 = {
   id: 'p5t19',
   title: 'Grass That Keeps Growing',
-  intro: 'Goats eat the grass, but the grass keeps growing! A queue shrinks at the gantries, but people keep joining. These "growing" problems look impossible until you find the hidden growth.',
+  intro: 'Goats eat the grass, but the grass keeps growing! A queue shrinks at the ticket gates, but people keep joining. These "growing" problems look impossible until you find the hidden growth.',
   skills: ['Supposition', 'Growth per day', 'Comparing two cases'],
-  img: { src: 'img/p5/t19-banner.webp', alt: 'Commuters tapping through MRT fare gantries while more people join the queue' },
+  img: { src: 'img/p5/t19-banner.webp', alt: 'Commuters tapping through MRT ticket gates while more people join the queue' },
   explore: {
     img: { src: 'img/p5/t19-explore.webp', alt: 'Goats grazing in a field while a farmer and two children watch from the fence' },
     setup: 'At a goat farm in Bukidnon, a field of grass grows at a steady rate. <b>10 goats</b> would finish it in <b>20 days</b>. <b>15 goats</b> would finish it in <b>10 days</b>. How long would <b>25 goats</b> take?',
@@ -104,11 +104,11 @@ const t19 = {
       { who: 'aisyah', text: 'Both started with the same grass. The first case ate 50 more because the grass grew for <b>10 extra days</b>. So the grass grows 50 ÷ 10 = <b>5 shares a day</b>.', art: () => grassBars([['10 goats, 20 days: 200 shares', 100, 100], ['15 goats, 10 days: 150 shares', 100, 50]]) },
       { who: 'weiming', text: 'Grass at the start: 200 − 20 × 5 = <b>100 shares</b>. (Check: 150 − 10 × 5 = 100 ✓.)' },
       { who: 'chloe', text: 'With 25 goats: 5 of them just eat the new growth each day. The other 20 eat the 100 shares at the start: 100 ÷ 20 = <b>5 days</b>!' },
-      { who: 'leo', mood: 'think', text: 'Queues at MRT gantries work the same way: people keep joining (the "growth") while the gantries let people through (the "goats").' },
+      { who: 'leo', mood: 'think', text: 'Queues at MRT ticket gates work the same way: people keep joining (the "growth") while the ticket gates let people through (the "goats").' },
     ],
   },
   keys: [
-    { title: 'Use shares', text: 'Suppose one goat (or one gantry, one pump) handles 1 share per day (or minute, or hour).' },
+    { title: 'Use shares', text: 'Suppose one goat (or one ticket gate, one pump) handles 1 share per day (or minute, or hour).' },
     { title: 'Find the growth', text: 'Growth per day = (difference in shares eaten) ÷ (difference in days).' },
     { title: 'Find the start', text: 'Shares at the start = shares eaten − growth × days.' },
     { title: 'Share the work', text: 'Some goats just keep up with the growth; the rest eat the starting grass. Time = start ÷ (goats − growth).' },
@@ -122,10 +122,10 @@ const t19 = {
       options: ['Because each goat eats less.', 'Because the grass has fewer days to grow.', 'Because the field gets smaller.'], answer: 1,
       hint: 'Total eaten = grass at the start + grass that grew. Which part changes?',
       solution: 'The grass at the start is the same. With fewer days, <b>less new grass grows</b>, so fewer shares are eaten in total.' },
-    { id: 'c', level: 2, type: 'blanks', prompt: 'At an MRT station in Quezon City in the morning, people join the queue at a steady rate. With <b>5</b> gantries the queue clears in <b>30</b> minutes; with <b>6</b> gantries it clears in <b>20</b> minutes. To clear it in <b>12</b> minutes, how many gantries are needed?',
-      template: '{0} gantries', blanks: [{ answer: 8 }],
+    { id: 'c', level: 2, type: 'blanks', prompt: 'At an MRT station in Quezon City in the morning, people join the queue at a steady rate. With <b>5</b> ticket gates the queue clears in <b>30</b> minutes; with <b>6</b> ticket gates it clears in <b>20</b> minutes. To clear it in <b>12</b> minutes, how many ticket gates are needed?',
+      template: '{0} ticket gates', blanks: [{ answer: 8 }],
       hint: '5 × 30 = 150 and 6 × 20 = 120 people pass through. Find how many join per minute and how many were waiting at the start.',
-      solution: ['Joining rate: (150 − 120) ÷ (30 − 20) = 3 people a minute.', 'Waiting at the start: 150 − 30 × 3 = 60.', 'In 12 minutes: 60 + 12 × 3 = 96 people must pass. 96 ÷ 12 = <b>8 gantries</b>.'] },
+      solution: ['Joining rate: (150 − 120) ÷ (30 − 20) = 3 people a minute.', 'Waiting at the start: 150 − 30 × 3 = 60.', 'In 12 minutes: 60 + 12 × 3 = 96 people must pass. 96 ÷ 12 = <b>8 ticket gates</b>.'] },
     { id: 'd', level: 2, type: 'blanks', prompt: 'During a long dry spell, the grass in a field <b>dies off</b> at a steady rate. The field would feed <b>30</b> goats for <b>15</b> days, or <b>42</b> goats for <b>12</b> days. How long would it feed <b>12</b> goats?',
       template: '{0} days', blanks: [{ answer: 24 }],
       hint: 'This time the grass shrinks, so the longer case eats <b>less</b> in total. 30 × 15 = 450 and 42 × 12 = 504.',
@@ -147,7 +147,7 @@ const t19 = {
       hint: 'Change everything into goat-shares: 20 cows eat like 80 goats.',
       solution: ['80 × 15 = 1200 and 50 × 30 = 1500 goat-shares.', 'Growth: 300 ÷ 15 = 20 a day. Start: 1200 − 15 × 20 = 900.', '7 cows + 28 goats = 28 + 28 = 56 goat-shares a day.', '900 ÷ (56 − 20) = <b>25 days</b>.'] },
   ],
-  adult: '<b>MATATAG link:</b> these "Newton\'s cows" problems are classic <b>Enrichment (higher-order thinking)</b>, not in the MATATAG curriculum. They use the making-a-supposition method and bar models, with only whole-number operations from MATATAG Mathematics Grade 4, Q2.<br><b>Common mistakes:</b> ignoring the growth and dividing directly; using the number of goats instead of goat-days; forgetting that grass can also shrink (dry spell).<br><b>Tip:</b> the two bar models (start + growth) make the method visible. Real queues at LRT or MRT gantries, or at the school canteen at recess, are a great discussion starter.',
+  adult: '<b>MATATAG link:</b> these "Newton\'s cows" problems are classic <b>Enrichment (higher-order thinking)</b>, not in the MATATAG curriculum. They use the making-a-supposition method and bar models, with only whole-number operations from MATATAG Mathematics Grade 4, Q2.<br><b>Common mistakes:</b> ignoring the growth and dividing directly; using the number of goats instead of goat-days; forgetting that grass can also shrink (dry spell).<br><b>Tip:</b> the two bar models (start + growth) make the method visible. Real queues at LRT or MRT ticket gates, or at the school canteen at recess, are a great discussion starter.',
 };
 
 export default { p5t18: t18, p5t19: t19 };

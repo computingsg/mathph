@@ -124,7 +124,7 @@
  "p1t03|keys.0.title": "Kaliwa pakanan",
  "p1t03|keys.0.text": "Basahin ang sandaanan, saka ang sampuan at isahan.",
  "p1t03|keys.1.title": "Sabihin ang \"at\"",
- "p1t03|keys.1.text": "Pagkatapos ng \"daan\", sabihin ang \"at\": isandaan at anim.",
+ "p1t03|keys.1.text": "Ang 106 ay \"isandaan at anim\". Sa Filipino, may \"at\" pagkatapos ng \"daan\".",
  "p1t03|keys.2.title": "Tahimik ang mga zero",
  "p1t03|keys.2.text": "Ang 307 ay \"tatlong daan at pito\". Ang 50 ay \"limampu\".",
  "p1t03|keys.3.title": "Espesyal ang labing-",
@@ -160,13 +160,13 @@
  "p1t03|practice.5.prompt": "Isulat sa numero: <b>isandaan at walumpu</b>.",
  "p1t03|practice.5.hint": "Ang walumpu ay 8 sampuan at 0 isahan.",
  "p1t03|practice.5.solution.0": "Isandaan = 100, walumpu = 80.",
- "p1t03|practice.6.prompt": "Alin sa mga bilang na ito ang binabasa nang <b>walang</b> \"at\"?",
- "p1t03|practice.6.hint": "Sinasabi lang natin ang \"at\" kapag may kasunod pa pagkatapos ng sandaanan.",
+ "p1t03|practice.6.prompt": "Alin sa mga bilang na ito ang <b>walang</b> kasunod na babasahin pagkatapos ng salitang \"daan\"?",
+ "p1t03|practice.6.hint": "Hanapin ang bilang na may zero sa sampuan at zero rin sa isahan.",
  "p1t03|practice.6.solution.0": "105: isandaan at lima. 250: dalawandaan at limampu. 119: isandaan at labinsiyam.",
  "p1t03|practice.6.solution.1": "Ang <b>300</b> ay \"tatlong daan\" lang.",
  "p1t03|practice.7.prompt": "Binasa ni Tala ang isang bilang na \"limandaan at lima\". Isinulat ito ni Migo na <b>5005</b>. Ano dapat ang isinulat niya?",
  "p1t03|practice.7.hint": "Ilagay ito sa chart ng sandaanan, sampuan, isahan.",
  "p1t03|practice.7.solution.0": "Sandaanan 5, sampuan 0, isahan 5.",
  "p1t03|practice.7.solution.1": "Ang bilang ay <b>505</b>. Isinulat ni Migo ang \"500\" at saka ang \"5\" nang magkatabi.",
- "p1t03|adult": "<b>Ugnay sa MATATAG:</b> Saklaw ng MATATAG Mathematics Grade 1, Q1 (Number and Algebra: mga bilang hanggang 100, pagbasa at pagsulat sa salita). Ang mga 3-digit na bilang ay pasilip sa Grade 2, Q1. Sa Ingles, marami ring Pilipino ang nagsasabi ng 170 bilang \"one hundred seventy\" nang walang \"and\"; parehong tama. Sa bersiyong Filipino, binabasa ng mga mag-aaral ang mga bilang sa paraang Filipino (hal. isandaan at pitumpu).<br><b>Karaniwang mali:</b> napagpapalit ang labing- at -mpu (15 at 50); isinusulat ang \"limandaan at lima\" bilang 5005 dahil kinopya ang 500 saka ang 5.<br><b>Payo:</b> basahin nang malakas ang mga numero sa buton ng elevator, sa ruta ng jeep, at sa presyo sa palengke, at ipasulat sa anak ang naririnig niya."
+ "p1t03|adult": "<b>Ugnay sa MATATAG:</b> Saklaw ng MATATAG Mathematics Grade 1, Q1 (Number and Algebra: mga bilang hanggang 100, pagbasa at pagsulat sa salita). Ang mga 3-digit na bilang ay pasilip sa Grade 2, Q1. Sa Ingles, binabasa ng pahinang ito ang 170 bilang \"one hundred seventy\". Tama rin ang \"one hundred and seventy\". Sa bersiyong Filipino, binabasa ng mga mag-aaral ang mga bilang sa paraang Filipino (hal. isandaan at pitumpu).<br><b>Karaniwang mali:</b> napagpapalit ang labing- at -mpu (15 at 50); isinusulat ang \"limandaan at lima\" bilang 5005 dahil kinopya ang 500 saka ang 5.<br><b>Payo:</b> basahin nang malakas ang mga numero sa buton ng elevator, sa ruta ng jeep, at sa presyo sa palengke, at ipasulat sa anak ang naririnig niya."
 }

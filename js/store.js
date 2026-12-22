@@ -1,5 +1,6 @@
 // Progress kept on this device (localStorage, falls back to memory).
-const KEY = 'sgctmath:v1';
+// This site's own key: the sister sites (mathsg, mathmy, ...) share the computing.sg origin and the same topic ids.
+const KEY = 'phmath:v1';
 let mem = {};
 function load() {
   try { const s = localStorage.getItem(KEY); return s ? JSON.parse(s) : {}; } catch { return mem; }

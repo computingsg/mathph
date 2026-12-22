@@ -18,11 +18,13 @@ function solidAt(kind, cx, cy, fill = '#ffd27a') {
   if (kind === 'cone') return `<path d="M${cx} ${cy - 30} L${cx - 22} ${cy + 22} A22 8 0 0 0 ${cx + 22} ${cy + 22} Z" fill="${fill}" ${st}/><path d="M${cx - 22} ${cy + 22} A22 8 0 0 1 ${cx + 22} ${cy + 22}" fill="none" stroke="${INK}" stroke-width="1.4" stroke-dasharray="4 3"/>`;
   return '';
 }
+// what a child reads for each kind; a long name takes two lines
+const solidName = k => k === 'cuboid' ? ['rectangular', 'prism'] : [k];
 export function solids(kinds, { label = '', names = false } = {}) {
   const W = kinds.length * 76 + 8;
   let g = '';
-  kinds.forEach((k, i) => { g += solidAt(k, 42 + i * 76, 46); if (names) g += T(42 + i * 76, 100, k, { size: 12 }); });
-  return svg(`0 0 ${W} ${names ? 108 : 86}`, g, label || `solid shapes: ${kinds.join(', ')}`, `style="max-width:${Math.min(W * 1.1, 440)}px"`);
+  kinds.forEach((k, i) => { g += solidAt(k, 42 + i * 76, 46); if (names) solidName(k).forEach((n, j) => { g += T(42 + i * 76, 100 + j * 13, n, { size: 12 }); }); });
+  return svg(`0 0 ${W} ${names ? (kinds.includes('cuboid') ? 121 : 108) : 86}`, g, label || `solid shapes: ${kinds.map(k => solidName(k).join(' ')).join(', ')}`, `style="max-width:${Math.min(W * 1.1, 440)}px"`);
 }
 // flat shapes in a row: circle, square, rectangle, triangle, semicircle, quarter
 function flatAt(kind, cx, cy, fill) {
@@ -114,7 +116,7 @@ const t11 = {
     { id: 'a', level: 1, type: 'mcq', prompt: 'When a point moves, what does it make?', options: ['a line', 'a face', 'a solid'], answer: 0,
       hint: 'Think of a pencil tip moving on paper.', solution: ['A moving pencil tip draws <b>a line</b>.'] },
     { id: 'b', level: 1, type: 'blanks', prompt: 'How many flat <b>faces</b> does a cube have?', art: solids(['cube']),
-      template: '{0} faces', blanks: [{ answer: 6 }], hint: 'Think of a dice: how many numbers does it show?', solution: ['A dice shows 1 to 6, one on each face.', 'A cube has <b>6</b> faces.'] },
+      template: '{0} faces', blanks: [{ answer: 6 }], hint: 'Think of a die: how many numbers does it show?', solution: ['A die shows 1 to 6, one on each face.', 'A cube has <b>6</b> faces.'] },
     { id: 'c', level: 1, type: 'blanks', prompt: 'How many <b>corners</b> does a cube have?',
       template: '{0} corners', blanks: [{ answer: 8 }], hint: '4 corners on the top face and 4 on the bottom face.', solution: ['4 corners on top + 4 corners at the bottom.', 'That is <b>8</b> corners.'] },
     { id: 'd', level: 2, type: 'blanks', prompt: 'How many <b>edges</b> does a cube have?',
@@ -125,8 +127,8 @@ const t11 = {
       template: '{0} flat faces', blanks: [{ answer: 2 }], hint: 'The top and the bottom. The side is curved.', solution: ['The lid and the bottom are flat. The side is curved.', 'So it has <b>2</b> flat faces.'] },
     { id: 'g', level: 3, type: 'mcq', prompt: 'Amina spins a rectangle card very fast around one of its sides. What solid shape does it seem to make?',
       options: ['a cube', 'a cylinder', 'a cone'], answer: 1, hint: 'The far side of the card goes around in a circle.', solution: ['The far edge sweeps around in a circle, at the same height all the way.', 'It looks like a <b>cylinder</b>.'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'A tissue box is a cuboid. How many faces, edges and corners does it have?', art: solids(['cuboid']),
-      template: '{0} faces, {1} edges, {2} corners', blanks: [{ answer: 6 }, { answer: 12 }, { answer: 8 }], hint: 'A cuboid is like a stretched cube.', solution: ['A cuboid has the same parts as a cube, just with different lengths.', '<b>6</b> faces, <b>12</b> edges and <b>8</b> corners.'] },
+    { id: 'h', level: 3, type: 'blanks', prompt: 'A tissue box is a rectangular prism. How many faces, edges and corners does it have?', art: solids(['cuboid']),
+      template: '{0} faces, {1} edges, {2} corners', blanks: [{ answer: 6 }, { answer: 12 }, { answer: 8 }], hint: 'A rectangular prism is like a stretched cube.', solution: ['A rectangular prism has the same parts as a cube, just with different lengths.', '<b>6</b> faces, <b>12</b> edges and <b>8</b> corners.'] },
   ],
   adult: '<b>MATATAG link:</b> Enrichment beyond the MATATAG Grade 1 content, which covers flat shapes (Grade 1, Q1: triangles, squares, rectangles). Flat and curved surfaces come in Grade 2, Q4, and faces, edges and corners of solids are studied formally with prisms and pyramids in Grade 5, Q4. The point-line-face-solid idea is higher-order thinking.<br><b>Common mistakes:</b> counting only the faces you can see in a picture; mixing up edges and corners.<br><b>Tip:</b> put a sticker on each corner of a real box (a shoebox or a tissue box) and count; run a finger along each edge.',
 };
@@ -135,41 +137,41 @@ const t11 = {
 const t12 = {
   id: 'p1t12',
   title: 'Solid Shapes',
-  intro: 'Solid shapes are all around us. A dice is a <b>cube</b>. A tissue box is a <b>cuboid</b>. A can of sardines is a <b>cylinder</b>. A ball is a <b>sphere</b>. An ice-cream cone is a <b>cone</b>. Shapes with curved faces can <b>roll</b>; shapes with flat faces can <b>stack</b>.',
+  intro: 'Solid shapes are all around us. A die is a <b>cube</b>. A tissue box is a <b>rectangular prism</b>. A can of sardines is a <b>cylinder</b>. A ball is a <b>sphere</b>. An ice-cream cone is a <b>cone</b>. Shapes with curved faces can <b>roll</b>; shapes with flat faces can <b>stack</b>.',
   skills: ['Name the solids', 'Roll or stack?', 'Spot solids around you'],
   img: { src: 'img/p1/t12-banner.webp', alt: 'A family shops in a supermarket aisle: Nanay and Tatay push a cart and a boy points at the oranges, near cans, juice cartons and party hats.' },
   explore: {
     setup: 'Back home from the grocery in Quezon City, Migo unpacks the shopping while Amina watches: a box of orange juice, a can of soup, an orange and a party hat. Which ones will <b>roll</b> off the table? Which ones can he <b>stack</b>?',
     img: { src: 'img/p1/t12-explore.webp', alt: 'In the kitchen, Migo unpacks a juice box, a can and a party hat from a shopping bag. An orange lies on the table and Amina watches.' },
-    art: () => solids(['cuboid', 'cylinder', 'sphere', 'cone'], { names: true, label: 'A cuboid, a cylinder, a sphere and a cone' }),
+    art: () => solids(['cuboid', 'cylinder', 'sphere', 'cone'], { names: true, label: 'A rectangular prism, a cylinder, a sphere and a cone' }),
     steps: [
-      { who: 'weiming', mood: 'think', text: 'The juice box is a <b>cuboid</b>, the soup can is a <b>cylinder</b>, the orange is a <b>sphere</b> and the party hat is a <b>cone</b>.' },
+      { who: 'weiming', mood: 'think', text: 'The juice box is a <b>rectangular prism</b>, the soup can is a <b>cylinder</b>, the orange is a <b>sphere</b> and the party hat is a <b>cone</b>.' },
       { who: 'leo', mood: 'teach', text: 'A shape with a <b>curved</b> face can roll. A shape with <b>flat</b> faces can stack.' },
       { who: 'aisyah', text: 'The orange rolls every way. The can rolls on its side but stands still on its flat end.' },
-      { who: 'leo', mood: 'teach', text: 'The cone rolls around in a circle on its side. The cuboid can\'t roll at all, but it stacks perfectly.' },
+      { who: 'leo', mood: 'teach', text: 'The cone rolls around in a circle on its side. The rectangular prism can\'t roll at all, but it stacks perfectly.' },
       { who: 'weiming', mood: 'happy', text: 'So the orange, the can and the hat can roll. The box and the can (standing up) can stack!' },
     ],
   },
   keys: [
-    { title: 'Cube and cuboid', text: 'All faces flat. They stack but do not roll.' },
+    { title: 'Cube and rectangular prism', text: 'All faces flat. They stack but do not roll.' },
     { title: 'Cylinder', text: '2 flat faces and 1 curved face. It rolls and stacks.' },
     { title: 'Sphere', text: 'One curved face. It rolls every way.' },
     { title: 'Cone', text: '1 flat face, 1 curved face and a point.' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'mcq', prompt: 'A dice is shaped like a…', options: ['cube', 'cylinder', 'sphere', 'cone'], answer: 0,
-      hint: 'All its faces are the same square.', solution: ['A dice has 6 square faces of the same size: a <b>cube</b>.'] },
+    { id: 'a', level: 1, type: 'mcq', prompt: 'A die is shaped like a…', options: ['cube', 'cylinder', 'sphere', 'cone'], answer: 0,
+      hint: 'All its faces are the same square.', solution: ['A die has 6 square faces of the same size: a <b>cube</b>.'] },
     { id: 'b', level: 1, type: 'mcq', prompt: 'Which object is shaped like a <b>cylinder</b>?', options: ['a football', 'a can of drink', 'a tissue box', 'an ice-cream cone'], answer: 1,
       hint: 'Round top, round bottom, curved side.', solution: ['<b>A can of drink</b> has two round flat faces and a curved side.'] },
     { id: 'c', level: 1, type: 'mcq', prompt: 'Which shape can roll in <b>every</b> direction?', art: solids(['cube', 'cylinder', 'sphere'], { names: true }),
       options: ['cube', 'cylinder', 'sphere'], answer: 2, hint: 'Which one is curved all over?', solution: ['A cylinder only rolls one way. A cube does not roll.', 'A <b>sphere</b> rolls every way.'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'How many of these solids can roll?', art: solids(['cube', 'sphere', 'cuboid', 'cylinder', 'cone'], { label: 'A cube, a sphere, a cuboid, a cylinder and a cone' }),
+    { id: 'd', level: 2, type: 'blanks', prompt: 'How many of these solids can roll?', art: solids(['cube', 'sphere', 'cuboid', 'cylinder', 'cone'], { label: 'A cube, a sphere, a rectangular prism, a cylinder and a cone' }),
       template: '{0}', blanks: [{ answer: 3 }], hint: 'Look for a curved face.', solution: ['The sphere, the cylinder and the cone have curved faces.', '<b>3</b> of them can roll.'] },
-    { id: 'e', level: 2, type: 'mcq', prompt: 'Which solid has exactly <b>one</b> flat face?', options: ['cylinder', 'cone', 'cuboid', 'sphere'], answer: 1,
-      hint: 'Think of an ice-cream cone turned upside down.', solution: ['A cylinder has 2 flat faces, a cuboid 6, a sphere 0.', 'A <b>cone</b> has 1 flat face.'] },
+    { id: 'e', level: 2, type: 'mcq', prompt: 'Which solid has exactly <b>one</b> flat face?', options: ['cylinder', 'cone', 'rectangular prism', 'sphere'], answer: 1,
+      hint: 'Think of an ice-cream cone turned upside down.', solution: ['A cylinder has 2 flat faces, a rectangular prism 6, a sphere 0.', 'A <b>cone</b> has 1 flat face.'] },
     { id: 'f', level: 2, type: 'mcq', prompt: 'Tala wants to build the <b>tallest steady tower</b>. Which blocks are best?', options: ['spheres', 'cones', 'cubes'], answer: 2,
       hint: 'Which ones sit flat on top of each other?', solution: ['Spheres roll off and cones end in a point.', '<b>Cubes</b> stack flat and steady.'] },
-    { id: 'g', level: 3, type: 'blanks', prompt: 'Kidlat builds a robot from <b>2</b> cuboids, <b>3</b> cylinders, <b>1</b> sphere and <b>2</b> cones. How many solids have a <b>curved</b> face?',
+    { id: 'g', level: 3, type: 'blanks', prompt: 'Kidlat builds a robot from <b>2</b> rectangular prisms, <b>3</b> cylinders, <b>1</b> sphere and <b>2</b> cones. How many solids have a <b>curved</b> face?',
       template: '{0}', blanks: [{ answer: 6 }], hint: 'Cylinders, spheres and cones have curved faces.', solution: ['3 cylinders + 1 sphere + 2 cones.', 'That is <b>6</b> solids with a curved face.'] },
     { id: 'h', level: 3, type: 'mcq', prompt: 'You look at a solid from the side and see a <b>triangle</b>. From the top you see a <b>circle</b>. What is it?',
       options: ['a cylinder', 'a cone', 'a sphere', 'a cube'], answer: 1, hint: 'Which solid comes to a point?', solution: ['From the side, a cone looks like a triangle. From the top, you see its round base.', 'It is <b>a cone</b>.'] },
@@ -220,7 +222,7 @@ const t13 = {
     { id: 'h', level: 3, type: 'blanks', prompt: 'Tala builds a staircase that goes up to <b>5</b> steps, in one row: towers of 1, 2, 3, 4 and 5 cubes. How many cubes does she need?',
       template: '{0} cubes', blanks: [{ answer: 15 }], hint: 'Pair 1 + 4 and 2 + 3.', solution: ['1 + 2 + 3 + 4 + 5 = (1 + 4) + (2 + 3) + 5.', '5 + 5 + 5 = <b>15</b> cubes.'] },
   ],
-  adult: '<b>MATATAG link:</b> Enrichment: counting cubes in a picture builds on Grade 1 counting and addition (Q1) and prepares learners for volume with non-standard units (Grade 5, Q4) and volume of cubes and rectangular prisms (Grade 6, Q3). "Cuboid" is called a <b>rectangular prism</b> in DepEd materials. Pictures say when no cubes are hidden behind.<br><b>Common mistakes:</b> counting visible faces instead of cubes; forgetting cubes that hold up the cubes you can see.<br><b>Tip:</b> build each stack with Lego or sugar cubes, then take it apart to check the count.',
+  adult: '<b>MATATAG link:</b> Enrichment: counting cubes in a picture builds on Grade 1 counting and addition (Q1) and prepares learners for volume with non-standard units (Grade 5, Q4) and volume of cubes and rectangular prisms (Grade 6, Q3). Pictures say when no cubes are hidden behind.<br><b>Common mistakes:</b> counting visible faces instead of cubes; forgetting cubes that hold up the cubes you can see.<br><b>Tip:</b> build each stack with Lego or sugar cubes, then take it apart to check the count.',
 };
 
 // ---------- t14 · Flat shapes ----------
@@ -231,13 +233,13 @@ const t14 = {
   skills: ['Sides and corners', 'Square or rectangle?', 'Faces of solids'],
   img: { src: 'img/p1/t14-banner.webp', alt: 'Children in the art room print rings, squares and stars on a long sheet of paper with paint, tins and blocks.' },
   explore: {
-    setup: 'In art class, Amina dips the ends of different blocks into paint and stamps them on paper. The cube makes one shape, the can of sardines another, and the cuboid another. What shapes appear?',
+    setup: 'In art class, Amina dips the ends of different blocks into paint and stamps them on paper. The cube makes one shape, the can of sardines another, and the rectangular prism another. What shapes appear?',
     img: { src: 'img/p1/t14-explore.webp', alt: 'Amina presses a can into paint to print rings on paper, with wooden stamping blocks and paint trays beside her.' },
     art: () => flats(['square', 'circle', 'rectangle', 'triangle'], { label: 'A square, a circle, a rectangle and a triangle' }),
     steps: [
       { who: 'aisyah', mood: 'think', text: 'The cube stamps a shape with 4 equal sides: a <b>square</b>.' },
       { who: 'leo', mood: 'teach', text: 'The can\'s flat end stamps a <b>circle</b>: no corners at all.' },
-      { who: 'weiming', text: 'The long side of the cuboid stamps a <b>rectangle</b>: 2 long sides and 2 short sides.' },
+      { who: 'weiming', text: 'The long side of the rectangular prism stamps a <b>rectangle</b>: 2 long sides and 2 short sides.' },
       { who: 'leo', mood: 'teach', text: 'What about the triangle? A cone stamps a circle, but a slice of cake stamps a <b>triangle</b>: 3 sides, 3 corners.' },
       { who: 'aisyah', mood: 'happy', text: 'Every flat face of a solid is a flat shape!' },
     ],
@@ -261,8 +263,8 @@ const t14 = {
       hint: 'A rectangle needs 4 square corners and opposite sides equal. Does a square have that?', solution: ['A square has 4 square corners and opposite sides equal, so it is a special rectangle.', 'So <b>every square is a rectangle</b>, but not every rectangle is a square.'] },
     { id: 'f', level: 2, type: 'blanks', prompt: 'Migo uses straws to make <b>2</b> triangles and <b>1</b> square, not sharing any straws. How many straws does he use?',
       template: '{0} straws', blanks: [{ answer: 10 }], hint: 'Each side is one straw.', solution: ['2 triangles: 3 + 3 = 6 straws. 1 square: 4 straws.', '6 + 4 = <b>10</b> straws.'] },
-    { id: 'g', level: 3, type: 'blanks', prompt: 'A box is a cuboid. Kidlat traces <b>every</b> face of it on paper. How many shapes does he draw?', art: solids(['cuboid']),
-      template: '{0} shapes', blanks: [{ answer: 6 }], hint: 'How many faces does a cuboid have?', solution: ['A cuboid has 6 faces, and each face is a rectangle (or square).', 'He draws <b>6</b> shapes.'] },
+    { id: 'g', level: 3, type: 'blanks', prompt: 'A box is a rectangular prism. Kidlat traces <b>every</b> face of it on paper. How many shapes does he draw?', art: solids(['cuboid']),
+      template: '{0} shapes', blanks: [{ answer: 6 }], hint: 'How many faces does a rectangular prism have?', solution: ['A rectangular prism has 6 faces, and each face is a rectangle (or square).', 'He draws <b>6</b> shapes.'] },
     { id: 'h', level: 3, type: 'blanks', prompt: 'Amina cuts <b>one</b> corner off a square piece of paper with one straight cut. How many corners does the new shape have?',
       template: '{0} corners', blanks: [{ answer: 5 }], hint: 'One corner goes away, but the cut makes two new corners.', solution: ['The square had 4 corners. One is cut off: 3 left.', 'The cut makes 2 new corners: 3 + 2 = <b>5</b> corners.'] },
   ],
@@ -357,8 +359,8 @@ const L2 = {
       template: '{0} cm', blanks: [{ answer: 60 }], hint: 'That is two spokes in a straight line.', solution: ['Edge to center: 30 cm. Center to the other edge: 30 cm.', '30 + 30 = <b>60 cm</b>.'] },
     { id: 'g', level: 3, type: 'blanks', prompt: 'A toy car wheel turns around <b>once</b> and the car moves <b>9 cm</b>. How far does the car move when the wheel turns around <b>4</b> times?',
       template: '{0} cm', blanks: [{ answer: 36 }], hint: '9 + 9 + 9 + 9.', solution: ['Each turn moves the car 9 cm.', '9 + 9 + 9 + 9 = <b>36 cm</b>.'] },
-    { id: 'h', level: 3, type: 'mcq', prompt: 'Which of these could <b>not</b> be used as a smooth wheel?', options: ['a coin', 'a CD', 'a dice', 'a round lid'], answer: 2,
-      hint: 'Which one has corners?', solution: ['A coin, a CD and a round lid are circles.', '<b>A dice</b> is a cube with corners: it would bump.'] },
+    { id: 'h', level: 3, type: 'mcq', prompt: 'Which of these could <b>not</b> be used as a smooth wheel?', options: ['a coin', 'a CD', 'a die', 'a round lid'], answer: 2,
+      hint: 'Which one has corners?', solution: ['A coin, a CD and a round lid are circles.', '<b>A die</b> is a cube with corners: it would bump.'] },
   ],
   adult: '<b>About this page:</b> a circle is the set of points the same distance from its center, so a round wheel keeps its axle at a constant height. The manhole question (e) is a classic: a circle has the same width in every direction.<br><b>MATATAG link:</b> Enrichment: circles are named in MATATAG Grade 2, Q1, and words such as "radius" and "diameter" come in Grade 6, Q3 (circle parts). The reasoning here is higher-order thinking.<br><b>Tip:</b> roll a coin and a square block across the table and watch their centers.',
 };

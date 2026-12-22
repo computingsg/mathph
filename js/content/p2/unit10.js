@@ -8,7 +8,7 @@ const czBanner = () => A.svg('0 0 360 220', `<rect width="360" height="220" rx="
 const CZ = {
   id: 'p2CZ',
   title: 'Mixed Challenge Problems',
-  intro: 'You have a full Grade 2 toolbox now: odd and even numbers, units of length and mass, brackets, clever adding, cube puzzles, number patterns, tree-planting gaps, bar models and working backwards. These problems don\'t tell you which tool to use. Read carefully, choose a strategy, and check your answer.',
+  intro: 'You have a full Grade 2 toolbox now: odd and even numbers, units of length and mass, parentheses, clever adding, cube puzzles, number patterns, tree-planting gaps, bar models and working backwards. These problems don\'t tell you which tool to use. Read carefully, choose a strategy, and check your answer.',
   skills: ['Choosing a strategy', 'Drawing a picture', 'Checking'],
   art: czBanner,
   explore: {
@@ -36,7 +36,7 @@ const CZ = {
     { id: 'b', level: 1, type: 'blanks', prompt: 'A ribbon <b>1 m</b> long is cut into pieces of <b>20 cm</b>. How many cuts are needed?',
       template: '{0} cuts', blanks: [{ answer: 4 }], hint: '1 m = 100 cm. How many pieces?', solution: ['100 ÷ 20 = 5 pieces.', '5 − 1 = <b>4</b> cuts.'] },
     { id: 'c', level: 1, type: 'blanks', prompt: 'Work it out.',
-      template: '(25 − 5) ÷ 4 + 3 × 2 = {0}', blanks: [{ answer: 11 }], hint: 'Brackets first, then × and ÷, then +.', solution: ['(20) ÷ 4 = 5 and 3 × 2 = 6.', '5 + 6 = <b>11</b>.'] },
+      template: '(25 − 5) ÷ 4 + 3 × 2 = {0}', blanks: [{ answer: 11 }], hint: 'Parentheses first, then × and ÷, then +.', solution: ['(20) ÷ 4 = 5 and 3 × 2 = 6.', '5 + 6 = <b>11</b>.'] },
     { id: 'd', level: 2, type: 'blanks', prompt: 'Tala and Kidlat have <b>36</b> stamps altogether. Tala has <b>2 times</b> as many as Kidlat. Tala gives Kidlat <b>6</b> stamps. How many does Kidlat have now?',
       template: '{0}', blanks: [{ answer: 18 }], hint: 'First find how many Kidlat had: 3 units = 36.', solution: ['1 unit = 12: Kidlat had 12, Tala had 24.', 'After: Kidlat has 12 + 6 = <b>18</b> (and Tala 18, the same!).'] },
     { id: 'e', level: 2, type: 'blanks', prompt: 'Migo climbs from level 2 to level 6 in <b>8</b> minutes. At the same speed, how long does it take to climb from level 1 to level 10?',
@@ -50,7 +50,7 @@ const CZ = {
     { id: 'i', level: 3, type: 'blanks', prompt: 'Put + or − between <b>1 2 3 4 5 6</b> (the 1 has + in front). Can you make <b>0</b>? If not, what is the <b>smallest</b> total you can make that is 0 or more?',
       template: '{0}', blanks: [{ answer: 1 }], hint: '1 + 2 + … + 6 = 21, which is odd. Changing signs keeps the total odd.', solution: ['The total is always odd, so 0 is impossible.', 'Can we make 1? We need the numbers with − to add up to 10: 4 + 6 = 10. 1 + 2 + 3 − 4 + 5 − 6 = 1 ✓', 'The smallest is <b>1</b>.'] },
   ],
-  adult: '<b>MATATAG link:</b> a review of the whole Grade 2 course (MATATAG Mathematics Grade 2, Q1 to Q4). Several questions go beyond Grade 2 and are enrichment (higher-order thinking): brackets and order of operations (Grade 3, Q2 to Grade 5, Q1), gaps problems, two-step bar models, the doubling sequence, and mass in grams (Grade 3, Q2).<br><b>Tip:</b> before solving, ask your child "which topic does this remind you of?" Naming the tool is a big part of problem solving.',
+  adult: '<b>MATATAG link:</b> a review of the whole Grade 2 course (MATATAG Mathematics Grade 2, Q1 to Q4). Several questions go beyond Grade 2 and are enrichment (higher-order thinking): parentheses and order of operations (Grade 3, Q2 to Grade 5, Q1), gaps problems, two-step bar models, the doubling sequence, and mass in grams (Grade 3, Q2).<br><b>Tip:</b> before solving, ask your child "which topic does this remind you of?" Naming the tool is a big part of problem solving.',
 };
 
 export default { p2CZ: CZ };

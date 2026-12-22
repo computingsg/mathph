@@ -278,7 +278,7 @@ const t18 = {
   skills: ['Rates as units', 'Total units of work', 'Time ratio is the rate ratio turned round'],
   img: { src: 'img/p6/t18-banner.webp', alt: 'An Eid\'l Fitr table set with pineapple tarts, layered cakes, jars of cookies, a teapot and gift boxes, with woven-leaf decorations and small oil lamps around the room.' },
   explore: {
-    setup: 'Amina and her older brother Hakim pack boxes of pineapple tarts for Eid\'l Fitr (Hari Raya Puasa) orders. Hakim packs at a rate of <b>3 boxes</b> for every <b>2</b> that Amina packs. Amina packs alone for <b>2 hours</b>, then Hakim joins, and after <b>4 more hours</b> together, <b>half</b> the order is packed. How long would Hakim take to pack the whole order alone?',
+    setup: 'Amina and her older brother Hakim pack boxes of pineapple tarts for Eid\'l Fitr orders. Hakim packs at a rate of <b>3 boxes</b> for every <b>2</b> that Amina packs. Amina packs alone for <b>2 hours</b>, then Hakim joins, and after <b>4 more hours</b> together, <b>half</b> the order is packed. How long would Hakim take to pack the whole order alone?',
     img: { src: 'img/p6/t18-explore.webp', alt: 'Amina, in a white hijab, and her older brother Hakim pack pineapple tarts from a big tray into small green boxes, with a stack of finished boxes beside them.' },
     steps: [
       { who: 'aisyah', mood: 'think', text: 'We don\'t know how many boxes there are. Can we still do it?' },
