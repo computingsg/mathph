@@ -44,4 +44,16 @@ chk('S2 f', sum(1 for x in permutations('123') for y in permutations('123') if l
 g = one(['..216.', '.3..5.', '.134..', '6..3..', '2..631', '......'], 6); chk('S2 g', (g[2][0], g[2][4]), ('5', '2'))
 chk('S2 h', one(['..61..', '45.2..', '1..53.', '.3.41.', '.....1', '...32.'], 6)[2], '164532')
 chk('S2 i', one(['.1....', '...6.3', '.5..64', '.....2', '.21.36', '.35.2.'], 6)[5], '635421')
+# L5: jeepney fares (₱14 for the first 4 km, ₱2 for each extra km; student short ride ₱11.25). Amounts in centavos.
+def fare(km, n=1): return n * (1400 + 200 * max(0, km - 4))
+P = 100
+chk('L5 explore', (fare(4, 3), 100 * P - fare(4, 3), 3 + 5 + 50, 102 * P - fare(4, 3), fare(7)), (42 * P, 58 * P, 58, 60 * P, 20 * P))
+chk('L5 a', fare(4, 2), 28 * P); chk('L5 b', 20 * P - fare(4), 6 * P)
+sets = [[20, 20, 1], [20, 10, 5, 1], [10, 10, 5, 1], [20, 10, 10, 5, 1]]
+chk('L5 c', [i for i, s in enumerate(sets) if sum(s) * P == 50 * P - fare(3)], [1])
+chk('L5 d', fare(9), 24 * P); chk('L5 e', 100 * P - fare(2, 4), 44 * P)
+chk('L5 f', [k for k in range(1, 60) if fare(k) == 22 * P], [8])
+chk('L5 g', [k for k in range(0, 50) if 50 + k - 42 == 10], [2])
+chk('L5 h', (4 * 1125, 50 * P - 4 * 1125), (45 * P, 5 * P))
+chk('L5 i', [n for n in range(1, 8) if 100 * P - fare(4, n) == 30 * P], [5])
 print('ALL OK' if ok else 'PROBLEMS')

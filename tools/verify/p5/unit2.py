@@ -137,4 +137,17 @@ def paths(n, banned):
     go(0); return cnt
 chk('h', paths(10,{5}), 25)
 chk('i', (sum(fib[:10]), fib[11]), (143, 144))
+print('--- p5L4 Tingi or Big Bottle?')
+from fractions import Fraction as Fr
+up = lambda price, amount, per=1: Fr(price) * per / Fr(amount)
+chk('explore', (1000 // 50, 20 * 16, up(16, 50, 100), up(170, 1000, 100), 50 - 16), (20, 320, 32, 17, 34))
+chk('a', up(16, 200, 100), 8); chk('b', up(70, 1000, 100), 7); chk('c', 5 * 16 - 70, 10)
+chk('d', (Fr(180, 12), Fr(180, 12) * 11 - 120), (15, 45))
+chk('e', (up(5, 2), up(115, 50)), (Fr(5, 2), Fr(23, 10)))
+v = {'200 mL': up(14, 200, 100), '350 mL': up(28, 350, 100), '1 L': up(65, 1000, 100)}
+chk('f', (sorted(v, key=v.get), v['200 mL'], v['350 mL'], v['1 L']), (['1 L', '200 mL', '350 mL'], 7, 8, Fr(13, 2)))
+st = [up(16, 50) > up(170, 1000), 40 >= 170, max(n for n in range(10) if n * 16 <= 40) == 2, 2 * 16 == up(170, 1000, 100)]
+chk('g', [i for i, t in enumerate(st) if t], [0, 2])
+chk('h', min(n for n in range(1, 50) if n * 16 > 170), 11)
+chk('i', 20 * 16 - 150 - 20 * 1, 150)
 print('ALL OK' if ok else 'PROBLEMS FOUND')

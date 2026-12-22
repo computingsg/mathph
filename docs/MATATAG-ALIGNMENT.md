@@ -17,9 +17,9 @@ The site came from a Singapore math-thinking course (via the Malaysian edition),
 |---|---|---|---|---|---|
 | Grade 1 | 32 | 8 | 9 | 15 | 0 |
 | Grade 2 | 33 | 7 | 13 | 13 | 0 |
-| Grade 3 | 34 | 4 | 10 | 20 | 0 |
+| Grade 3 | 35 | 5 | 10 | 20 | 0 |
 | Grade 4 | 32 | 2 | 8 | 19 | 3 |
-| Grade 5 | 34 | 2 | 10 | 19 | 3 |
+| Grade 5 | 35 | 2 | 11 | 19 | 3 |
 | Grade 6 | 29 | 3 | 8 | 9 | 9 |
 
 ## Gaps and mismatches worth knowing
@@ -40,7 +40,7 @@ The site came from a Singapore math-thinking course (via the Malaysian edition),
 **MATATAG content this site does not cover (use the DepEd materials for these):**
 
 - Data and probability: pictographs, single and double bar graphs, line and double line graphs, pie graphs, experiments with coins and dice, theoretical probability. This is the biggest gap.
-- Money as a topic: recognizing Philippine coins and bills, reading and writing amounts. ₱ appears in hundreds of word problems, but money skills are not practised on their own.
+- Money as a topic: recognizing Philippine coins and bills, reading and writing amounts. ₱ appears in hundreds of word problems, but only the jeepney page (p3L5) and the tingi page (p5L4) practice money skills on their own.
 - Measuring with tools: protractors, compasses, rulers; converting units of length, mass, capacity and time as routine practice.
 - Geometry of movement: half and quarter turns, translations, reflections, rotations, tessellations, line symmetry (touched only in Grade 4 Math in Life, Beautiful Tessellations).
 - 12- and 24-hour time and world time zones (Grade 5, Q1); GCF and LCM by prime factorization and continuous division (Grade 6, Q4) are only partly covered.
@@ -139,6 +139,7 @@ Sources: DepEd MATATAG Mathematics Curriculum Guide (Grades 1, 4 and 7 edition, 
 | p3t06 | Group to Multiply and Divide | Grade 3, Q3 (multiplication, products to 10 000); Q4 (division) | Partly | Friendly products (4 × 25, 8 × 125) and dividing in steps are enrichment; question i (100 000) goes beyond 10 000, which is Grade 4, Q1. |
 | p3t07 | Pick a Base Number | Grade 3, Q2 (addition to 10 000) | Partly | The average (f) is not in MATATAG Grade 3; it is a preview. |
 | p3S2 | The Sudoku Corner | Enrichment (logical reasoning) | Enrichment | Not in MATATAG content; trains reasoning, one of the mathematical processes. |
+| p3L5 | Bayad Po! Jeepney Fares and Change | Grade 3, Q2 (money; addition and subtraction to 10 000) and Q3 (multiplication) | Core | Uses the traditional jeepney fares in effect from 28 Sept 2026 (₱14 for 4 km, ₱2 per extra km, students ₱11.25): update the page when fares change. Question h (centavos) is a stretch. |
 | p3t08 | Clever Perimeters | Grade 2, Q4 (perimeter of squares and rectangles); Grade 4, Q1 (perimeter of composite figures) | Enrichment | Perimeter is not a Grade 3 topic in MATATAG; composite shapes and the "slide the sides" strategy are Grade 4 content and higher-order thinking. |
 | p3t09 | Clever Areas | Grade 3, Q1 (area of squares and rectangles) | Partly | Area of composite figures is Grade 6, Q3; fill-in, cut-up and "the overlap cancels" are enrichment strategies. |
 | p3t10 | Magic Number Shapes | Enrichment (uses addition to 1 000: Grade 2, Q1 and Grade 3, Q2) | Enrichment | Number shapes and the magic square are problem-solving puzzles, not MATATAG content. |
@@ -214,6 +215,7 @@ Sources: DepEd MATATAG Mathematics Curriculum Guide (Grades 1, 4 and 7 edition, 
 | p5t07 | Decimal Shortcuts | Grade 5, Q3 (multiplying and dividing decimals); Grade 6, Q1 (four operations with decimals, × and ÷ by 0.1, 10, 100) | Partly | Distributive law and "moving the decimal point" between factors are enrichment. Money in b, f and the explore was scaled ×10 to realistic peso prices. |
 | p5t08 | Make-Your-Own Operations | Enrichment; practices Grade 5, Q1 (GMDAS) and Grade 4, Q4 (number sentences) | Enrichment | Defined operations are not in MATATAG Grades 1–6; algebra with letters is Grade 7. |
 | p5S1 | Math Story: Climbing the Block Stairs | Enrichment; links to number patterns, Grade 4, Q4 | Enrichment | Fibonacci numbers and recursive counting are not in MATATAG Grades 1–6. |
+| p5L4 | Math in Life: Tingi or Big Bottle? | Grade 5, Q3 (multiplying and dividing decimals); money problems, Grade 4, Q2 and Grade 5, Q2 | Partly | Unit price prepares for ratio (Grade 6, Q2) and rates (Grade 7). Prices are examples close to 2026 store prices. |
 | p5t09 | Cut and Fill to Find Area | Grade 5, Q1 (Measurement and Geometry: area of parallelograms, triangles and trapezoids); builds on Grade 3, Q1 and Grade 4, Q1 (composite figures) | Partly | Cutting and filling composite shapes is core; the "corner rectangle" fact (explore, d) and the square-in-triangle puzzle (i) are enrichment. Area of composite figures is revisited in Grade 6, Q3. |
 | p5t10 | Same Area, New Shape | Grade 5, Q1 (area of triangles, parallelograms and trapezoids) | Partly | Base × height ÷ 2 is core; sliding a vertex along a parallel line, area ratios (h) and the trapezoid "butterfly" (i) are enrichment that leads into Junior High School geometry. |
 | p5t11 | Surface Area Shortcuts | Grade 5, Q4 (prisms and pyramids, nets, surface area; cubes and rectangular prisms) | Partly | Surface area of cubes and rectangular prisms (a, b, e) is core Grade 5; the three-views shortcut, notches, pits and tunnels (c, f, g, h, i) are enrichment. |

@@ -1,5 +1,5 @@
 // P3 Unit 3 · Calculation Power — original content, Philippine context.
-// Topics: grouping to add and subtract; grouping to multiply and divide; base numbers; Math Story: Sudoku.
+// Topics: grouping to add and subtract; grouping to multiply and divide; base numbers; Math Story: Sudoku; Math in Life: jeepney fares and change.
 import { svg, T, INK } from './draw.js';
 
 // grid puzzle: rows of strings, '.' = empty; mark: {r,c,label} letters for asked cells; box: [br, bc] sizes
@@ -298,4 +298,72 @@ const S2 = {
   adult: '<b>MATATAG link:</b> Enrichment (higher-order thinking): Sudoku is not in the MATATAG content; it trains <b>logical reasoning</b>, one of the mathematical processes MATATAG develops. No arithmetic is needed, so every learner can join in.<br><b>Where the idea comes from:</b> the puzzle grew from the "Latin squares" studied by the Swiss mathematician Leonhard Euler in the 1700s (his famous "36 officers" problem). The modern Sudoku was published in 1979 and named in Japan in the 1980s.<br><b>Common mistakes:</b> guessing instead of ruling out; forgetting to check the box as well as the row and column.<br><b>Tip:</b> solve one together and say each reason out loud: "this can\'t be 3 because there\'s a 3 in this column".',
 };
 
-export default { p3t05: t05, p3t06: t06, p3t07: t07, p3S2: S2 };
+// ---------- L5 · Math in Life: bayad po! jeepney fares and change ----------
+// Fares: traditional jeepney from 28 Sept 2026 (LTFRB): ₱14 for the first 4 km, then ₱2 for each extra km; student minimum ₱11.25.
+// coins (up to ₱20) are circles, bills are rectangles; every amount is a number of pesos
+const BILL = { 50: '#ffc2b8', 100: '#cdbdf5', 200: '#c4ecc9' };
+function money(list, { label = '' } = {}) {
+  let x = 8, g = '';
+  for (const v of list) {
+    if (v >= 50) { g += `<rect x="${x}" y="10" width="76" height="40" rx="5" fill="${BILL[v]}" stroke="${INK}" stroke-width="2.5"/>` + T(x + 38, 36, '₱' + v, { size: 17, font: 'Baloo 2, sans-serif' }); x += 84; }
+    else { const r = v >= 10 ? 22 : v === 5 ? 20 : 17; g += `<circle cx="${x + r}" cy="30" r="${r}" fill="${v === 20 || v === 10 ? '#ffe3a1' : '#e3e8f0'}" stroke="${INK}" stroke-width="2.5"/>` + T(x + r, 35, '₱' + v, { size: 13 }); x += 2 * r + 8; }
+  }
+  return svg(`0 0 ${x} 60`, g, label || 'Money: ' + list.map(v => '₱' + v).join(', '), `style="max-width:${x}px"`);
+}
+// the road: the first 4 km as one block, then one block for each extra km
+function road(km, { label = '' } = {}) {
+  const u = 34, extra = km - 4, W = km * u + 20;
+  let g = `<rect x="10" y="24" width="${4 * u}" height="34" fill="#ffd27a" stroke="${INK}" stroke-width="2.5"/>` + T(10 + 2 * u, 46, '₱14', { size: 16, font: 'Baloo 2, sans-serif' }) + T(10 + 2 * u, 16, '4 km', { size: 13 });
+  for (let i = 0; i < extra; i++) { const x = 10 + (4 + i) * u; g += `<rect x="${x}" y="24" width="${u}" height="34" fill="#b8e6ff" stroke="${INK}" stroke-width="2.5"/>` + T(x + u / 2, 46, '₱2', { size: 13 }) + T(x + u / 2, 16, '1 km', { size: 11 }); }
+  return svg(`0 0 ${W} 66`, g, label || `A ${km} km ride: ₱14 for the first 4 km, then ₱2 for each of ${extra} more km`, `style="max-width:${W}px"`);
+}
+const L5 = {
+  id: 'p3L5',
+  title: 'Bayad Po! Jeepney Fares and Change',
+  intro: 'On a jeepney, your fare travels from hand to hand until it reaches the driver, and your change travels back the same way. Everyone along the bench needs to be quick with money. Let\'s learn how.',
+  skills: ['Total fares', 'Count up to find change', 'Fares for longer rides'],
+  img: { src: 'img/p3/l5-banner.webp', alt: 'Inside a colorful jeepney, Migo stretches out his hand to pass his fare forward and a smiling lola reaches to pass it on to the driver.' },
+  explore: {
+    setup: 'A jeepney ride costs <b>₱14</b> for the first <b>4 km</b>, then <b>₱2</b> for each extra kilometer. Amina and Kidlat sit right behind the driver, so everyone\'s money passes through their hands. "<b>Bayad po!</b>" (Here is the fare!) calls Tita Rosa from the back. She passes up a <b>₱100</b> bill for <b>3</b> grown-ups, all on short rides. How much change should go back to her?',
+    img: { src: 'img/p3/l5-explore.webp', alt: 'The jeepney driver reaches back with an open palm as Amina hands him the fare and Kidlat watches.' },
+    art: () => money([100], { label: 'A ₱100 bill' }),
+    steps: [
+      { who: 'arjun', text: 'Three fares: 3 × ₱14. That is 3 × 10 = 30 and 3 × 4 = 12, so <b>₱42</b>.' },
+      { who: 'aisyah', mood: 'think', text: '₱100 − ₱42 has a lot of regrouping. Is there a quick way while the jeepney is moving?' },
+      { who: 'leo', mood: 'teach', text: '<b>Count up</b> from the fare to the money given. From ₱42, add ₱1, ₱1, ₱1 to reach ₱45. Add ₱5 to reach ₱50. Add ₱50 to reach ₱100.', art: () => money([1, 1, 1, 5, 50], { label: 'Change: three ₱1 coins, a ₱5 coin and a ₱50 bill' }) },
+      { who: 'aisyah', mood: 'happy', text: '₱3 + ₱5 + ₱50 = <b>₱58</b>. Check: ₱42 + ₱58 = ₱100 ✓. Here is your change, Tita Rosa!' },
+      { who: 'chloe', text: 'Here is a trick. If Tita Rosa had passed <b>₱102</b>, the change would be ₱102 − ₱42 = <b>₱60</b>: just a ₱50 bill and a ₱10 coin.' },
+      { who: 'weiming', mood: 'think', text: 'My tito rides <b>7 km</b>. The first 4 km cost ₱14. There are 7 − 4 = 3 more kilometers, and 3 × ₱2 = ₱6. He pays ₱14 + ₱6 = <b>₱20</b>.', art: () => road(7) },
+    ],
+  },
+  keys: [
+    { title: 'Total first', text: 'Number of people × one fare = the total to pay.' },
+    { title: 'Count up for change', text: 'Start at the total. Add small coins to reach a friendly number, then add bigger money.' },
+    { title: 'Longer rides', text: 'Pay ₱14 for the first 4 km. Then add ₱2 for each <b>extra</b> kilometer only.' },
+    { title: 'Check', text: 'Fare + change must equal the money you gave.' },
+  ],
+  practice: [
+    { id: 'a', level: 1, type: 'blanks', prompt: 'Nanay and Tatay each take a short ride for <b>₱14</b>. How much do they pay altogether?',
+      template: '₱{0}', blanks: [{ answer: 28 }], hint: 'Two fares of ₱14.', solution: ['2 × ₱14 = <b>₱28</b>.'] },
+    { id: 'b', level: 1, type: 'blanks', prompt: 'Mang Ramon pays a <b>₱14</b> fare with a <b>₱20</b> coin. How much change does he get?',
+      art: money([20], { label: 'A ₱20 coin' }), template: '₱{0}', blanks: [{ answer: 6 }], hint: 'Count up from 14 to 20.', solution: ['₱20 − ₱14 = <b>₱6</b>.'] },
+    { id: 'c', level: 1, type: 'mcq', prompt: 'Ate Liza passes up a <b>₱50</b> bill for one <b>₱14</b> fare. Which set of coins is the correct change?',
+      options: ['₱20 + ₱20 + ₱1', '₱20 + ₱10 + ₱5 + ₱1', '₱10 + ₱10 + ₱5 + ₱1', '₱20 + ₱10 + ₱10 + ₱5 + ₱1'], answer: 1,
+      hint: 'First find ₱50 − ₱14. Then add up each set.', solution: ['₱50 − ₱14 = ₱36.', '₱20 + ₱10 + ₱5 + ₱1 = ₱36, so the answer is <b>₱20 + ₱10 + ₱5 + ₱1</b>.'] },
+    { id: 'd', level: 2, type: 'blanks', prompt: 'Kuya Paolo rides <b>9 km</b> to work. The fare is ₱14 for the first 4 km and ₱2 for each extra kilometer. How much does he pay?',
+      art: road(9), template: '₱{0}', blanks: [{ answer: 24 }], hint: 'How many kilometers come after the first 4?', solution: ['Extra kilometers: 9 − 4 = 5.', '5 × ₱2 = ₱10.', '₱14 + ₱10 = <b>₱24</b>.'] },
+    { id: 'e', level: 2, type: 'blanks', prompt: 'Tito Jun pays for <b>4</b> grown-ups on short rides (<b>₱14</b> each) with a <b>₱100</b> bill. How much change should he get?',
+      template: '₱{0}', blanks: [{ answer: 44 }], hint: 'Find 4 × ₱14 first, then count up to ₱100.', solution: ['4 × ₱14 = ₱56.', '₱100 − ₱56 = <b>₱44</b>.'] },
+    { id: 'f', level: 2, type: 'blanks', prompt: 'Aling Malou\'s ride costs <b>₱22</b>. It is ₱14 for the first 4 km and ₱2 for each extra kilometer. How many kilometers does she ride?',
+      template: '{0} km', blanks: [{ answer: 8 }], hint: 'Work backwards. How much did she pay for the extra kilometers?', solution: ['₱22 − ₱14 = ₱8 for the extra kilometers.', '₱8 ÷ ₱2 = 4 extra kilometers.', '4 + 4 = <b>8</b> km.'] },
+    { id: 'g', level: 2, type: 'blanks', prompt: 'Tita Rosa must pay <b>₱42</b>. She has a <b>₱50</b> bill and some ₱1 coins. How many ₱1 coins should she add to the bill so that her change is <b>exactly one ₱10 coin</b>?',
+      art: money([50, 1, 1, 1, 1, 1], { label: 'A ₱50 bill and some ₱1 coins' }), template: '{0} coins', blanks: [{ answer: 2 }], hint: 'What amount is ₱10 more than ₱42?', solution: ['She should pay ₱42 + ₱10 = ₱52.', '₱52 − ₱50 = ₱2, so she adds <b>2</b> coins.'] },
+    { id: 'h', level: 3, type: 'blanks', prompt: 'Students get a discount. A short ride costs a student <b>₱11.25</b>. Migo, Amina, Kidlat and Tala pay together with a <b>₱50</b> bill. What is the total fare, and how much change do they get?',
+      template: 'Total: ₱{0} &nbsp; Change: ₱{1}', blanks: [{ answer: 45, label: 'total fare' }, { answer: 5, label: 'change' }], hint: 'Two students pay ₱11.25 + ₱11.25 = ₱22.50. Double it.', solution: ['Two students: ₱22.50. Four students: ₱22.50 + ₱22.50 = <b>₱45</b>.', 'Change: ₱50 − ₱45 = <b>₱5</b>.'] },
+    { id: 'i', level: 3, type: 'blanks', prompt: 'A <b>₱100</b> bill comes from the back for a group of grown-ups, all on short rides (<b>₱14</b> each). The driver sends back <b>₱30</b>, which is the correct change. How many grown-ups are in the group?',
+      template: '{0} grown-ups', blanks: [{ answer: 5 }], hint: 'How much did the driver keep?', solution: ['The driver kept ₱100 − ₱30 = ₱70.', '₱70 ÷ ₱14 = 5, because 5 × ₱14 = ₱70. There are <b>5</b> grown-ups.'] },
+  ],
+  adult: '<b>MATATAG link:</b> Within MATATAG Mathematics <b>Grade 3</b>, Q2 (money; adding and subtracting to 10 000) and Q3 (multiplication). Question h uses centavos and is a stretch.<br><b>About the fares:</b> these are the traditional jeepney fares in effect from 28 September 2026: ₱14 for the first 4 km, ₱2 for each extra kilometer, and ₱11.25 for students on a short ride. Modern jeepneys charge more. Fares change, so check the current fare guide with your child.<br><b>Common mistakes:</b> charging ₱2 for every kilometer, not only the extra ones; finding the total but forgetting the change.<br><b>Tip:</b> on your next ride, let your child work out the total and the change before the coins come back.',
+};
+
+export default { p3t05: t05, p3t06: t06, p3t07: t07, p3S2: S2, p3L5: L5 };

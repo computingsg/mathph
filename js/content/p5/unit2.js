@@ -694,4 +694,70 @@ const S1 = {
   adult: '<b>About this story:</b> the Fibonacci sequence is usually introduced with a famous puzzle about rabbits from 13th-century Italy. Here children discover the same numbers on the stairs of an apartment building, through the key idea of thinking about the <b>last move</b> (a first taste of recursion). <b>MATATAG link:</b> number patterns and their rules (MATATAG Mathematics Grade 4, Q4); recursive counting and the Fibonacci sequence are <b>Enrichment (higher-order thinking)</b>.<br><b>Discussion:</b> ask children to find Fibonacci numbers in nature at La Mesa Ecopark, Burnham Park in Baguio or a park near home: count the spirals on a pine cone or pineapple.',
 };
 
-export default { p5t02: t02, p5t03: t03, p5t04: t04, p5t05: t05, p5t06: t06, p5t07: t07, p5t08: t08, p5S1: S1 };
+/* ===================== Math in Life: Tingi or Big Bottle? ===================== */
+// 20 small pouches beside one 1 L bottle (the same amount of oil)
+function pouches(n, unit, bottle) {
+  const word = (x, y, s, size = 14) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="${size}" fill="${INK}">${s}</text>`;
+  let g = '';
+  for (let i = 0; i < n; i++) {
+    const x = 12 + (i % 5) * 32, y = 12 + Math.floor(i / 5) * 36;
+    g += `<path d="M${x + 4} ${y} h16 l4 26 q-12 6 -24 0z" fill="#ffd96b" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`;
+  }
+  g += word(88, 178, `${n} × ₱${unit} = ₱${n * unit}`);
+  g += word(196, 88, '=', 24);
+  g += `<path d="M242 14 h20 v22 q16 8 16 24 v84 q0 8 -8 8 h-36 q-8 0 -8 -8 v-84 q0 -16 16 -24z" fill="#ffd96b" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><rect x="239" y="8" width="26" height="12" rx="3" fill="#ff6b5b" stroke="${INK}" stroke-width="2.5"/>` + word(252, 110, '1 L', 18) + word(252, 178, `₱${bottle}`);
+  return svg('0 0 310 190', g, `${n} small pouches cost ₱${n * unit}. One 1 L bottle holds the same amount and costs ₱${bottle}.`, 'style="max-width:310px"');
+}
+// sizes above, prices below; no words, so it needs no translation
+const priceTable = rows => `<table class="tbl"><tr>${rows.map(r => `<th>${r[0]}</th>`).join('')}</tr><tr>${rows.map(r => `<td>₱${r[1]}</td>`).join('')}</tr></table>`;
+const L4 = {
+  id: 'p5L4',
+  title: 'Math in Life: Tingi or Big Bottle?',
+  intro: 'At a sari-sari store you can buy <b>tingi</b>: one egg, one sachet of shampoo, one small pouch of oil. Is the small pack really cheaper? A <b>unit price</b> gives you a fair way to compare.',
+  skills: ['Unit price', 'Dividing money', 'Choosing wisely'],
+  img: { src: 'img/p5/l4-banner.webp', alt: 'Tala holds out coins at the window of a sari-sari store in Cebu, where strips of colorful sachets hang above jars of candy.' },
+  explore: {
+    img: { src: 'img/p5/l4-explore.webp', alt: 'At the kitchen table, Tala holds up a tiny pouch of cooking oil beside a tall bottle of oil while Migo takes notes.' },
+    setup: 'Nanay needs cooking oil. Aling Nena\'s sari-sari store sells a small <b>50 mL</b> pouch for <b>₱16</b>. A <b>1 L</b> bottle costs <b>₱170</b>. Which one is the better buy?',
+    art: () => priceTable([['50 mL', 16], ['1 L', 170]]),
+    steps: [
+      { who: 'chloe', text: 'The pouch, of course! ₱16 is much less than ₱170.' },
+      { who: 'weiming', mood: 'think', text: 'But the bottle holds much more. 1 L = 1000 mL, and 1000 ÷ 50 = <b>20</b> pouches. That would cost 20 × ₱16 = <b>₱320</b>!', art: () => pouches(20, 16, 170) },
+      { who: 'leo', mood: 'teach', text: 'To be fair, compare the <b>same amount</b>. Let\'s use 100 mL. Two pouches make 100 mL: 2 × ₱16 = <b>₱32</b>. The bottle has ten lots of 100 mL: ₱170 ÷ 10 = <b>₱17</b>. That is the <b>unit price</b>.' },
+      { who: 'arjun', mood: 'think', text: 'So for each 100 mL, the pouch costs almost twice as much. Why does anyone buy tingi?' },
+      { who: 'chloe', text: 'Because Nanay has only <b>₱50</b> today, and we need just one pouch tonight. She can\'t pay ₱170, but she can pay ₱16 and still have ₱34 for vegetables.' },
+      { who: 'leo', mood: 'happy', text: 'Both ideas matter. The <b>unit price</b> tells you which pack is cheaper for the same amount. Your <b>budget</b> and what you <b>need</b> tell you which one makes sense today.' },
+    ],
+  },
+  keys: [
+    { title: 'Unit price', text: 'Price ÷ amount = the price of one unit, such as 1 g, 1 mL or 100 mL.' },
+    { title: 'Same amount', text: 'Compare prices for the same amount, never pack against pack.' },
+    { title: 'Bigger is often cheaper', text: 'Often, but not always! Work out the unit price to be sure.' },
+    { title: 'Need and budget', text: 'A low unit price saves money only if you can afford the big pack and will use it all.' },
+  ],
+  practice: [
+    { id: 'a', level: 1, type: 'blanks', prompt: 'A <b>200 mL</b> pack of soy sauce costs <b>₱16</b>. What is the price for <b>100 mL</b>?',
+      template: '₱{0}', blanks: [{ answer: 8 }], hint: '200 mL is two lots of 100 mL.', solution: '₱16 ÷ 2 = <b>₱8</b>.' },
+    { id: 'b', level: 1, type: 'blanks', prompt: 'A <b>1 L</b> bottle of the same soy sauce costs <b>₱70</b>. What is the price for <b>100 mL</b>?',
+      template: '₱{0}', blanks: [{ answer: 7 }], hint: '1 L = 1000 mL. How many lots of 100 mL is that?', solution: ['1000 ÷ 100 = 10 lots.', '₱70 ÷ 10 = <b>₱7</b>.'] },
+    { id: 'c', level: 1, type: 'blanks', prompt: 'A carinderia uses <b>1 L</b> of soy sauce a week. How much does it save each week by buying one <b>1 L bottle (₱70)</b> and not five <b>200 mL packs (₱16 each)</b>?',
+      template: '₱{0}', blanks: [{ answer: 10 }], hint: 'Find the cost of five small packs first.', solution: ['Five packs: 5 × ₱16 = ₱80.', '₱80 − ₱70 = <b>₱10</b>.'] },
+    { id: 'd', level: 2, type: 'blanks', prompt: 'A <b>12 mL</b> sachet of shampoo costs <b>₱11</b>. A <b>180 mL</b> bottle costs <b>₱120</b>. How many sachets hold the same amount as the bottle, and how much more do they cost?',
+      template: '{0} sachets, ₱{1} more', blanks: [{ answer: 15, label: 'number of sachets' }, { answer: 45, label: 'extra cost' }], hint: '180 ÷ 12 gives the number of sachets.', solution: ['180 ÷ 12 = <b>15</b> sachets.', '15 × ₱11 = ₱165.', '₱165 − ₱120 = <b>₱45</b> more.'] },
+    { id: 'e', level: 2, type: 'blanks', prompt: 'A <b>2 g</b> stick of coffee costs <b>₱5</b>. A <b>50 g</b> jar costs <b>₱115</b>. Find the price of <b>1 g</b> of coffee in each pack.',
+      art: priceTable([['2 g', 5], ['50 g', 115]]), template: 'Stick: ₱{0} &nbsp; Jar: ₱{1}', blanks: [{ answer: 2.5, label: 'price of 1 g in the stick' }, { answer: 2.3, label: 'price of 1 g in the jar' }], hint: 'Price ÷ number of grams.', solution: ['Stick: ₱5 ÷ 2 = <b>₱2.50</b>.', 'Jar: ₱115 ÷ 50 = <b>₱2.30</b>.', 'The jar is only 20 centavos cheaper for each gram.'] },
+    { id: 'f', level: 2, type: 'mcq', prompt: 'Vinegar comes in three sizes. Which list goes from the <b>lowest</b> unit price to the <b>highest</b>?',
+      art: priceTable([['200 mL', 14], ['350 mL', 28], ['1 L', 65]]), options: ['1 L, 350 mL, 200 mL', '200 mL, 350 mL, 1 L', '1 L, 200 mL, 350 mL', '350 mL, 200 mL, 1 L'], answer: 2,
+      hint: 'Find the price of 100 mL for each size. For 350 mL, divide by 3.5.', solution: ['200 mL: ₱14 ÷ 2 = ₱7 for 100 mL.', '350 mL: ₱28 ÷ 3.5 = ₱8 for 100 mL.', '1 L: ₱65 ÷ 10 = ₱6.50 for 100 mL.', 'The order is <b>1 L, 200 mL, 350 mL</b>. The middle size is the most expensive for its amount!'] },
+    { id: 'g', level: 2, type: 'mcq', prompt: 'Nanay has <b>₱40</b> to spend on cooking oil tonight. A 50 mL pouch costs ₱16 and a 1 L bottle costs ₱170. Which statements are true? Choose <b>all</b> of them.',
+      options: ['The pouch has the higher unit price.', 'She has enough money for the bottle tonight.', 'She can buy at most 2 pouches.', 'Two pouches cost the same as 100 mL from the bottle.'], answer: [0, 2],
+      hint: 'Test each statement with numbers. In the story, 100 mL from the bottle costs ₱17.', solution: ['For 100 mL, the pouch costs ₱32 and the bottle costs ₱17, so the first is true and the last is false.', '₱40 is less than ₱170, so she cannot buy the bottle.', '2 × ₱16 = ₱32 and 3 × ₱16 = ₱48, so she can buy at most 2 pouches.', 'True: <b>the pouch has the higher unit price</b>, and <b>she can buy at most 2 pouches</b>.'] },
+    { id: 'h', level: 3, type: 'blanks', prompt: 'A family buys one <b>₱16</b> pouch of oil at a time. What is the <b>smallest</b> number of pouches that costs more than one <b>₱170</b> bottle?',
+      template: '{0} pouches', blanks: [{ answer: 11 }], hint: 'Try 10 pouches. Then try one more.', solution: ['10 pouches: 10 × ₱16 = ₱160, still less than ₱170.', '11 pouches: 11 × ₱16 = ₱176, more than ₱170.', 'The answer is <b>11</b> pouches. That is only 550 mL, about half a bottle!'] },
+    { id: 'i', level: 3, type: 'blanks', prompt: 'Aling Nena buys a <b>1 L</b> bottle of oil for <b>₱150</b> from a wholesaler. She repacks all of it into <b>50 mL</b> pouches and sells each one for <b>₱16</b>. Each empty pouch costs her <b>₱1</b>. How much does she earn after paying for the oil and the pouches?',
+      template: '₱{0}', blanks: [{ answer: 150 }], hint: 'How many pouches can she fill? Find the money in, then the money out.', solution: ['1000 ÷ 50 = 20 pouches.', 'Money in: 20 × ₱16 = ₱320.', 'Money out: ₱150 + 20 × ₱1 = ₱170.', '₱320 − ₱170 = <b>₱150</b>.'] },
+  ],
+  adult: '<b>About this page:</b> the prices are examples, close to 2026 store prices. Compare them with your own sari-sari store and supermarket.<br><b>MATATAG link:</b> practices <b>Grade 5</b>, Q3 (multiplying and dividing decimals) and money problems from Grade 4, Q2 and Grade 5, Q2. Unit price prepares for ratio in Grade 6, Q2 and rates in Grade 7.<br><b>Common mistakes:</b> comparing pack prices without looking at the amount; dividing the amount by the price; assuming the biggest pack always has the lowest unit price.<br><b>Tip:</b> tingi is not a foolish choice. It helps families buy what they need with the money they have today. Talk about when a big pack is worth saving up for.',
+};
+
+export default { p5t02: t02, p5t03: t03, p5t04: t04, p5t05: t05, p5t06: t06, p5t07: t07, p5t08: t08, p5S1: S1, p5L4: L4 };

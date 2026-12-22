@@ -24,6 +24,7 @@ export const UNITS = [
       { id: 'p3t06', n: 6, title: 'Group to Multiply and Divide' },
       { id: 'p3t07', n: 7, title: 'Pick a Base Number' },
       { id: 'p3S2', n: 'Story', title: 'Math Story: The Sudoku Corner', feature: true },
+      { id: 'p3L5', n: 'Life', title: 'Math in Life: Bayad Po! Jeepney Fares and Change', feature: true },
     ] },
   { id: 4, part: 'A', title: 'Shape Sense', icon: 'geometry', color: '#f2a516',
     topics: [
