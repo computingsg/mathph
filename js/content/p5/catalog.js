@@ -74,6 +74,11 @@ export const UNITS = [
       { id: 'p5t26', n: 26, title: 'Planning for the Worst Case' },
       { id: 'p5S4', n: 'Story', title: 'Math Story: The Pigeonhole Principle at Recess', feature: true },
     ] },
-  { id: 13, part: 'B', title: 'Challenge Zone', icon: 'star', color: '#7b61ff',
+  { id: 13, part: 'B', title: 'Data and Chance', icon: 'data', color: '#4aa8ff',
+    topics: [
+      { id: 'p5D1', n: 'Life', title: 'Math in Life: Two Cities, Two Kinds of Rain', feature: true },
+      { id: 'p5D2', n: 'Life', title: 'Math in Life: What Are the Chances?', feature: true },
+    ] },
+  { id: 14, part: 'B', title: 'Challenge Zone', icon: 'star', color: '#7b61ff',
     topics: [{ id: 'p5CZ', n: '★', title: 'Mixed Challenge Problems', feature: true }] },
 ];

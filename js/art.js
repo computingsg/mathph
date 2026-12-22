@@ -188,6 +188,7 @@ export const UNIT_ICONS = {
   mult: () => svg('0 0 64 64', `<g fill="#fff">${[0, 1, 2].map(r => [0, 1, 2, 3].map(c => `<circle cx="${14 + c * 12}" cy="${18 + r * 14}" r="5"/>`).join('')).join('')}</g>`, ''),
   venn: () => svg('0 0 64 64', `<circle cx="24" cy="26" r="15" fill="#ffc94a" opacity=".85"/><circle cx="40" cy="26" r="15" fill="#ff6b5b" opacity=".75"/><circle cx="32" cy="40" r="15" fill="#4aa8ff" opacity=".75"/>`, ''),
   pigeon: () => svg('0 0 64 64', `<rect x="6" y="30" width="16" height="22" rx="3" fill="#fff"/><rect x="24" y="30" width="16" height="22" rx="3" fill="#fff"/><rect x="42" y="30" width="16" height="22" rx="3" fill="#fff"/><circle cx="14" cy="22" r="6" fill="#ffc94a"/><circle cx="32" cy="22" r="6" fill="#ffc94a"/><circle cx="50" cy="22" r="6" fill="#ffc94a"/><circle cx="50" cy="10" r="6" fill="#ff6b5b"/>`, ''),
+  data: () => svg('0 0 64 64', `<rect x="6" y="8" width="52" height="48" rx="8" fill="#fff"/><rect x="14" y="32" width="9" height="16" fill="#ff6b5b"/><rect x="27" y="22" width="9" height="26" fill="#ffc94a"/><rect x="40" y="15" width="9" height="33" fill="#0f9d94"/>`, ''),
   star: () => svg('0 0 64 64', `<path d="M32 6 l8 17 l18 2 l-14 12 l4 19 l-16 -9 l-16 9 l4 -19 l-14 -12 l18 -2z" fill="#ffe27a" ${S} stroke-width="2.5"/>`, ''),
 };
 

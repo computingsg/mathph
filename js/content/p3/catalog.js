@@ -71,6 +71,10 @@ export const UNITS = [
     ] },
   { id: 11, part: 'B', title: 'Overlapping Groups', icon: 'venn', color: '#7b61ff',
     topics: [{ id: 'p3t26', n: 26, title: 'Two Overlapping Groups' }] },
-  { id: 12, part: 'B', title: 'Challenge Zone', icon: 'star', color: '#3dbb6b',
+  { id: 12, part: 'B', title: 'Data and Chance', icon: 'data', color: '#4aa8ff',
+    topics: [
+      { id: 'p3D1', n: 'Life', title: 'Math in Life: Coins, Dice and Bar Graphs', feature: true },
+    ] },
+  { id: 13, part: 'B', title: 'Challenge Zone', icon: 'star', color: '#3dbb6b',
     topics: [{ id: 'p3CZ', n: '★', title: 'Mixed Challenge Problems', feature: true }] },
 ];

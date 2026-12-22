@@ -29,12 +29,12 @@ Routes keep the original level keys (`#/p1` … `#/p6`), and progress is stored 
 
 | Grade | Route | Pages | Questions | Topics include |
 |---|---|---|---|---|
-| Grade 1 | `#/p1` | 32 | 262 | place value to 100, comparing length, mass and speed, missing signs, < and >, making tens, solids and flat shapes, patterns, counting shapes, queues, sum and difference, undoing number sentences |
-| Grade 2 | `#/p2` | 33 | 297 | odd and even, length and mass, the meaning of × and ÷, brackets, perimeter and area on grids, cube puzzles, missing digits, patterns, trees and intervals, sum and times, difference and times, working backwards |
-| Grade 3 | `#/p3` | 34 | 306 | decimals and fractions, units of area and volume, grouping to calculate, perimeters and areas, magic shapes, table reasoning, calendars, meeting and catching up, bar models, age problems, counting, overlapping groups |
-| Grade 4 | `#/p4` | 32 | 283 | number sense, calculation power, seeing shapes, logical thinking, math modeling, draw a model, work backwards, make a supposition, addition and multiplication principles, overlapping groups, the worst case |
-| Grade 5 | `#/p5` | 34 | 299 | factors and primes, area and surface area, logical thinking, journey graphs, diagrams, supposition, equations, counting routes, coloring maps, overlapping, the worst case and the pigeonhole principle |
-| Grade 6 | `#/p6` | 29 | 261 | clever calculation, repeating decimals, defined operations, inequalities, powers, negative numbers, circles, cylinders and cones, arrangements, clock hands, work problems, equations, biggest and smallest |
+| Grade 1 | `#/p1` | 33 | 270 | place value to 100, comparing length, mass and speed, missing signs, < and >, making tens, solids and flat shapes, patterns, counting shapes, queues, sum and difference, undoing number sentences, pictographs |
+| Grade 2 | `#/p2` | 34 | 306 | odd and even, length and mass, the meaning of × and ÷, brackets, perimeter and area on grids, cube puzzles, missing digits, patterns, trees and intervals, sum and times, difference and times, working backwards, pictographs with a scale |
+| Grade 3 | `#/p3` | 36 | 324 | decimals and fractions, units of area and volume, grouping to calculate, perimeters and areas, magic shapes, table reasoning, calendars, meeting and catching up, bar models, age problems, counting, overlapping groups, bar graphs and chance |
+| Grade 4 | `#/p4` | 33 | 292 | number sense, calculation power, seeing shapes, logical thinking, math modeling, draw a model, work backwards, make a supposition, addition and multiplication principles, overlapping groups, the worst case, line graphs |
+| Grade 5 | `#/p5` | 37 | 326 | factors and primes, area and surface area, logical thinking, journey graphs, diagrams, supposition, equations, counting routes, coloring maps, overlapping, the worst case and the pigeonhole principle, double graphs and probability |
+| Grade 6 | `#/p6` | 30 | 270 | clever calculation, repeating decimals, defined operations, inequalities, powers, negative numbers, circles, cylinders and cones, arrangements, clock hands, work problems, equations, biggest and smallest, pie graphs |
 
 Each grade ends with a Challenge Zone, and has Math Stories and Math in Life pages along the way.
 

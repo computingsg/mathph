@@ -64,6 +64,10 @@ export const UNITS = [
     topics: [
       { id: 'p1t25', n: 25, title: 'Undoing Number Sentences' },
     ] },
-  { id: 10, part: 'B', title: 'Challenge Zone', icon: 'star', color: '#3dbb6b',
+  { id: 10, part: 'B', title: 'Data and Chance', icon: 'data', color: '#4aa8ff',
+    topics: [
+      { id: 'p1D1', n: 'Life', title: 'Math in Life: Our Favorite Fruit', feature: true },
+    ] },
+  { id: 11, part: 'B', title: 'Challenge Zone', icon: 'star', color: '#3dbb6b',
     topics: [{ id: 'p1CZ', n: '★', title: 'Mixed Challenge Problems', feature: true }] },
 ];

@@ -56,6 +56,10 @@ export const UNITS = [
     ] },
   { id: 8, part: 'B', title: 'Think About the Extremes', icon: 'pigeon', color: '#3dbb6b',
     topics: [{ id: 'p6t21', n: 21, title: 'Biggest and Smallest' }] },
-  { id: 9, part: 'B', title: 'Challenge Zone', icon: 'star', color: '#7b61ff',
+  { id: 9, part: 'B', title: 'Data and Chance', icon: 'data', color: '#4aa8ff',
+    topics: [
+      { id: 'p6D1', n: 'Life', title: 'Math in Life: Slicing Up the Noche Buena Budget', feature: true },
+    ] },
+  { id: 10, part: 'B', title: 'Challenge Zone', icon: 'star', color: '#7b61ff',
     topics: [{ id: 'p6CZ', n: '★', title: 'Mixed Challenge Problems', feature: true }] },
 ];

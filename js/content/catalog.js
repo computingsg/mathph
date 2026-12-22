@@ -62,6 +62,10 @@ export const UNITS = [
     topics: [{ id: 't25', n: 25, title: 'Two and Three Overlapping Groups' }] },
   { id: 12, part: 'B', title: 'Think About the Worst Case', icon: 'pigeon', color: '#0f9d94',
     topics: [{ id: 't26', n: 26, title: 'The Pigeonhole Principle' }] },
-  { id: 13, part: 'B', title: 'Challenge Zone', icon: 'star', color: '#7b61ff',
+  { id: 13, part: 'B', title: 'Data and Chance', icon: 'data', color: '#4aa8ff',
+    topics: [
+      { id: 'D1', n: 'Life', title: 'Math in Life: When Does the Rain Come?', feature: true },
+    ] },
+  { id: 14, part: 'B', title: 'Challenge Zone', icon: 'star', color: '#7b61ff',
     topics: [{ id: 'CZ', n: '★', title: 'Mixed Challenge Problems', feature: true }] },
 ];

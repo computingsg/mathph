@@ -15,12 +15,12 @@ The site came from a Singapore math-thinking course (via the Malaysian edition),
 
 | Grade | Pages | Core | Partly | Enrichment | Beyond Grade 6 |
 |---|---|---|---|---|---|
-| Grade 1 | 32 | 8 | 9 | 15 | 0 |
-| Grade 2 | 33 | 7 | 13 | 13 | 0 |
-| Grade 3 | 35 | 5 | 10 | 20 | 0 |
-| Grade 4 | 32 | 2 | 8 | 19 | 3 |
-| Grade 5 | 35 | 2 | 11 | 19 | 3 |
-| Grade 6 | 29 | 3 | 8 | 9 | 9 |
+| Grade 1 | 33 | 9 | 9 | 15 | 0 |
+| Grade 2 | 34 | 8 | 13 | 13 | 0 |
+| Grade 3 | 36 | 6 | 10 | 20 | 0 |
+| Grade 4 | 33 | 3 | 8 | 19 | 3 |
+| Grade 5 | 37 | 4 | 11 | 19 | 3 |
+| Grade 6 | 30 | 4 | 8 | 9 | 9 |
 
 ## Gaps and mismatches worth knowing
 
@@ -37,9 +37,9 @@ The site came from a Singapore math-thinking course (via the Malaysian edition),
 - Arrangements and choosing groups (permutations and combinations): Grade 10.
 - Pigeonhole principle, supposition ("chickens and rabbits"), clock-hand angles, work-rate problems, defined operations, one-stroke routes, map coloring: not in MATATAG at any grade. Pure enrichment.
 
-**MATATAG content this site does not cover (use the DepEd materials for these):**
+**MATATAG content this site does not cover, or covers only briefly (use the DepEd materials for these):**
 
-- Data and probability: pictographs, single and double bar graphs, line and double line graphs, pie graphs, experiments with coins and dice, theoretical probability. This is the biggest gap.
+- Data and probability: one page a grade (two in Grade 5) covers pictographs, bar graphs, line and double graphs, pie graphs, chance and theoretical probability. Children still need more practice in collecting their own data and drawing graphs by hand.
 - Money as a topic: recognizing Philippine coins and bills, reading and writing amounts. ₱ appears in hundreds of word problems, but only the jeepney page (p3L5) and the tingi page (p5L4) practice money skills on their own.
 - Measuring with tools: protractors, compasses, rulers; converting units of length, mass, capacity and time as routine practice.
 - Geometry of movement: half and quarter turns, translations, reflections, rotations, tessellations, line symmetry (touched only in Grade 4 Math in Life, Beautiful Tessellations).
@@ -86,6 +86,7 @@ Sources: DepEd MATATAG Mathematics Curriculum Guide (Grades 1, 4 and 7 edition, 
 | p1t24 | Sum and Difference | Grade 1, Q1 and Q2 (addition and subtraction: problem solving) | Enrichment | Sum-and-difference problems with bar models are enrichment; 1- and 2-step problems come in Grade 2, Q2. |
 | p1t25 | Undoing Number Sentences | Grade 1, Q2 (addition and subtraction within 100; missing numbers) | Partly | One-step missing numbers are core; multi-step working backwards (d–h) is enrichment. |
 | p1CZ | Mixed Challenge Problems | Review of Grade 1, Q1–Q4 (place value, addition, patterns, ordinals, shapes) | Enrichment | Mostly higher-order thinking. Counting 2-digit arrangements (f) and counting rectangles (h) go beyond Grade 1; balances (e) use mass, which is Grade 3. |
+| p1D1 | Math in Life: Our Favorite Fruit | Grade 1, Q2 (Data and Probability: collect data by interview; pictograph without a scale) | Core | Sum-and-difference (h) is higher-order thinking. |
 
 ## Grade 2
 
@@ -124,6 +125,7 @@ Sources: DepEd MATATAG Mathematics Curriculum Guide (Grades 1, 4 and 7 edition, 
 | p2t23 | Half and Half Again | Grade 2, Q3 (× and ÷ by 2) with halves from Grade 1, Q3; working backwards strategy | Enrichment | Working backwards is a problem-solving strategy, not a MATATAG topic of its own; multi-step undoing is higher-order thinking. |
 | p2t24 | Fixing Mistakes in + and − | Grade 2, Q1 and Q2 (addition and subtraction within 1 000, missing numbers) | Partly | The arithmetic is Grade 2 core; reasoning about the size of a copying mistake is higher-order thinking. |
 | p2CZ | Mixed Challenge Problems | Review of Grade 2, Q1 to Q4 (odd/even, length, × and ÷ facts, money, patterns) | Partly | Brackets and order of operations (c) are Grade 3–5; mass in grams (h) is Grade 3, Q2; gaps problems, two-step bar models, the doubling sequence (f) and the sign puzzle (i) are enrichment. Question g was scaled ×10 for realistic peso amounts. |
+| p2D1 | Math in Life: One Parol Means Five | Grade 2, Q3 (Data and Probability: pictograph with a scale) | Core | Choosing a key (f) and finding a missing key (h) are higher-order thinking. |
 
 ## Grade 3
 
@@ -164,6 +166,7 @@ Sources: DepEd MATATAG Mathematics Curriculum Guide (Grades 1, 4 and 7 edition, 
 | p3t25 | Making Numbers with Rules | Enrichment (uses Grade 3, Q1 place value to 10 000; Grade 2, Q3 odd and even numbers) | Enrichment | Counting arrangements (permutations) is Grade 10 in the Philippines. |
 | p3t26 | Two Overlapping Groups | Enrichment (uses Grade 3, Q2 addition and subtraction; Grade 4, Q3 multiples) | Enrichment | Venn diagrams and sets are Grade 7 in the Philippines. Multiples (e, g) are Grade 4, Q3; question h (smallest overlap) is higher-order thinking. |
 | p3CZ | Mixed Challenge Problems | Mixed review: Grade 3, Q2–Q4 (four operations, patterns); Grade 1, Q4 (days of the week); Grade 2, Q4 (perimeter) | Partly | Age problems (e), the multiples count (g, Grade 4, Q3) and the pots around a pond (h) are enrichment; question a uses halves and fourths as division. |
+| p3D1 | Math in Life: Coins, Dice and Bar Graphs | Grade 3, Q3 (Data and Probability: coin and die experiments, single bar graphs, words for chance) | Core | The results are made-up examples. "The coin has no memory" (h) is higher-order thinking. |
 
 ## Grade 4
 
@@ -201,6 +204,7 @@ Sources: DepEd MATATAG Mathematics Curriculum Guide (Grades 1, 4 and 7 edition, 
 | t25 | Two and Three Overlapping Groups | Uses Grade 4, Q1 (+ and − of whole numbers), Q2–Q3 (division with remainders, multiples), Grade 3, Q1 (area) | Beyond Grade 6 | Sets and Venn diagrams (inclusion–exclusion) are taught in Grade 7. Two-group questions (a, b) suit any Grade 4 learner; question i uses supposition (pagpapalagay). |
 | t26 | The Pigeonhole Principle | Enrichment (builds on division with remainder: Grade 3, Q4 and Grade 4, Q2) | Enrichment | The pigeonhole principle and worst-case counting are not in MATATAG Grades 1–6; common in MTAP and PMO olympiad-style contests. Question i (counting column patterns, 3 × 2 = 6) previews counting, which MATATAG teaches in Grade 10. |
 | CZ | Mixed Challenge Problems | Enrichment capstone (uses Grade 4, Q1: angles, whole-number operations; Grade 4, Q2: multi-step money problems, MDAS; Grade 6, Q1: tessellations) | Enrichment | Mixed olympiad-style review of Units 1–12. Supposition (explore), the pigeonhole principle (i) and counting arrangements (e) are not in MATATAG Grades 1–6; average (c) is not named in MATATAG Grades 4–6 either. Pólya's four steps match the MATATAG problem-solving process. |
+| D1 | Math in Life: When Does the Rain Come? | Grade 4, Q4 (Data and Probability: tables and single line graphs) | Core | Manila rainfall is from PAGASA climatological normals (Port Area), rounded to 10 mm. The Baguio day and the rain gauge are made up. |
 
 ## Grade 5
 
@@ -241,6 +245,8 @@ Sources: DepEd MATATAG Mathematics Curriculum Guide (Grades 1, 4 and 7 edition, 
 | p5t26 | Planning for the Worst Case | Enrichment (uses division with remainders, Grade 3, Q4 and Grade 4, Q2) | Enrichment | Worst-case (extreme case) reasoning is not in MATATAG Grades 1–6. |
 | p5S4 | Math Story: The Pigeonhole Principle at Recess | Enrichment (division with remainders, Grade 3, Q4 and Grade 4, Q2) | Enrichment | The pigeonhole principle is not in MATATAG; set at a Philippine school canteen with turon. |
 | p5CZ | Mixed Challenge Problems | Mixed review: Grade 5, Q2 (Number and Algebra: factors, prime and composite numbers) for d and e; the rest is Enrichment | Enrichment | Fibonacci staircases (explore, a, b), remainders of powers (c), coloring a ring (f), Venn counting (g), shortest-route counting (h) and excess-and-shortage (i) are not in MATATAG Grades 1–6. Counting arrangements is Grade 10 in the Philippines. |
+| p5D1 | Math in Life: Two Cities, Two Kinds of Rain | Grade 5, Q3 (Data and Probability: double bar and double line graphs, conclusions) | Core | PAGASA normals for Port Area (Manila) and Davao City, rounded to 10 mm. Equal sharing of the total (i) leads to the mean, which is enrichment. |
+| p5D2 | Math in Life: What Are the Chances? | Grade 5, Q3 (Data and Probability: theoretical probability) | Core | Two coins and two dice (g, h) go further. |
 
 ## Grade 6
 
@@ -275,3 +281,4 @@ Sources: DepEd MATATAG Mathematics Curriculum Guide (Grades 1, 4 and 7 edition, 
 | p6L4 | Measuring Volume with Water | Grade 6, Q3 (Measurement and Geometry: volume and capacity, cu. cm ↔ L, volume of cubes and rectangular prisms) | Core | Question g uses the area of a circle (Grade 6, Q4); the "taller object" equation case is enrichment (Grade 7 algebra). |
 | p6t21 | Biggest and Smallest | Enrichment (uses factors, Grade 4 Q3 and Grade 6 Q4 GCF/LCM; perimeter, area and volume, Grade 6 Q3; average) | Enrichment | Optimization (AM–GM idea) is not in MATATAG Grades 1–6; question e is worst-case (pigeonhole) thinking, also enrichment. |
 | p6CZ | Mixed Challenge Problems | Enrichment (mixed review); e: Grade 6, Q3 (circumference); i: Grade 6, Q2 (percent) | Enrichment | Recursion (a–c), round tables (f), work rates (g), clock hands (h) and letters (d) are not in MATATAG Grades 1–6; increase-then-discount (i) is Grade 7. Money in i scaled ×10. |
+| p6D1 | Math in Life: Slicing Up the Noche Buena Budget | Grade 6, Q4 (Data and Probability: pie graphs); percent is Grade 6, Q2 | Core | Budgets and surveys are made-up examples. |
