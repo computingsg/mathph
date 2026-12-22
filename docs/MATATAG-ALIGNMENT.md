@@ -18,7 +18,7 @@ The site came from a Singapore math-thinking course (via the Malaysian edition),
 | Grade 1 | 33 | 9 | 9 | 15 | 0 |
 | Grade 2 | 34 | 8 | 13 | 13 | 0 |
 | Grade 3 | 36 | 6 | 10 | 20 | 0 |
-| Grade 4 | 33 | 3 | 8 | 19 | 3 |
+| Grade 4 | 34 | 4 | 8 | 19 | 3 |
 | Grade 5 | 37 | 4 | 11 | 19 | 3 |
 | Grade 6 | 30 | 4 | 8 | 9 | 9 |
 
@@ -42,7 +42,7 @@ The site came from a Singapore math-thinking course (via the Malaysian edition),
 - Data and probability: one page a grade (two in Grade 5) covers pictographs, bar graphs, line and double graphs, pie graphs, chance and theoretical probability. Children still need more practice in collecting their own data and drawing graphs by hand.
 - Money as a topic: recognizing Philippine coins and bills, reading and writing amounts. ₱ appears in hundreds of word problems, but only the jeepney page (p3L5) and the tingi page (p5L4) practice money skills on their own.
 - Measuring with tools: protractors, compasses, rulers; converting units of length, mass, capacity and time as routine practice.
-- Geometry of movement: half and quarter turns, translations, reflections, rotations, tessellations, line symmetry (touched only in Grade 4 Math in Life, Beautiful Tessellations).
+- Geometry of movement: line symmetry, reflections and half turns have one page (W1, Grade 4) and tessellations one (L2, Grade 4). Quarter turns, multi-step translations, glide reflections and rotation about a point still need the DepEd materials.
 - 12- and 24-hour time and world time zones (Grade 5, Q1); GCF and LCM by prime factorization and continuous division (Grade 6, Q4) are only partly covered.
 - Ratio and proportion with tables and double number lines, percent as a topic (Grade 6, Q2): touched in a few Grade 6 word problems only.
 
@@ -182,6 +182,7 @@ Sources: DepEd MATATAG Mathematics Curriculum Guide (Grades 1, 4 and 7 edition, 
 | t07 | Cutting Up Shapes | Grade 3, Q1 (area of squares and rectangles); Grade 4, Q1 (composite figures); Grade 6, Q3 (area of composite figures) | Enrichment | Cutting into identical (congruent) pieces is not a MATATAG Grade 1–6 competency; the cut-and-move area questions preview Grade 6, Q3. |
 | t08 | Finding Angles Smartly | Grade 4, Q1 (acute/right/obtuse angles, protractor, triangles) | Enrichment | Angles on a line, at a point, vertically opposite angles and the triangle angle sum are formal angle facts from Grade 7. Clock-hand angles are not in MATATAG Grades 1–6. |
 | L2 | Math in Life: Beautiful Tessellations | Grade 6, Q1 (tessellations); links to Grade 4, Q1 (angles, quadrilaterals) and Grade 3, Q1 (area) | Enrichment | Tessellations are Grade 6 content; the 360° angle-at-a-point rule is Grade 7. Banner picture (Melaka shophouses) removed; the SVG banner shows. |
+| W1 | Math in Life: The Weaver's Mirror | Grade 4, Q3 (Measurement and Geometry: line symmetry, completing a symmetric figure, reflection); builds on Grade 3, Q4 | Core | Half turns link back to Grade 1, Q3 and forward to rotation in Grade 5, Q4. Two mirror lines at once (h, i) are higher-order thinking. The patterns were made up for the page. |
 | t09 | Planning Time Wisely | Grade 4, Q2 (Measurement: converting units of time, elapsed time); Q1 (adding whole numbers) | Enrichment | Job scheduling (overlapping jobs, "shortest job first", the bridge-and-torch puzzle) is not in MATATAG; the arithmetic is Grade 4. |
 | t10 | Choosing the Best Meeting Point | Grade 4, Q1 (+ and − to 1 000 000); Q2 (converting m and km) | Enrichment | The best point is the median, which is not in MATATAG Grades 1–6 (Junior High School statistics). |
 | t11 | Detective Logic Games | Enrichment (no matching MATATAG Grade 4 topic) | Enrichment | Truth-and-lies puzzles, logic grids and digit-code deduction build reasoning and the "suppose" (pagpapalagay) strategy. |

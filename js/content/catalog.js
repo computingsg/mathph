@@ -23,6 +23,7 @@ export const UNITS = [
       { id: 't07', n: 7, title: 'Cutting Up Shapes' },
       { id: 't08', n: 8, title: 'Finding Angles Smartly' },
       { id: 'L2', n: 'Life', title: 'Math in Life: Beautiful Tessellations', feature: true },
+      { id: 'W1', n: 'Life', title: 'Math in Life: The Weaver\'s Mirror', feature: true },
     ] },
   { id: 4, part: 'A', title: 'Logical Thinking', icon: 'logic', color: '#f2a516',
     topics: [

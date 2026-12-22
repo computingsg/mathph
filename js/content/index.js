@@ -1,6 +1,7 @@
 import unit1 from './unit1.js';
 import unit2 from './unit2.js';
 import unit3 from './unit3.js';
+import unit3b from './unit3b.js';
 import unit4 from './unit4.js';
 import unit4b from './unit4b.js';
 import unit5 from './unit5.js';
@@ -19,4 +20,4 @@ import { TOPICS as P6 } from './p6/index.js';
 import { TOPICS as P3 } from './p3/index.js';
 import { TOPICS as P1 } from './p1/index.js';
 import { TOPICS as P2 } from './p2/index.js';
-export const TOPICS = { ...unit1, ...unit2, ...unit3, ...unit4, ...unit4b, ...unit5, ...unit6, ...unit6b, ...unit7, ...unit8, ...unit9, ...unit10, ...unit11, ...unit12, ...unit13, ...unit14, ...P1, ...P2, ...P3, ...P5, ...P6 };
+export const TOPICS = { ...unit1, ...unit2, ...unit3, ...unit3b, ...unit4, ...unit4b, ...unit5, ...unit6, ...unit6b, ...unit7, ...unit8, ...unit9, ...unit10, ...unit11, ...unit12, ...unit13, ...unit14, ...P1, ...P2, ...P3, ...P5, ...P6 };

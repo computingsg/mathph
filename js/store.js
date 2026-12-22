@@ -3,7 +3,7 @@
 const KEY = 'phmath:v1';
 // Stars earned before this site had its own key are copied over once. The old key is left as it is for the sister sites.
 const OLD_KEY = 'sgctmath:v1', COPIED = 'phmath:copied';
-const NEW_HERE = ['p3L5', 'p5L4']; // pages first written for this site: the same id on a sister site is a different page
+const NEW_HERE = ['p3L5', 'p5L4', 'W1']; // pages first written for this site: the same id on a sister site is a different page
 let mem = {};
 function copyOldStars() {
   try {
