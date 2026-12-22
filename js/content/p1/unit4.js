@@ -57,7 +57,7 @@ const t09 = {
   img: { src: 'img/p1/t09-banner.webp', alt: 'In the school garden, learners put plastic bottles into blue recycling bins beside the vegetable beds.' },
   explore: {
     setup: 'Amina\'s class collects <b>35</b> plastic bottles for recycling on Monday and <b>22</b> on Tuesday. How many bottles is that altogether?',
-    img: { src: 'img/p1/t09-explore.webp', alt: 'Amina and Kidlat carry bags of plastic bottles along a path toward a blue recycling bin.' },
+    img: { src: 'img/p1/t09-explore.webp', alt: 'Amina and Kidlat carry net bags of plastic bottles along a lakeside path toward a big bamboo basket.' },
     art: () => blocks(0, 3, 5, { label: '35 as 3 tens and 5 ones' }) + blocks(0, 2, 2, { label: '22 as 2 tens and 2 ones' }),
     steps: [
       { who: 'aisyah', mood: 'think', text: '35 + 22… that is a big sum for me.' },

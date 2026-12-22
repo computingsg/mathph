@@ -98,7 +98,7 @@ const L4 = {
   title: 'The Postman\'s Route',
   intro: 'A postman must walk along <b>every</b> street at least once and come back to the post office. Can he do it without walking any street twice? Count the streets meeting at each corner. If every corner has an <b>even</b> number, yes! Each <b>odd</b> corner needs to be joined to another odd corner by walking a street again — choose the <b>shortest</b> way.',
   skills: ['Odd and even corners', 'One-stroke drawings', 'Repeat the shortest streets'],
-  img: { src: 'img/p3/l4-banner.webp', alt: 'A mail carrier in a blue uniform puts a letter into a row of mailboxes outside colorful old houses, with a red mailbox by the road' },
+  img: { src: 'img/p3/l4-banner.webp', alt: 'A mail carrier in a blue uniform hands a letter to a smiling lola over a bamboo fence, with gumamela flowers and a tricycle on the street.' },
   explore: {
     setup: 'Mang Ramon, the mail carrier, starts at the post office. He must walk along all five streets on the map (lengths in hundreds of meters) and return to the post office. What is the shortest total distance?',
     art: () => graph(PO, POE, { start: 'P', odd: true, hl: [4], label: 'A map: post office to A 4, A to B 3, B to C 4, C to the post office 3, and a diagonal A to C 5. Corners A and C are odd and the diagonal is shown dashed, walked twice' }),

@@ -110,7 +110,7 @@ const t24 = {
   img: { src: 'img/p1/t24-banner.webp', alt: 'Children play marbles (holen) in a chalk circle under a tree near apartment buildings, with a dragon slide in the playground.' },
   explore: {
     setup: 'Tala and Kidlat have <b>10</b> marbles altogether. Tala has <b>2 more</b> than Kidlat. How many marbles does each of them have?',
-    img: { src: 'img/p1/t24-explore.webp', alt: 'Tala and Kidlat kneel on the floor, each with a heap of marbles.' },
+    img: { src: 'img/p1/t24-explore.webp', alt: 'Tala and Kidlat squat on the ground outside a nipa hut and play holen (marbles) around a ring drawn in the soil.' },
     art: () => bars([{ name: 'Kidlat', segs: [U(4, '#4aa8ff', '?')] }, { name: 'Tala', segs: [U(4, '#4aa8ff', '?'), U(2, '#ff6b5b', '2')] }], { u: 26, braces: [{ row: 1, from: 4, to: 6, text: '2 more', top: true }], label: 'Bar model: Kidlat one part; Tala one part and 2 more; 10 altogether' }),
     steps: [
       { who: 'chloe', mood: 'think', text: '10 altogether… 5 and 5? But then I wouldn\'t have 2 more.' },

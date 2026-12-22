@@ -30,9 +30,9 @@ const t08 = {
   title: 'Clever Perimeters',
   intro: 'The <b>perimeter</b> is the distance all the way round a shape. For a shape with steps and corners, you don\'t need every side: <b>slide</b> the sides outwards until they make a rectangle. Sliding a side doesn\'t change its length, so the perimeter stays the same.',
   skills: ['Slide sides to make a rectangle', 'Watch out for notches', 'Swap lengths into one unit'],
-  img: { src: 'img/p3/t08-banner.webp', alt: 'Residents and two schoolchildren putting up a low green fence round a stepped vegetable garden beside an apartment building, with a measuring tape along one edge' },
+  img: { src: 'img/p3/t08-banner.webp', alt: 'On a bayanihan day, neighbors and two schoolchildren put up a low bamboo fence round a vegetable garden while a lolo helps measure one edge.' },
   explore: {
-    setup: 'The barangay holds a bayanihan day to fence a stair-shaped garden plot beside Migo\'s apartment building in Quezon City. The plot is <b>9 m</b> long along the bottom and <b>6 m</b> tall on the left, with three equal steps. How much fencing goes all the way round?',
+    setup: 'The barangay holds a bayanihan day to fence a stair-shaped garden plot in Migo\'s barangay in Quezon City. The plot is <b>9 m</b> long along the bottom and <b>6 m</b> tall on the left, with three equal steps. How much fencing goes all the way round?',
     art: () => shape(STAIRS, { lab: [[0, '9 m'], [7, '6 m']], dash: [[[9, 2], [9, 6]], [[0, 6], [9, 6]]], label: 'A garden plot shaped like three steps, 9 m along the bottom and 6 m up the left side, with dashed lines showing the steps slid out to make a 9 m by 6 m rectangle' }),
     steps: [
       { who: 'weiming', mood: 'think', text: 'There are 8 sides and I only know 2 of them. Do I need to measure every step?' },

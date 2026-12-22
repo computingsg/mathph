@@ -57,7 +57,7 @@ const t14 = {
   title: 'Meeting Problems',
   intro: 'When two people walk <b>towards each other</b>, the gap between them shrinks by <b>both</b> their distances every minute. So: time to meet = distance apart ÷ (what they cover together each minute).',
   skills: ['Add the two distances per minute', 'Time to meet', 'How far each one walks'],
-  img: { src: 'img/p3/t14-banner.webp', alt: 'A park path beside a river, with two schoolchildren waving to each other from opposite sides while joggers and cyclists pass' },
+  img: { src: 'img/p3/t14-banner.webp', alt: 'Amina and Kidlat wave to each other along the river esplanade in Iloilo City, with small outrigger boats on the water.' },
   explore: {
     setup: 'Amina and Kidlat stand at opposite ends of an <b>800 m</b> path along the Iloilo River Esplanade (a riverside park). They start walking towards each other at the same time. Amina walks <b>45 m</b> each minute and Kidlat walks <b>55 m</b> each minute. When do they meet?',
     art: () => path({ ends: ['Amina', 'Kidlat'], walkers: [{ at: 0.06, dir: 1, text: '45 m each min' }, { at: 0.94, dir: -1, text: '55 m each min', color: BLUE }], spans: [{ from: 0, to: 1, text: '800 m' }], label: 'An 800 m path with Amina at the left end walking right at 45 m a minute and Kidlat at the right end walking left at 55 m a minute' }),
@@ -117,7 +117,7 @@ const t15 = {
   img: { src: 'img/p3/t15-banner.webp', alt: 'Intramurals on a school running track, with a boy in a yellow vest pulling ahead of a girl in blue on the bend while classmates cheer with team flags' },
   explore: {
     setup: 'Migo leaves home for school, walking <b>60 m</b> each minute. <b>5 minutes</b> later, his sister sees his water bottle on the table. She cycles after him at <b>160 m</b> each minute. How long does she take to catch him?',
-    img: { src: 'img/p3/t15-explore.webp', alt: 'Migo\'s sister cycling along a covered walkway between apartment buildings holding out his water bottle, as Migo walks ahead with his school bag' },
+    img: { src: 'img/p3/t15-explore.webp', alt: 'Migo\'s sister, on her bicycle, holds out his water bottle as Migo turns round with his school bag on a Quezon City street with a jeepney and a sari-sari store.' },
     art: () => path({ ends: ['home', 'school'], walkers: [{ at: 0.04, dir: 1, text: 'sister 160 m/min', color: BLUE }, { at: 0.42, dir: 1, text: 'Migo 60 m/min' }], spans: [{ from: 0, to: 0.4, text: '300 m head start' }], label: 'A path from home to school: Migo is 300 m ahead walking at 60 m a minute, and his sister starts from home cycling at 160 m a minute' }),
     steps: [
       { who: 'weiming', mood: 'think', text: 'I had a 5-minute head start. How far ahead was I?' },

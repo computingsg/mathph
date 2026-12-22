@@ -328,7 +328,7 @@ const L2 = {
   img: { src: 'img/p1/l2-banner.webp', alt: 'Children ride bikes and scooters along a bike lane in a riverside park, where otters swim and kingfishers perch.' },
   explore: {
     setup: 'Kidlat draws a bicycle with <b>square</b> wheels for fun. "Why not?" he asks. "A square has 4 equal sides!" Why are real wheels round?',
-    img: { src: 'img/p1/l2-explore.webp', alt: 'Kidlat holds up his drawing of a bicycle with square wheels and Tala laughs beside him. A real bicycle with round wheels stands nearby.' },
+    img: { src: 'img/p1/l2-explore.webp', alt: 'Under a mango tree, Kidlat holds up his drawing of a bicycle with square wheels and Tala laughs beside him. A real bicycle with round wheels stands by a nipa hut.' },
     art: () => wheels(),
     steps: [
       { who: 'arjun', mood: 'think', text: 'Square wheels would look cool. What\'s the problem?' },

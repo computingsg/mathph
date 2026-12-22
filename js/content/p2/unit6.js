@@ -219,9 +219,9 @@ const t15 = {
   title: 'Number and Shape Patterns',
   intro: 'A <b>pattern</b> follows a rule. To find the rule, look at how each number <b>changes</b> from one step to the next: does it go up by the same amount, double, or go up by more each time? In a shape puzzle, look at how the numbers in each shape <b>relate</b> to one another.',
   skills: ['Find the step', 'Check the rule', 'Use it to find the missing number'],
-  img: { src: 'img/p2/t15-banner.webp', alt: 'Two children climb the staircase of an apartment building beside a wall mural of repeating colored half-circles and triangles; the boy points at the pattern.' },
+  img: { src: 'img/p2/t15-banner.webp', alt: 'Tala and a friend climb a hillside stairway above the sea in Cebu City beside a mural of repeating suns, waves and triangles; the boy points at the pattern.' },
   explore: {
-    setup: 'Tala sees these numbers on the steps of a staircase mural at her apartment building in Cebu City: <b>2, 5, 8, 11, 14, ?</b> What comes next? Then she sees another: <b>1, 2, 4, 7, 11, ?</b>',
+    setup: 'Tala sees these numbers on the steps of a painted hillside stairway near her home in Cebu City: <b>2, 5, 8, 11, 14, ?</b> What comes next? Then she sees another: <b>1, 2, 4, 7, 11, ?</b>',
     img: { src: 'img/p2/t15-explore.webp', alt: 'Tala stands on the staircase of an apartment building, finger on her chin, studying a wall mural of painted steps, arches and spotted balls.' },
     steps: [
       { who: 'chloe', mood: 'think', text: 'From 2 to 5 is +3. From 5 to 8 is +3. From 8 to 11 is +3!' },

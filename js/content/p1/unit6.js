@@ -97,7 +97,7 @@ const t17 = {
   title: 'Shape Patterns',
   intro: 'A <b>repeating</b> pattern has a part that repeats again and again, like ○ △ ○ △. Find the part that repeats, and you can say what comes at <b>any</b> place. A <b>growing</b> pattern gets bigger each step; count how much is added each time.',
   skills: ['Find the repeating part', 'What is in the 10th place?', 'Growing patterns'],
-  img: { src: 'img/p1/t17-banner.webp', alt: 'During Buwan ng Wika, children in traditional clothes make bead bracelets around a low table.' },
+  img: { src: 'img/p1/t17-banner.webp', alt: 'During Buwan ng Wika, children in traditional clothes make bead bracelets around a low bamboo table.' },
   explore: {
     setup: 'Tala makes a bead bracelet for Buwan ng Wika, like the T\'boli beadwork her lola bought at Lake Sebu: red, blue, blue, red, blue, blue, … What color is the <b>10th</b> bead?',
     img: { src: 'img/p1/t17-explore.webp', alt: 'Tala threads red and blue beads onto a string at a table, with bowls of beads beside her.' },

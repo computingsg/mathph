@@ -4,7 +4,7 @@
  "p2t17|skills.0": "Bilangin ang mga pagitan",
  "p2t17|skills.1": "Magkabilang dulo: + 1",
  "p2t17|skills.2": "Walang dulo: − 1",
- "p2t17|img.alt": "Mga park worker na nakaberdeng damit at sumbrero ang nagtatanim ng hanay ng maliliit na puno sa daanan ng isang parke sa tabi ng mga apartment building, at nilalagyan nila ng tukod at dinidiligan ang mga ito.",
+ "p2t17|img.alt": "Nagtatanim at nagdidilig ang mga boluntaryo ng isang hanay ng mga batang puno sa plasa na may puting kiosko at lumang simbahang bato sa likuran.",
  "p2t17|explore.setup": "Nagtatanim ang mga park worker ng mga puno sa isang gilid ng <b>20 m</b> na daanan sa parke ng barangay. May puno sa <b>magkabilang dulo</b>, at <b>5 m</b> ang layo ng mga puno sa isa't isa. Ilang puno ang itatanim nila?",
  "p2t17|explore.img.alt": "Naghuhukay ang isang park worker ng butas para sa isang maliit na puno habang nanonood ang dalawang bata sa tabi ng panukat na nakalatag sa daanan, at may tatlong punong naghihintay na maitanim.",
  "p2t17|explore.steps.0.text": "20 ÷ 5 = 4, kaya 4 na puno?",

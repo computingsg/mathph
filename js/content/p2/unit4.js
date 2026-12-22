@@ -286,7 +286,7 @@ const L1 = {
   title: 'Did Uncle Really Earn ₱15?',
   intro: 'When someone buys and sells the same thing several times, it is easy to get muddled. The trick is to add up <b>all the money that came in</b> and take away <b>all the money that went out</b>. Then the answer is clear.',
   skills: ['Money in, money out', 'Count each trade', 'Check with a table'],
-  img: { src: 'img/p2/l1-banner.webp', alt: 'A busy weekend tiangge under striped awnings: an old vendor shows a boy a wooden toy beside toy robots, and families browse old books, bowls and bicycles.' },
+  img: { src: 'img/p2/l1-banner.webp', alt: 'At a misty tiangge in Baguio, a vendor in a sweater shows a boy an old toy robot. Woven cloth, wooden carvings, baskets and books cover the stalls.' },
   explore: {
     setup: 'At a weekend tiangge (flea market) in Baguio, Tito Ramon <b>buys</b> an old toy robot for <b>₱30</b> and <b>sells</b> it for <b>₱35</b>. Then he wants it back, so he <b>buys</b> it again for <b>₱40</b> and finally <b>sells</b> it for <b>₱45</b>. Tito Ramon says he earned ₱15. Tita Nena says he only earned ₱5. Who is right?',
     img: { src: 'img/p2/l1-explore.webp', alt: 'At a tiangge stall Tito Ramon proudly holds up an old toy robot while Tita Nena frowns over the bills in her hand and a boy looks up, puzzled.' },

@@ -55,7 +55,7 @@ const t17 = {
   title: 'Planting Trees in a Row',
   intro: 'When things are placed along a line at equal distances, count the <b>gaps</b> first: gaps = length ÷ distance. If there is a tree at <b>both ends</b>, trees = gaps + 1. If there are <b>no</b> trees at the ends, trees = gaps − 1. Around a <b>circle</b>, trees = gaps.',
   skills: ['Count the gaps', 'Both ends: + 1', 'No ends: − 1'],
-  img: { src: 'img/p2/t17-banner.webp', alt: 'Park workers in green shirts and sun hats plant a row of young trees along a path in a park beside apartment buildings, staking and watering them.' },
+  img: { src: 'img/p2/t17-banner.webp', alt: 'Volunteers plant and water a row of young trees in a town park with a white kiosko and an old stone church behind them.' },
   explore: {
     setup: 'Park workers plant trees along one side of a <b>20 m</b> path in the barangay park. There is a tree at <b>both ends</b>, and the trees are <b>5 m</b> apart. How many trees do they plant?',
     img: { src: 'img/p2/t17-explore.webp', alt: 'A park worker digs a hole for a young tree while two children watch beside a measuring tape laid along the path, with three trees waiting to be planted.' },

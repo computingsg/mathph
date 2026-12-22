@@ -188,7 +188,7 @@ const t06 = {
   title: 'Place Value Puzzles',
   intro: 'A 7 can be worth 7, 70, 700 or even 7000. It all depends on where it sits! Use place value to crack number tricks and digit puzzles.',
   skills: ['Place value', 'Digit puzzles', 'Reasoning'],
-  img: { src: 'img/p4/t06-banner.webp', alt: 'Families at a barangay Family Day fair with booths and balloons' },
+  img: { src: 'img/p4/t06-banner.webp', alt: 'Families at a barangay Family Day under a covered court with bright banderitas and stalls of kakanin, while three children play with colored cards.' },
   art: t06art,
   explore: {
     setup: 'At the barangay Family Day in their subdivision, Kidlat runs a "Math Magic" booth. He asks Tala to choose <b>three different digit cards</b>.',

@@ -12,7 +12,19 @@ export function sticks(n, { label = '' } = {}) {
     g += `<path d="M${x - 3} 70 Q${x + 9} 78 ${x + 20} 70" fill="none" stroke="#3dbb6b" stroke-width="2"/>`;
   }
   if (left) g += `<rect x="${12 + pairs * gw + 5}" y="10" width="6" height="54" rx="3" fill="#ff6b5b" stroke="${INK}" stroke-width="1.4"/>`;
-  return svg(`0 0 ${W} 82`, g, label || `${n} chopsticks put into ${pairs} pairs${left ? ' with 1 left over' : ''}`, `style="max-width:${Math.min(W, 420)}px"`);
+  return svg(`0 0 ${W} 82`, g, label || `${n} sticks put into ${pairs} pairs${left ? ' with 1 left over' : ''}`, `style="max-width:${Math.min(W, 420)}px"`);
+}
+// slippers laid out in pairs, left foot and right foot; an odd one left over is shown in coral
+function slippers(n, { label = '' } = {}) {
+  const pairs = Math.floor(n / 2), left = n % 2, gw = 52, W = pairs * gw + (left ? 32 : 0) + 12;
+  const one = (x, side, fill) => `<g transform="translate(${x} 10)"><path d="M10 0 C18 0 20 10 18 22 C17 30 18 36 17 44 C16 53 4 53 3 44 C2 36 3 30 2 22 C0 10 2 0 10 0 z" fill="${fill}" stroke="${INK}" stroke-width="1.6"/><path d="M3 26 Q${side < 0 ? 7 : 13} 12 10 10 Q${side < 0 ? 15 : 5} 14 17 26" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/></g>`;
+  let g = '';
+  for (let p = 0; p < pairs; p++) {
+    const x = 8 + p * gw;
+    g += one(x, -1, '#4aa8ff') + one(x + 22, 1, '#4aa8ff') + `<path d="M${x + 2} 68 Q${x + 21} 78 ${x + 40} 68" fill="none" stroke="#3dbb6b" stroke-width="2"/>`;
+  }
+  if (left) g += one(8 + pairs * gw + 4, -1, '#ff6b5b');
+  return svg(`0 0 ${W} 80`, g, label || `${n} slippers put into ${pairs} pairs${left ? ' with 1 left over' : ''}`, `style="max-width:${Math.min(W, 420)}px"`);
 }
 // a cup that is turned over k times: shows start and end positions
 function cupFlip(k, { label = '' } = {}) {
@@ -33,15 +45,15 @@ const t01 = {
   skills: ['Pair them up', 'Look at the ones digit', 'Odd and even rules'],
   img: { src: 'img/p2/t01-banner.webp', alt: 'A class of learners walks in pairs, holding hands, along a school corridor behind their teacher.' },
   explore: {
-    setup: 'Migo is setting the table for dinner. He finds <b>11</b> chopsticks in the drawer. Can he give every person a <b>pair</b>?',
-    img: { src: 'img/p2/t01-explore.webp', alt: 'In his family\'s home in Quezon City, Migo sets chopsticks beside four bowls on a round table while his Nanay brings steamed fish and his Lola brings a pot of soup.' },
-    art: () => sticks(11, { label: '11 chopsticks: 5 pairs with 1 chopstick left over' }),
+    setup: 'After a family party, there is a heap of tsinelas (slippers) by the front door. Migo picks up <b>11</b> slippers of the same kind. Can he put every slipper into a <b>pair</b>?',
+    img: { src: 'img/p2/t01-explore.webp', alt: 'At the front door of his family\'s home in Quezon City, Migo puzzles over a pile of tsinelas while his Nanay and Lola look on.' },
+    art: () => slippers(11, { label: '11 slippers: 5 pairs with 1 slipper left over' }),
     steps: [
-      { who: 'weiming', mood: 'think', text: '11 is a lot of chopsticks. Surely that\'s enough?' },
-      { who: 'leo', mood: 'teach', text: 'Let\'s pair them up, two by two. 2, 4, 6, 8, 10… that\'s <b>5 pairs</b>, and there is <b>1</b> chopstick left over.' },
-      { who: 'aisyah', text: 'So 11 is an <b>odd</b> number. Five people get a pair, but the last chopstick has no partner.' },
+      { who: 'weiming', mood: 'think', text: '11 is a lot of slippers. Surely they all have a partner?' },
+      { who: 'leo', mood: 'teach', text: 'Let\'s pair them up, two by two. 2, 4, 6, 8, 10… that\'s <b>5 pairs</b>, and there is <b>1</b> slipper left over.' },
+      { who: 'aisyah', text: 'So 11 is an <b>odd</b> number. Five people get a pair, but the last slipper has no partner.' },
       { who: 'leo', mood: 'teach', text: 'Even numbers end in <b>0, 2, 4, 6 or 8</b>. Odd numbers end in <b>1, 3, 5, 7 or 9</b>. So 46 is even and 83 is odd. You only need the ones digit!' },
-      { who: 'chloe', mood: 'happy', text: 'And here\'s a trick: <b>odd + odd = even</b>. Two left-over chopsticks make a new pair!' },
+      { who: 'chloe', mood: 'happy', text: 'And here\'s a trick: <b>odd + odd = even</b>. Two left-over slippers make a new pair!' },
     ],
   },
   keys: [
@@ -64,7 +76,7 @@ const t01 = {
       hint: 'The biggest 2-digit number is 99. Is it odd?', solution: ['99 ends in 9, so it is odd. It is the biggest 2-digit number, so the answer is <b>99</b>.'] },
     { id: 'd', level: 2, type: 'mcq', prompt: 'Amina adds two <b>odd</b> numbers. What kind of number does she get?',
       options: ['Always odd', 'Always even', 'Sometimes odd, sometimes even'], answer: 1,
-      hint: 'Try 3 + 5 and 7 + 9. Think of the two left-over chopsticks.',
+      hint: 'Try 3 + 5 and 7 + 9. Think of the two left-over slippers.',
       solution: ['3 + 5 = 8 and 7 + 9 = 16.', 'Each odd number has 1 left over. The two left-over ones make a new pair, so the answer is <b>always even</b>.'] },
     { id: 'e', level: 2, type: 'blanks', prompt: 'How many <b>odd</b> numbers are there from 1 to 25?',
       template: '{0}', blanks: [{ answer: 13 }],
@@ -88,7 +100,7 @@ const t01 = {
       hint: 'Two equal totals add up to an even number. What do all five cards add up to?',
       solution: ['1 + 2 + 3 + 4 + 5 = 15.', 'Two equal totals would make an even number (like 7 + 7 or 8 + 8). 15 is odd, so it is <b>not possible</b>.'] },
   ],
-  adult: '<b>MATATAG link:</b> Within MATATAG Mathematics Grade 2, Q3 (Number and Algebra: odd and even numbers). The odd/even rules for adding and the flipping questions (d, f, g, h, i) are higher-order thinking. It builds on skip counting by 2s (Grade 1, Q2).<br><b>Common mistakes:</b> looking at the tens digit instead of the ones digit; thinking that adding two odd numbers gives an odd number.<br><b>Tip:</b> pair up real objects (socks, chopsticks, shoes) before moving to the ones-digit rule.',
+  adult: '<b>MATATAG link:</b> Within MATATAG Mathematics Grade 2, Q3 (Number and Algebra: odd and even numbers). The odd/even rules for adding and the flipping questions (d, f, g, h, i) are higher-order thinking. It builds on skip counting by 2s (Grade 1, Q2).<br><b>Common mistakes:</b> looking at the tens digit instead of the ones digit; thinking that adding two odd numbers gives an odd number.<br><b>Tip:</b> pair up real objects (socks, tsinelas, shoes) before moving to the ones-digit rule.',
 };
 
 export default { p2t01: t01 };

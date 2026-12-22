@@ -119,7 +119,7 @@ const t18 = {
   title: 'Sum, Difference and Times',
   intro: 'When one amount is a number of <b>times</b> another, draw the smaller amount as <b>1 unit</b> and the bigger one as that many units. If you know the <b>total</b>, divide by the number of units altogether. If you know the <b>difference</b>, divide by the difference in units.',
   skills: ['Smaller = 1 unit', 'Total ÷ units altogether', 'Difference ÷ units more'],
-  img: { src: 'img/p3/t18-banner.webp', alt: 'A recycling corner on the ground floor of an apartment building: an auntie holds up a hanging scale while children bring bags of cans and bundles of newspapers to the blue recycling bins' },
+  img: { src: 'img/p3/t18-banner.webp', alt: 'At a junk shop, an auntie weighs a bag of cans on a hanging scale while children bring a sack of cans and a bundle of newspapers.' },
   explore: {
     setup: 'Amina and Migo collect <b>96</b> cans for recycling altogether. Migo collects <b>3 times</b> as many as Amina. How many cans does each of them collect?',
     img: { src: 'img/p3/t18-explore.webp', alt: 'Amina holds a small bag of cans and Migo holds a much bigger bag of cans beside a blue recycling bin' },
@@ -295,7 +295,7 @@ const t21 = {
   title: 'Gaps and Intervals',
   intro: 'Trees along a path, posts in a fence, floors in a building: count the <b>gaps</b>, not just the things. In a line with things at <b>both ends</b>, there is <b>one more thing than gaps</b>. In a <b>ring</b>, things and gaps are equal.',
   skills: ['Things = gaps + 1 (both ends)', 'Things = gaps (a ring)', 'Floors and clock chimes'],
-  img: { src: 'img/p3/t21-banner.webp', alt: 'Park workers in green uniforms plant and water young staked trees beside a path while learners with school bags watch and point' },
+  img: { src: 'img/p3/t21-banner.webp', alt: 'Park workers in straw hats plant young pine trees by a lake with swan boats in Baguio while four learners in sweaters watch.' },
   explore: {
     setup: 'The Baguio city government plants trees along one side of a <b>60 m</b> path in a park. There is a tree at <b>both ends</b>, and the trees are <b>10 m</b> apart. How many trees are planted?',
     art: () => trees(7, { gap: '10 m', label: '7 trees along a path with a 10 m gap between each pair' }),
