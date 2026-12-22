@@ -8,14 +8,14 @@ export function cards(items, { label = '' } = {}) {
   items.forEach(it => {
     const s = String(it);
     if (s === '○' || s === '?') {
-      g += `<circle cx="${x + 18}" cy="34" r="15" fill="#fff4d1" stroke="#ff6b5b" stroke-width="2" stroke-dasharray="4 3"/>`;
+      g += `<circle cx="${x + 18}" cy="34" r="15" fill="#fff4d1" stroke="#ee4b38" stroke-width="2" stroke-dasharray="4 3"/>`;
       x += 40;
     } else if (/^[=+−<>]$/.test(s)) {
-      g += T(x + 12, 42, s, { size: 24, font: 'Baloo 2, sans-serif' });
+      g += T(x + 12, 42, s, { size: 24, font: 'Lilita One, sans-serif' });
       x += 28;
     } else {
       const w = 22 + s.length * 14;
-      g += `<rect x="${x}" y="12" width="${w}" height="44" rx="8" fill="#fff" stroke="${INK}" stroke-width="2"/>` + T(x + w / 2, 43, s, { size: 24, font: 'Baloo 2, sans-serif' });
+      g += `<rect x="${x}" y="12" width="${w}" height="44" rx="8" fill="#fff" stroke="${INK}" stroke-width="2"/>` + T(x + w / 2, 43, s, { size: 24, font: 'Lilita One, sans-serif' });
       x += w + 8;
     }
   });
@@ -85,7 +85,7 @@ const t08 = {
   img: { src: 'img/p1/t08-banner.webp', alt: 'Four learners in the school canteen laugh over picture cards of fruit and animals.' },
   explore: {
     setup: 'Migo plays a card game. He needs <b>3 + □ &lt; 8</b>. Which cards from <b>1</b> to <b>9</b> can he put in the box? What is the <b>biggest</b> card he can use?',
-    art: () => numberLine(0, 10, { points: [1, 2, 3, 4].map(v => ({ v, color: '#3dbb6b' })).concat([{ v: 5, color: '#ff6b5b', label: '= 8' }]), label: 'Number line from 0 to 10: 1, 2, 3 and 4 marked green, 5 marked red because 3 + 5 = 8' }),
+    art: () => numberLine(0, 10, { points: [1, 2, 3, 4].map(v => ({ v, color: '#2ea35f' })).concat([{ v: 5, color: '#ee4b38', label: '= 8' }]), label: 'Number line from 0 to 10: 1, 2, 3 and 4 marked green, 5 marked red because 3 + 5 = 8' }),
     steps: [
       { who: 'weiming', mood: 'think', text: 'I\'ll just try cards one by one…' },
       { who: 'leo', mood: 'teach', text: 'Here\'s a quicker way. Which card makes it <b>equal</b>? 3 + 5 = 8.' },

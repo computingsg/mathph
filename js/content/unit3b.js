@@ -19,7 +19,7 @@ function cloth(rows, { c = 26, x = 0, y = 0, v = false, h = false, d = false, to
   if (v) g += `<path d="M${x + W / 2} ${y - 9} V${y + H + 9}" stroke="${MIRROR}" ${dash}/>`;
   if (h) g += `<path d="M${x - 9} ${y + H / 2} H${x + W + 9}" stroke="${MIRROR}" ${dash}/>`;
   if (d) g += `<path d="M${x - 6} ${y - 6} L${x + W + 6} ${y + H + 6} M${x + W + 6} ${y - 6} L${x - 6} ${y + H + 6}" stroke="${MIRROR}" ${dash}/>`;
-  if (dot) g += `<circle cx="${x + W / 2}" cy="${y + H / 2}" r="6" fill="#ffc94a" stroke="${INK}" stroke-width="2"/>`;
+  if (dot) g += `<circle cx="${x + W / 2}" cy="${y + H / 2}" r="6" fill="#ffbf1f" stroke="${INK}" stroke-width="2"/>`;
   if (names) { [...rows[0]].forEach((_, k) => { g += T(x + (k + .5) * c, y - 13, 'ABCDEFGHIJ'[k], { size: 14 }); }); rows.forEach((_, r) => { g += T(x - 13, y + (r + .5) * c + 5, r + 1, { size: 14 }); }); }
   return g;
 }

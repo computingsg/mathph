@@ -12,7 +12,7 @@ export function rods(rows, { n = 12, label = '', s = 24 } = {}) {
   rows.forEach((r, k) => {
     const y = 12 + k * 34, from = r.from || 0;
     g += T(nameW - 8, y + 16, r.name, { size: 12, anchor: 'end' });
-    g += `<rect x="${nameW + from * s}" y="${y + 3}" width="${r.len * s}" height="18" rx="5" fill="${r.color || ['#ff6b5b', '#4aa8ff', '#3dbb6b', '#f2a516'][k % 4]}" stroke="${INK}" stroke-width="1.6"/>`;
+    g += `<rect x="${nameW + from * s}" y="${y + 3}" width="${r.len * s}" height="18" rx="5" fill="${r.color || ['#ee4b38', '#3a97e8', '#2ea35f', '#f09a0a'][k % 4]}" stroke="${INK}" stroke-width="1.6"/>`;
   });
   return svg(`0 0 ${W} ${H}`, g, label || 'bars on squared paper', `style="max-width:${Math.min(W, 440)}px"`);
 }
@@ -25,7 +25,7 @@ export function timeline(rows, { n = 10, label = '', s = 30, unit = 'min' } = {}
   rows.forEach((r, k) => {
     const y = 10 + k * 30;
     g += T(nameW - 8, y + 15, r.name, { size: 11, anchor: 'end' });
-    g += `<rect x="${nameW + r.from * s}" y="${y + 2}" width="${r.len * s}" height="18" rx="5" fill="${r.color || ['#ff6b5b', '#4aa8ff', '#3dbb6b', '#f2a516', '#7b61ff'][k % 5]}" stroke="${INK}" stroke-width="1.4"/>`;
+    g += `<rect x="${nameW + r.from * s}" y="${y + 2}" width="${r.len * s}" height="18" rx="5" fill="${r.color || ['#ee4b38', '#3a97e8', '#2ea35f', '#f09a0a', '#7a4fd0'][k % 5]}" stroke="${INK}" stroke-width="1.4"/>`;
   });
   return svg(`0 0 ${W} ${H}`, g, label || 'time line', `style="max-width:${Math.min(W, 460)}px"`);
 }
@@ -45,8 +45,8 @@ function rafts(n, { label = '', animal = 'elephant' } = {}) {
 }
 
 const IT = {
-  apple: { c: '#ff6b5b', t: 'A' }, pine: { c: '#f2c14e', t: 'Pi' }, durian: { c: '#9cc95a', t: 'D' }, mango: { c: '#ffd84a', t: 'M' },
-  orange: { c: '#ffb347', t: 'O' }, cube: { c: '#4aa8ff', t: '' }, ball: { c: '#ff9f6b', t: 'B' }, doll: { c: '#d59bf6', t: 'Do' },
+  apple: { c: '#ee4b38', t: 'A' }, pine: { c: '#f2c14e', t: 'Pi' }, durian: { c: '#9cc95a', t: 'D' }, mango: { c: '#ffd84a', t: 'M' },
+  orange: { c: '#ffb347', t: 'O' }, cube: { c: '#3a97e8', t: '' }, ball: { c: '#ff9f6b', t: 'B' }, doll: { c: '#d59bf6', t: 'Do' },
   sack: { c: '#d9c49a', t: '10' },
 };
 const many = (k, n) => Array(n).fill(IT[k]);

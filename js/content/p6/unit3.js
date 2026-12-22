@@ -92,8 +92,8 @@ function hullOf(P) { // monotone chain, returns clockwise on screen
 function coinRect(w, h, r) {
   const k = 30, W = w * k, H = h * k, R = r * k, x = 50, y = 40;
   const path = [...arc(x + W, y + H, R, 0, -90), ...arc(x, y + H, R, 270, 180), ...arc(x, y, R, 180, 90), ...arc(x + W, y, R, 90, 0)];
-  let g = poly([[x, y], [x + W, y], [x + W, y + H], [x, y + H]], A3) + poly(path, 'none', { sw: 2, dash: '7 5', stroke: '#d6453a' });
-  g += circ(x + W + R, y + H / 2, R, '#ffc94a', { sw: 2 }) + dot(x + W + R, y + H / 2, 3);
+  let g = poly([[x, y], [x + W, y], [x + W, y + H], [x, y + H]], A3) + poly(path, 'none', { sw: 2, dash: '7 5', stroke: '#c9261c' });
+  g += circ(x + W + R, y + H / 2, R, '#ffbf1f', { sw: 2 }) + dot(x + W + R, y + H / 2, 3);
   g += L(x + W / 2, y + H / 2 - 4, `${w} cm`) + L(x + W / 2, y + H / 2 + 14, `by ${h} cm`);
   return pic(x + W + 2 * R + 40, y + H + R + 30, g, `A coin of radius ${r} cm rolls around the outside of a ${w} cm by ${h} cm rectangle; the dashed line is the path of its center`, 300);
 }
@@ -111,7 +111,7 @@ function cornerSectors(pts, rr, label, { area = false } = {}) {
     let t1 = Math.atan2(-(a[1] - p[1]), a[0] - p[0]) * 180 / Math.PI, t2 = Math.atan2(-(b[1] - p[1]), b[0] - p[0]) * 180 / Math.PI;
     let d = t2 - t1; while (d > 180) d -= 360; while (d < -180) d += 360;
     g += poly([p, ...arc(p[0], p[1], rr, t1, t1 + d, 20)], area ? A2 : A1, { sw: area ? 2 : 1.5 });
-    if (!area) g += `<path d="M${arc(p[0], p[1], rr, t1, t1 + d, 20).map(q => q.map(v => v.toFixed(1)).join(' ')).join(' L')}" fill="none" stroke="#d6453a" stroke-width="4"/>`;
+    if (!area) g += `<path d="M${arc(p[0], p[1], rr, t1, t1 + d, 20).map(q => q.map(v => v.toFixed(1)).join(' ')).join(' L')}" fill="none" stroke="#c9261c" stroke-width="4"/>`;
   });
   const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
   return pic(Math.max(...xs) + 30, Math.max(...ys) + 30, g, label, 300);
@@ -154,7 +154,7 @@ function semiRect(d0) {
 function yinyang(r0) {
   const R = 100, c = 115;
   const pts = [...arc(c, c, R, 90, -90, 60), ...arc(c, c + R / 2, R / 2, -90, 90, 40), ...arc(c, c - R / 2, R / 2, -90, -270, 40)];
-  return pic(2 * c, 2 * c + 10, circ(c, c, R, '#fff') + poly(pts, '#7b61ff', { op: .55 }) + dot(c, c) + line(c, c, c - R, c, { sw: 1.5 }) + L(c - R / 2, c - 6, `${r0} cm`), `A circle of radius ${r0} cm split into two equal swirled halves by two small semicircles; one half is shaded`, 220);
+  return pic(2 * c, 2 * c + 10, circ(c, c, R, '#fff') + poly(pts, '#7a4fd0', { op: .55 }) + dot(c, c) + line(c, c, c - R, c, { sw: 1.5 }) + L(c - R / 2, c - 6, `${r0} cm`), `A circle of radius ${r0} cm split into two equal swirled halves by two small semicircles; one half is shaded`, 220);
 }
 function squareInCircle(r0) {
   const R = 100, c = 115, sq = [45, 135, 225, 315].map(a => arc(c, c, R, a, a, 1)[0]);
@@ -193,7 +193,7 @@ function farm(w0, h0, sprinklers, { label = '', maxw = 320 } = {}) {
   const k = 270 / w0, x = 52, y = 20, W = w0 * k, H = h0 * k;
   let g = poly([[x, y], [x + W, y], [x + W, y + H], [x, y + H]], '#e9d6b8');
   g += `<defs><clipPath id="fc${w0}${h0}${sprinklers.length}"><rect x="${x}" y="${y}" width="${W}" height="${H}"/></clipPath></defs><g clip-path="url(#fc${w0}${h0}${sprinklers.length})">`;
-  sprinklers.forEach(([sx, sy, r]) => { g += circ(x + sx * k, y + sy * k, r * k, '#4aa8ff', { op: .45, sw: 1.5 }); });
+  sprinklers.forEach(([sx, sy, r]) => { g += circ(x + sx * k, y + sy * k, r * k, '#3a97e8', { op: .45, sw: 1.5 }); });
   g += '</g>';
   sprinklers.forEach(([sx, sy]) => { g += dot(x + sx * k, y + sy * k, 4); });
   g += L(x + W / 2, y + H + 18, `${w0} m`) + L(x - 6, y + H / 2, `${h0} m`, { anchor: 'end' });
@@ -202,9 +202,9 @@ function farm(w0, h0, sprinklers, { label = '', maxw = 320 } = {}) {
 function shedFig() {
   const k = 22, O = [150, 140], s = 4 * k;
   let g = '';
-  g += poly([O, ...arc(O[0], O[1], 6 * k, 0, 270, 60)], '#4aa8ff', { op: .45, sw: 1.5 });
-  g += poly([[O[0] + s, O[1]], ...arc(O[0] + s, O[1], 2 * k, 0, -90, 20)], '#4aa8ff', { op: .45, sw: 1.5 });
-  g += poly([[O[0], O[1] + s], ...arc(O[0], O[1] + s, 2 * k, 270, 360, 20)], '#4aa8ff', { op: .45, sw: 1.5 });
+  g += poly([O, ...arc(O[0], O[1], 6 * k, 0, 270, 60)], '#3a97e8', { op: .45, sw: 1.5 });
+  g += poly([[O[0] + s, O[1]], ...arc(O[0] + s, O[1], 2 * k, 0, -90, 20)], '#3a97e8', { op: .45, sw: 1.5 });
+  g += poly([[O[0], O[1] + s], ...arc(O[0], O[1] + s, 2 * k, 270, 360, 20)], '#3a97e8', { op: .45, sw: 1.5 });
   g += poly([O, [O[0] + s, O[1]], [O[0] + s, O[1] + s], [O[0], O[1] + s]], '#b9b2a6');
   g += dot(O[0], O[1], 5) + L(O[0] + s / 2, O[1] + s / 2 + 5, 'store', { size: 13 }) + L(O[0] + s / 2, O[1] - 8, '4 m', { size: 13 }) + line(O[0], O[1], O[0] - 6 * k * .71, O[1] - 6 * k * .71, { sw: 1.5 }) + L(O[0] - 70, O[1] - 52, '6 m', { size: 13 });
   return pic(310, 290, g, 'A sprinkler on a 6 m hose at the corner of a 4 m by 4 m store; the area it can reach is three-quarters of a circle plus two small quarter circles around the far corners', 300);

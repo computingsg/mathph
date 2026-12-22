@@ -1,7 +1,7 @@
 // P5 Unit 6 · Draw a Diagram — original content, Philippine context.
 import { fig, T, INK, svg } from './draw.js';
 import { frac } from '../../format.js';
-const C = ['#ffc94a', '#ff8fb1', '#7fd4cf', '#c3b5ff', '#8edb9f', '#ffb3a7', '#bfe3ff'];
+const C = ['#ffbf1f', '#ff8fb1', '#7fd4cf', '#c3b5ff', '#8edb9f', '#ffb3a7', '#bfe3ff'];
 
 // a square split in half, then the remaining half split in half, ... n pieces, labelled
 function halving(n, { s = 220, shadeAll = true } = {}) {

@@ -31,8 +31,8 @@ export function pointsLine(n, { label = '', gaps = null } = {}) {
   let xs = [];
   if (gaps) { const tot = gaps.reduce((a, b) => a + b, 0); let acc = 0; xs = [L]; gaps.forEach(d => { acc += d; xs.push(L + (R - L) * acc / tot); }); }
   else xs = Array.from({ length: n }, (_, i) => L + (R - L) * i / (n - 1));
-  xs.forEach((x, i) => { g += `<circle cx="${x}" cy="40" r="5.5" fill="#ff6b5b" stroke="${INK}" stroke-width="1.6"/>` + T(x, 24, 'ABCDEFGH'[i], { size: 14 }); });
-  if (gaps) gaps.forEach((d, i) => { g += T((xs[i] + xs[i + 1]) / 2, 62, `${d} cm`, { size: 12, fill: '#0b7a73' }); });
+  xs.forEach((x, i) => { g += `<circle cx="${x}" cy="40" r="5.5" fill="#ee4b38" stroke="${INK}" stroke-width="1.6"/>` + T(x, 24, 'ABCDEFGH'[i], { size: 14 }); });
+  if (gaps) gaps.forEach((d, i) => { g += T((xs[i] + xs[i + 1]) / 2, 62, `${d} cm`, { size: 12, fill: '#0a6b74' }); });
   return svg(`0 0 ${W} 72`, g, label || `${xs.length} points on a line`, 'style="max-width:340px"');
 }
 // players round a circle with every pair joined
@@ -40,7 +40,7 @@ function roundRobin(n, { label = '', from = null } = {}) {
   const cx = 110, cy = 100, r = 78;
   const P = Array.from({ length: n }, (_, i) => [cx + r * Math.sin(2 * Math.PI * i / n), cy - r * Math.cos(2 * Math.PI * i / n)]);
   let g = '';
-  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (from === null || i === from || j === from) g += `<line x1="${P[i][0].toFixed(1)}" y1="${P[i][1].toFixed(1)}" x2="${P[j][0].toFixed(1)}" y2="${P[j][1].toFixed(1)}" stroke="${from === null ? '#4aa8ff' : '#ff6b5b'}" stroke-width="2"/>`;
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (from === null || i === from || j === from) g += `<line x1="${P[i][0].toFixed(1)}" y1="${P[i][1].toFixed(1)}" x2="${P[j][0].toFixed(1)}" y2="${P[j][1].toFixed(1)}" stroke="${from === null ? '#3a97e8' : '#ee4b38'}" stroke-width="2"/>`;
   P.forEach(([x, y], i) => { g += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="13" fill="#ffd27a" stroke="${INK}" stroke-width="1.8"/>` + T(x, y + 5, i + 1, { size: 13 }); });
   return svg('0 0 220 200', g, label || `${n} players in a circle, each pair joined by a line`, 'style="max-width:240px"');
 }

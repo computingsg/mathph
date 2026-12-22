@@ -2,14 +2,14 @@
 // Topics: arrangements (order matters), choosing groups (order doesn't matter); Math in Life: seats at a round reunion-dinner table.
 import { svg, T, INK } from './draw.js';
 
-const C = ['#ff6b5b', '#4aa8ff', '#ffc94a', '#3dbb6b', '#7b61ff', '#f2a516', '#0f9d94', '#ff8fb1'];
+const C = ['#ee4b38', '#3a97e8', '#ffbf1f', '#2ea35f', '#7a4fd0', '#f09a0a', '#0c8b95', '#ff8fb1'];
 // a row of labelled boxes (seats / slots); fill: array of labels or '' for empty
 function slots(labels, { w = 54, h = 46, gap = 10, colors = null, caption = '', label = '' } = {}) {
   const n = labels.length, W = n * w + (n - 1) * gap + 20;
   let g = '';
   labels.forEach((t, i) => {
     const x = 10 + i * (w + gap);
-    g += `<rect x="${x}" y="10" width="${w}" height="${h}" rx="10" fill="${colors ? colors[i] : (t ? '#fff4d1' : '#fff')}" stroke="${INK}" stroke-width="2.5" ${t ? '' : 'stroke-dasharray="5 4"'}/>` + T(x + w / 2, 10 + h / 2 + 6, t, { size: 17, font: 'Baloo 2, sans-serif' });
+    g += `<rect x="${x}" y="10" width="${w}" height="${h}" rx="10" fill="${colors ? colors[i] : (t ? '#fff4d1' : '#fff')}" stroke="${INK}" stroke-width="2.5" ${t ? '' : 'stroke-dasharray="5 4"'}/>` + T(x + w / 2, 10 + h / 2 + 6, t, { size: 17, font: 'Lilita One, sans-serif' });
   });
   if (caption) g += T(W / 2, h + 34, caption, { size: 14, fill: '#4a5670' });
   return svg(`0 0 ${W} ${h + (caption ? 44 : 22)}`, g, label || `A row of ${n} slots: ${labels.map(x => x || 'empty').join(', ')}`, `style="max-width:${Math.min(W, 460)}px"`);
@@ -18,8 +18,8 @@ function slots(labels, { w = 54, h = 46, gap = 10, colors = null, caption = '', 
 function gapsFig(items, mark = '^') {
   const n = items.length, w = 46, gap = 34, W = n * w + (n + 1) * gap;
   let g = '';
-  for (let i = 0; i <= n; i++) { const x = i * (w + gap) + gap / 2; g += `<path d="M${x - 9} 66 L${x} 50 L${x + 9} 66" fill="none" stroke="#ff6b5b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`; }
-  items.forEach((t, i) => { const x = gap + i * (w + gap); g += `<rect x="${x}" y="10" width="${w}" height="40" rx="9" fill="#cdeffd" stroke="${INK}" stroke-width="2.5"/>` + T(x + w / 2, 36, t, { size: 15, font: 'Baloo 2, sans-serif' }); });
+  for (let i = 0; i <= n; i++) { const x = i * (w + gap) + gap / 2; g += `<path d="M${x - 9} 66 L${x} 50 L${x + 9} 66" fill="none" stroke="#ee4b38" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`; }
+  items.forEach((t, i) => { const x = gap + i * (w + gap); g += `<rect x="${x}" y="10" width="${w}" height="40" rx="9" fill="#cdeffd" stroke="${INK}" stroke-width="2.5"/>` + T(x + w / 2, 36, t, { size: 15, font: 'Lilita One, sans-serif' }); });
   return svg(`0 0 ${W} 76`, g, `${n} items in a row with ${n + 1} gaps marked (between them and at both ends)`, `style="max-width:${Math.min(W, 440)}px"`);
 }
 // round table with n seats; labels optional
@@ -37,8 +37,8 @@ function roundTable(n, labels = [], { r = 78, label = '', colors = null } = {}) 
 function starsBars(n, cuts) {
   const w = 26, W = n * w + 40;
   let g = '';
-  for (let i = 0; i < n; i++) g += `<circle cx="${20 + i * w + w / 2}" cy="34" r="10" fill="#ffc94a" stroke="${INK}" stroke-width="2"/>`;
-  cuts.forEach(k => { const x = 20 + k * w; g += `<line x1="${x}" y1="12" x2="${x}" y2="56" stroke="#d6453a" stroke-width="4" stroke-linecap="round"/>`; });
+  for (let i = 0; i < n; i++) g += `<circle cx="${20 + i * w + w / 2}" cy="34" r="10" fill="#ffbf1f" stroke="${INK}" stroke-width="2"/>`;
+  cuts.forEach(k => { const x = 20 + k * w; g += `<line x1="${x}" y1="12" x2="${x}" y2="56" stroke="#c9261c" stroke-width="4" stroke-linecap="round"/>`; });
   return svg(`0 0 ${W} 66`, g, `${n} identical items in a row with ${cuts.length} dividers placed in gaps, splitting them into ${cuts.length + 1} groups`, `style="max-width:${Math.min(W, 420)}px"`);
 }
 const fact = n => (n <= 1 ? 1 : n * fact(n - 1));
@@ -241,7 +241,7 @@ const L2 = {
       hint: 'With Lolo\'s seat fixed, the other 5 seats are like places in a line.',
       solution: ['5 × 4 × 3 × 2 × 1 = <b>120</b> plans'] },
     { id: 'h', level: 3, type: 'blanks', prompt: '<b>3</b> boys and <b>3</b> girls sit round a table so that boys and girls <b>alternate</b> (no two boys and no two girls side by side). How many plans are there?',
-      art: roundTable(6, ['B', 'G', 'B', 'G', 'B', 'G'], { colors: ['#4aa8ff', '#ff6b5b', '#4aa8ff', '#ff6b5b', '#4aa8ff', '#ff6b5b'], label: 'A round table with 6 seats: boys and girls alternate' }),
+      art: roundTable(6, ['B', 'G', 'B', 'G', 'B', 'G'], { colors: ['#3a97e8', '#ee4b38', '#3a97e8', '#ee4b38', '#3a97e8', '#ee4b38'], label: 'A round table with 6 seats: boys and girls alternate' }),
       template: '{0} plans', blanks: [{ answer: 12 }],
       hint: 'Seat the boys round the table first (fix one boy). Then the girls fill the 3 seats between the boys.',
       solution: ['Boys round the table: fix one, arrange 2: 2 × 1 = 2', 'The 3 seats between boys are now fixed places: girls 3 × 2 × 1 = 6', '2 × 6 = <b>12</b> plans'] },

@@ -2,8 +2,8 @@
 import * as A from '../art.js';
 const { svg, kid, leo } = A;
 const INK = A.ink, S = A.stroke;
-const HF = 'font-family="Baloo 2, sans-serif" font-weight="800"';
-const NF = 'font-family="Nunito, sans-serif" font-weight="800"';
+const HF = 'font-family="Lilita One, sans-serif" font-weight="800"';
+const NF = 'font-family="Andika, sans-serif" font-weight="800"';
 
 /* ===================== shared helpers ===================== */
 function tbl(head, rows, caption = '', compact = false) {
@@ -22,10 +22,10 @@ function chicken(x, y, s = 1, flip = false) {
     <path d="M-18 -2 q-16 -16 -10 -30 q8 10 18 16z" fill="#fff" ${S}/>
     <ellipse cx="0" cy="4" rx="24" ry="18" fill="#fff" ${S}/>
     <path d="M-12 0 q10 16 22 2" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/>
-    <path d="M12 -26 q2 -10 7 -4 q3 -9 7 -2 q6 -5 5 5z" fill="#ff6b5b" ${S} stroke-width="2"/>
+    <path d="M12 -26 q2 -10 7 -4 q3 -9 7 -2 q6 -5 5 5z" fill="#ee4b38" ${S} stroke-width="2"/>
     <circle cx="20" cy="-16" r="11" fill="#fff" ${S}/>
-    <path d="M30 -19 l10 3 l-10 4z" fill="#ffc94a" ${S} stroke-width="2"/>
-    <path d="M30 -11 q3 9 -4 7z" fill="#ff6b5b"/>
+    <path d="M30 -19 l10 3 l-10 4z" fill="#ffbf1f" ${S} stroke-width="2"/>
+    <path d="M30 -11 q3 9 -4 7z" fill="#ee4b38"/>
     <circle cx="23" cy="-18" r="2.4" fill="${INK}"/></g>`;
 }
 function rabbit(x, y, s = 1, flip = false) {
@@ -49,10 +49,10 @@ function legsPic(n, r = 0, label = '') {
   for (let i = 0; i < n; i++) {
     const x = 6 + w * i + w / 2, rab = i < r;
     g += `<path d="M${x - 4} 28 L${x - 5} 58 M${x + 4} 28 L${x + 5} 58" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>`;
-    if (rab) g += `<path d="M${x - 8} 26 L${x - 11} 58 M${x + 8} 26 L${x + 11} 58" stroke="#ff6b5b" stroke-width="3.5" stroke-linecap="round"/>
-      <text x="${x}" y="76" text-anchor="middle" ${NF} font-size="13" fill="#d6453a">+2</text>`;
+    if (rab) g += `<path d="M${x - 8} 26 L${x - 11} 58 M${x + 8} 26 L${x + 11} 58" stroke="#ee4b38" stroke-width="3.5" stroke-linecap="round"/>
+      <text x="${x}" y="76" text-anchor="middle" ${NF} font-size="13" fill="#c9261c">+2</text>`;
     g += rab ? `<ellipse cx="${x - 4}" cy="4" rx="3" ry="8" fill="#e9e4f2" ${S} stroke-width="2"/><ellipse cx="${x + 4}" cy="4" rx="3" ry="8" fill="#e9e4f2" ${S} stroke-width="2"/>`
-      : `<path d="M${x - 5} 10 q2 -8 5 -3 q3 -7 6 1z" fill="#ff6b5b" ${S} stroke-width="1.8"/>`;
+      : `<path d="M${x - 5} 10 q2 -8 5 -3 q3 -7 6 1z" fill="#ee4b38" ${S} stroke-width="1.8"/>`;
     g += `<circle cx="${x}" cy="19" r="10" fill="${rab ? '#e9e4f2' : '#fff3b0'}" ${S} stroke-width="2.4"/>`;
   }
   return svg(`0 -6 ${W} ${r ? 90 : 72}`, g, label, `style="max-width:${Math.round(W * 1.05)}px"`);
@@ -62,7 +62,7 @@ function fence(x, y, w, h = 56) {
   for (let px = x + 6; px <= x + w - 6; px += 38) g += `<rect x="${px - 5}" y="${y}" width="10" height="${h}" rx="3" fill="#c98b55" ${S} stroke-width="2.4"/>`;
   return g;
 }
-function bike(x, y, s = 1, three = false, c = '#4aa8ff') {
+function bike(x, y, s = 1, three = false, c = '#3a97e8') {
   const wh = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${INK}" stroke-width="4"/><circle cx="${cx}" cy="${cy}" r="3" fill="${INK}"/>`;
   return `<g transform="translate(${x} ${y}) scale(${s})">
     ${three ? `${wh(-30, 0, 15)}<circle cx="-38" cy="-2" r="14" fill="none" stroke="#5d6b88" stroke-width="3.5"/>` : wh(-30, 0, 15)}${wh(30, 0, 15)}
@@ -82,7 +82,7 @@ const t21 = {
     <rect x="66" y="14" width="228" height="50" rx="12" fill="#fff" ${S}/>
     <text x="180" y="47" text-anchor="middle" ${HF} font-size="23" fill="${INK}">10 heads · 28 legs</text>
     ${chicken(88, 140, 1.35)}${rabbit(262, 140, 1.35, true)}
-    <text x="180" y="150" text-anchor="middle" ${HF} font-size="56" fill="#7b61ff">?</text>
+    <text x="180" y="150" text-anchor="middle" ${HF} font-size="56" fill="#7a4fd0">?</text>
     <text x="180" y="206" text-anchor="middle" ${NF} font-size="15" fill="#2c7a3e">How many of each?</text>`, 'A chicken and a rabbit under a sign saying 10 heads and 28 legs'),
   explore: {
     setup: 'On a school trip to a farm in <b>Bukidnon</b>, the class stops at a pen of chickens and rabbits. Kidlat counts <b>10 heads</b>. Tala crouches down and counts <b>28 legs</b>.',
@@ -120,7 +120,7 @@ const t21 = {
       hint: 'All chickens: 12 × 2 legs. Each rabbit has 2 more legs than a chicken.',
       solution: ['Suppose all were chickens: 12 × 2 = 24 legs.', 'Legs short: 32 − 24 = 8.', 'Each swap from a chicken to a rabbit adds 2 legs: 8 ÷ 2 = <b>4 rabbits</b>.', 'Chickens: 12 − 4 = <b>8</b>. Check: 8 × 2 + 4 × 4 = 16 + 16 = 32 ✓'] },
     { id: 'b', level: 1, type: 'blanks', prompt: 'A bicycle rental kiosk by the beach in <b>Boracay</b> has 20 bicycles and tricycles. Altogether they have <b>47 wheels</b>. How many of each are there?',
-      art: svg('0 0 340 104', `${bike(84, 62, 1.05, false, '#4aa8ff')}${bike(250, 62, 1.05, true, '#ff6b5b')}<text x="84" y="98" text-anchor="middle" ${NF} font-size="15" fill="${INK}">bicycle: 2 wheels</text><text x="250" y="98" text-anchor="middle" ${NF} font-size="15" fill="${INK}">tricycle: 3 wheels</text>`, 'A bicycle with 2 wheels and a tricycle with 3 wheels', 'style="max-width:340px"'),
+      art: svg('0 0 340 104', `${bike(84, 62, 1.05, false, '#3a97e8')}${bike(250, 62, 1.05, true, '#ee4b38')}<text x="84" y="98" text-anchor="middle" ${NF} font-size="15" fill="${INK}">bicycle: 2 wheels</text><text x="250" y="98" text-anchor="middle" ${NF} font-size="15" fill="${INK}">tricycle: 3 wheels</text>`, 'A bicycle with 2 wheels and a tricycle with 3 wheels', 'style="max-width:340px"'),
       template: '{0} bicycles and {1} tricycles', blanks: [{ answer: 13, size: 'sm' }, { answer: 7, size: 'sm' }],
       hint: 'Suppose all 20 were bicycles. How many wheels would that be? Each tricycle has 1 more wheel than a bicycle.',
       solution: ['Suppose all 20 were bicycles: 20 × 2 = 40 wheels.', 'Wheels short: 47 − 40 = 7.', 'Each tricycle has 3 − 2 = 1 more wheel, so there are 7 ÷ 1 = <b>7 tricycles</b>.', 'Bicycles: 20 − 7 = <b>13</b>. Check: 13 × 2 + 7 × 3 = 26 + 21 = 47 ✓'] },
@@ -157,7 +157,7 @@ const t21 = {
 };
 
 /* ---------- t22 helpers ---------- */
-function star(x, y, r, c = '#ffc94a', rot = 0) {
+function star(x, y, r, c = '#ffbf1f', rot = 0) {
   let d = '';
   for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; d += `${i ? 'L' : 'M'}${(x + rr * Math.cos(a)).toFixed(1)} ${(y + rr * Math.sin(a)).toFixed(1)}`; }
   return `<path d="${d}Z" fill="${c}" ${S} stroke-width="2" transform="rotate(${rot} ${x} ${y})"/>`;
@@ -185,7 +185,7 @@ const t22 = {
   art: () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#e9f7ff"/>
     <rect x="14" y="34" width="132" height="12" rx="5" fill="#b9c3d6" ${S} stroke-width="2.4"/><rect x="128" y="34" width="14" height="30" rx="4" fill="#b9c3d6" ${S} stroke-width="2.4"/>
     <rect x="216" y="34" width="54" height="12" rx="5" fill="#b9c3d6" ${S} stroke-width="2.4"/><rect x="216" y="34" width="14" height="30" rx="4" fill="#b9c3d6" ${S} stroke-width="2.4"/>
-    <path d="M135 66 v50 M223 66 v70" stroke="#4aa8ff" stroke-width="5" stroke-linecap="round" stroke-dasharray="7 6"/>
+    <path d="M135 66 v50 M223 66 v70" stroke="#3a97e8" stroke-width="5" stroke-linecap="round" stroke-dasharray="7 6"/>
     <rect x="110" y="80" width="140" height="122" rx="10" fill="#fff" ${S}/>
     <rect x="112" y="138" width="136" height="62" rx="8" fill="#8cc9ff"/>
     <path d="M112 140 q17 -7 34 0 t34 0 t34 0 t34 0" fill="none" stroke="#fff" stroke-width="3"/>
@@ -193,7 +193,7 @@ const t22 = {
     <text x="180" y="122" text-anchor="middle" ${HF} font-size="26" fill="${INK}">? L</text>
     <text x="22" y="26" ${NF} font-size="15" fill="${INK}">Tap A: 4 h</text><text x="206" y="26" ${NF} font-size="15" fill="${INK}">Tap B: 12 h</text>
     <g transform="rotate(6 312 132)"><rect x="268" y="92" width="88" height="82" rx="4" fill="#fff3b0" ${S} stroke-width="2.4"/>
-      <text x="312" y="120" text-anchor="middle" ${HF} font-size="16" fill="#7b61ff">Suppose</text><text x="312" y="140" text-anchor="middle" ${HF} font-size="16" fill="#7b61ff">it holds</text><text x="312" y="162" text-anchor="middle" ${HF} font-size="20" fill="#d6453a">12 L!</text></g>`, 'Two taps filling a tank of unknown size, with a note saying suppose it holds 12 liters'),
+      <text x="312" y="120" text-anchor="middle" ${HF} font-size="16" fill="#7a4fd0">Suppose</text><text x="312" y="140" text-anchor="middle" ${HF} font-size="16" fill="#7a4fd0">it holds</text><text x="312" y="162" text-anchor="middle" ${HF} font-size="20" fill="#c9261c">12 L!</text></g>`, 'Two taps filling a tank of unknown size, with a note saying suppose it holds 12 liters'),
   explore: {
     setup: 'For Independence Day, the neighborhood association needs a batch of paper stars to decorate the community hall in Marawi. <b>Amina</b> can fold the whole batch by herself in <b>3 hours</b>. <b>Kidlat</b> needs <b>6 hours</b>. Nobody has said how many stars are in the batch!',
     img: { src: 'img/p4/t22-explore.webp', alt: 'Amina and Kidlat fold red, blue and yellow paper stars in an open hall with carved Maranao okir panels, with Lake Lanao behind them.' },
@@ -205,7 +205,7 @@ const t22 = {
       ${kid('aisyah', { x: 100, y: 112, s: .8, pose: 'wave' })}${kid('arjun', { x: 242, y: 112, s: .8, pose: 'think', mood: 'think', flip: true })}
       ${A.table(40, 184, 260)}
       <path d="M44 196 h252 v44 q-126 10 -252 0z" fill="#fff" ${S}/><path d="M44 196 h252 v14 h-252z" fill="#e1484b" ${S} stroke-width="2.4"/>
-      ${star(96, 174, 11, '#ffc94a', 10)}${star(124, 176, 9, '#ff6b5b', -8)}${star(150, 173, 11, '#7b61ff', 4)}${star(212, 175, 10, '#3dbb6b', -12)}${star(240, 173, 11, '#4aa8ff', 6)}
+      ${star(96, 174, 11, '#ffbf1f', 10)}${star(124, 176, 9, '#ee4b38', -8)}${star(150, 173, 11, '#7a4fd0', 4)}${star(212, 175, 10, '#2ea35f', -12)}${star(240, 173, 11, '#3a97e8', 6)}
       <text x="170" y="282" text-anchor="middle" ${HF} font-size="18" fill="${INK}">How many stars?</text>`, 'Amina and Kidlat folding paper stars on the ground floor of an apartment building'),
     steps: [
       { who: 'arjun', mood: 'think', text: 'If we fold together, how long will it take? We don\'t even know how many stars there are!' },
@@ -293,7 +293,7 @@ function blockFace({ x = 0, y = 0, fl = [2, 8], un = [9, 13], cw = 32, ch = 19, 
   }
   for (let f = fl[0]; f < fl[1]; f++) g += `<line x1="${x}" y1="${cy(f)}" x2="${x + W}" y2="${cy(f)}" stroke="#c9a25e" stroke-width="2"/>`;
   for (let u = un[0] + 1; u <= un[1]; u++) g += `<line x1="${cx(u)}" y1="${y}" x2="${cx(u)}" y2="${y + Hb}" stroke="#d9b77a" stroke-width="1.4"/>`;
-  if (zone) g += `<rect x="${cx(zone.u0) - 2}" y="${cy(zone.f1) - 2}" width="${(zone.u1 - zone.u0 + 1) * cw + 4}" height="${(zone.f1 - zone.f0 + 1) * ch + 4}" rx="4" fill="none" stroke="#7b61ff" stroke-width="2.6" stroke-dasharray="7 4"/>`;
+  if (zone) g += `<rect x="${cx(zone.u0) - 2}" y="${cy(zone.f1) - 2}" width="${(zone.u1 - zone.u0 + 1) * cw + 4}" height="${(zone.f1 - zone.f0 + 1) * ch + 4}" rx="4" fill="none" stroke="#7a4fd0" stroke-width="2.6" stroke-dasharray="7 4"/>`;
   for (const p of hi) g += `<rect x="${cx(p.u) + 1}" y="${cy(p.f) + 1}" width="${cw - 2}" height="${ch - 2}" rx="3" fill="none" stroke="${p.lc}" stroke-width="3"/>`;
   g += `<rect x="${x}" y="${y}" width="${W}" height="${Hb}" fill="none" ${S}/>`;
   // open ground floor with pillars
@@ -324,18 +324,18 @@ function grid(W, Hh, { u = 38, pts = [], rects = [], path = null, guides = [], l
   // axes
   g += `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(W) + 16}" y2="${Y(0)}" stroke="${INK}" stroke-width="3"/><path d="M${X(W) + 24} ${Y(0)} l-11 -6 v12z" fill="${INK}"/>
     <line x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(Hh) - 16}" stroke="${INK}" stroke-width="3"/><path d="M${X(0)} ${Y(Hh) - 24} l-6 11 h12z" fill="${INK}"/>
-    <text x="${X(W) + 22}" y="${Y(0) + 24}" text-anchor="middle" font-family="Nunito, sans-serif" font-style="italic" font-weight="800" font-size="17" fill="${INK}">x</text>
-    <text x="${X(0) + 16}" y="${Y(Hh) - 12}" text-anchor="middle" font-family="Nunito, sans-serif" font-style="italic" font-weight="800" font-size="17" fill="${INK}">y</text>`;
+    <text x="${X(W) + 22}" y="${Y(0) + 24}" text-anchor="middle" font-family="Andika, sans-serif" font-style="italic" font-weight="800" font-size="17" fill="${INK}">x</text>
+    <text x="${X(0) + 16}" y="${Y(Hh) - 12}" text-anchor="middle" font-family="Andika, sans-serif" font-style="italic" font-weight="800" font-size="17" fill="${INK}">y</text>`;
   for (let i = 0; i <= W; i++) g += `<text x="${X(i)}" y="${Y(0) + 22}" text-anchor="middle" ${NF} font-size="15" fill="${INK}">${i}</text>`;
   for (let j = 1; j <= Hh; j++) g += `<text x="${X(0) - 12}" y="${Y(j) + 5}" text-anchor="end" ${NF} font-size="15" fill="${INK}">${j}</text>`;
-  for (const [a, b] of guides) g += `<path d="M${X(a)} ${Y(0)} V${Y(b)} H${X(0)}" fill="none" stroke="#d6453a" stroke-width="2.4" stroke-dasharray="6 5"/>`;
+  for (const [a, b] of guides) g += `<path d="M${X(a)} ${Y(0)} V${Y(b)} H${X(0)}" fill="none" stroke="#c9261c" stroke-width="2.4" stroke-dasharray="6 5"/>`;
   if (path) {
-    g += `<polyline points="${path.map(([a, b]) => `${X(a)},${Y(b)}`).join(' ')}" fill="none" stroke="#7b61ff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`;
-    path.slice(1, -1).forEach(([a, b]) => { g += `<circle cx="${X(a)}" cy="${Y(b)}" r="3.5" fill="#7b61ff"/>`; });
+    g += `<polyline points="${path.map(([a, b]) => `${X(a)},${Y(b)}`).join(' ')}" fill="none" stroke="#7a4fd0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`;
+    path.slice(1, -1).forEach(([a, b]) => { g += `<circle cx="${X(a)}" cy="${Y(b)}" r="3.5" fill="#7a4fd0"/>`; });
   }
   for (const p of pts) {
-    const x = X(p.x), y = Y(p.y), c = p.c || '#ff6b5b';
-    if (p.mark === 'x') g += `<path d="M${x - 8} ${y - 8} l16 16 M${x + 8} ${y - 8} l-16 16" stroke="#d6453a" stroke-width="5" stroke-linecap="round"/>`;
+    const x = X(p.x), y = Y(p.y), c = p.c || '#ee4b38';
+    if (p.mark === 'x') g += `<path d="M${x - 8} ${y - 8} l16 16 M${x + 8} ${y - 8} l-16 16" stroke="#c9261c" stroke-width="5" stroke-linecap="round"/>`;
     else g += `<circle cx="${x}" cy="${y}" r="7" fill="${c}" ${S} stroke-width="2.4"/>`;
     if (p.t) {
       const at = p.at || 'r', fs = p.fs || 15;
@@ -346,16 +346,16 @@ function grid(W, Hh, { u = 38, pts = [], rects = [], path = null, guides = [], l
   const VW = L + W * u + R, VH = T + Hh * u + B;
   return svg(`0 0 ${VW} ${VH}`, g, label, `style="max-width:${maxw || VW}px"`);
 }
-const ZOO = [{ x: 2, y: 5, t: 'Orangutans', c: '#f2a516' }, { x: 3, y: 6, t: 'Tigers', c: '#ff6b5b' }, { x: 6, y: 3, t: 'Elephants', c: '#9aa7c2', at: 't' }, { x: 5, y: 1, t: 'Giraffes', c: '#ffc94a' }, { x: 1, y: 2, t: 'Kiosk', c: '#3dbb6b' }];
+const ZOO = [{ x: 2, y: 5, t: 'Orangutans', c: '#f09a0a' }, { x: 3, y: 6, t: 'Tigers', c: '#ee4b38' }, { x: 6, y: 3, t: 'Elephants', c: '#9aa7c2', at: 't' }, { x: 5, y: 1, t: 'Giraffes', c: '#ffbf1f' }, { x: 1, y: 2, t: 'Kiosk', c: '#2ea35f' }];
 const zooMap = () => grid(8, 6, { pts: ZOO, bg: '#f2fbef', label: 'Manila Zoo map: Orangutans (2, 5), Tigers (3, 6), Elephants (6, 3), Giraffes (5, 1), Kiosk (1, 2)', maxw: 420 });
 // A botanical garden in Baguio: a simplified, made-up, not-to-scale grid map
-const PARK = [{ x: 1, y: 1, t: 'Main Gate', c: '#7b61ff' }, { x: 1, y: 6, t: 'Bird Park', c: '#a86f3f' }, { x: 4, y: 4, t: 'Deer Park', c: '#ff6b5b', at: 't' }, { x: 6, y: 6, t: 'Butterfly Park', c: '#4aa8ff' }, { x: 5, y: 1, t: 'Orchid Garden', c: '#ffc94a', at: 'b' }, { x: 8, y: 2, t: 'Hibiscus Garden', c: '#3dbb6b', at: 'l' }];
+const PARK = [{ x: 1, y: 1, t: 'Main Gate', c: '#7a4fd0' }, { x: 1, y: 6, t: 'Bird Park', c: '#a86f3f' }, { x: 4, y: 4, t: 'Deer Park', c: '#ee4b38', at: 't' }, { x: 6, y: 6, t: 'Butterfly Park', c: '#3a97e8' }, { x: 5, y: 1, t: 'Orchid Garden', c: '#ffbf1f', at: 'b' }, { x: 8, y: 2, t: 'Hibiscus Garden', c: '#2ea35f', at: 'l' }];
 const parkMap = (opts = {}) => grid(9, 7, { u: 38, pts: PARK, bg: '#eef9ff', label: 'Grid map of a botanical garden in Baguio: Main Gate (1, 1), Bird Park (1, 6), Deer Park (4, 4), Butterfly Park (6, 6), Orchid Garden (5, 1), Hibiscus Garden (8, 2)', maxw: 460, ...opts });
 // Our condo complex map in the explore: Tower B (1, 1), playground (4, 3), food court (3, 4)
-const ESTATE = [{ x: 1, y: 1, t: 'Tower B', c: '#ffc94a', at: 't' }, { x: 4, y: 3, t: 'Playground', c: '#ff6b5b' }, { x: 3, y: 4, t: 'Food court', c: '#4aa8ff', at: 't' }];
+const ESTATE = [{ x: 1, y: 1, t: 'Tower B', c: '#ffbf1f', at: 't' }, { x: 4, y: 3, t: 'Playground', c: '#ee4b38' }, { x: 3, y: 4, t: 'Food court', c: '#3a97e8', at: 't' }];
 const estateMap = (opts = {}) => grid(6, 5, { pts: ESTATE, bg: '#f2fbef', label: 'Map of the condo complex: Tower B (1, 1), playground (4, 3), food court (3, 4)', maxw: 320, ...opts });
 
-const COUSIN = { name: 'Kavya', skin: '#9c6a4c', hair: 'ponytail', hairC: '#1d1716', shirt: '#7b61ff', bottom: '#ff8fb1' };
+const COUSIN = { name: 'Kavya', skin: '#9c6a4c', hair: 'ponytail', hairC: '#1d1716', shirt: '#7a4fd0', bottom: '#ff8fb1' };
 // Explore scene: Migo's cousin Kristine on Level 12, outside 12-05 instead of 5-12
 function corridorScene() {
   const bars = [0, 1, 2, 3, 4, 5, 6].map(i => `<line x1="${50 + i * 11}" y1="112" x2="${50 + i * 11}" y2="240" stroke="#5d6b88" stroke-width="3"/>`).join('');
@@ -366,27 +366,27 @@ function corridorScene() {
     <path d="M0 240 h340" stroke="${INK}" stroke-width="3"/>
     ${[60, 140, 220, 300].map(x => `<path d="M${x} 240 l-14 60" stroke="#c3cad8" stroke-width="2"/>`).join('')}
     <rect x="40" y="104" width="86" height="136" rx="4" fill="#a86f3f" ${S}/>
-    <circle cx="112" cy="176" r="4" fill="#ffc94a" ${S} stroke-width="1.6"/>
+    <circle cx="112" cy="176" r="4" fill="#ffbf1f" ${S} stroke-width="1.6"/>
     ${bars}<rect x="44" y="108" width="78" height="132" fill="none" stroke="#5d6b88" stroke-width="3"/><path d="M44 150 h78 M44 196 h78" stroke="#5d6b88" stroke-width="3"/>
     <rect x="41" y="66" width="84" height="28" rx="6" fill="#fff" ${S}/>
     <text x="83" y="86" text-anchor="middle" ${HF} font-size="18" fill="${INK}">12-05</text>
-    <rect x="252" y="72" width="64" height="58" rx="10" fill="#0f9d94" ${S}/>
+    <rect x="252" y="72" width="64" height="58" rx="10" fill="#0c8b95" ${S}/>
     <text x="284" y="89" text-anchor="middle" ${NF} font-size="12" fill="#fff">LEVEL</text>
     <text x="284" y="122" text-anchor="middle" ${HF} font-size="32" fill="#fff">12</text>
     <rect x="248" y="150" width="72" height="90" rx="4" fill="#c9cfdc" ${S}/><path d="M284 152 v88" stroke="${INK}" stroke-width="2.4"/>
     <text x="284" y="144" text-anchor="middle" ${NF} font-size="11" fill="#5d6b88">ELEVATOR</text>
     ${kid(COUSIN, { x: 184, y: 132, s: .8, pose: 'think', mood: 'think', flip: true })}
-    <rect x="206" y="214" width="30" height="24" rx="3" fill="#ff6b5b" ${S} stroke-width="2.4"/><path d="M221 214 v24 M206 224 h30" stroke="#ffc94a" stroke-width="3.5"/>
+    <rect x="206" y="214" width="30" height="24" rx="3" fill="#ee4b38" ${S} stroke-width="2.4"/><path d="M221 214 v24 M206 224 h30" stroke="#ffbf1f" stroke-width="3.5"/>
     <g>
       <path d="M106 10 h160 q12 0 12 12 v30 q0 12 -12 12 h-160 q-12 0 -12 -12 v-30 q0 -12 12 -12z" fill="#fff" ${S}/>
       <circle cx="176" cy="76" r="5" fill="#fff" ${S} stroke-width="2"/><circle cx="182" cy="88" r="3" fill="#fff" ${S} stroke-width="2"/>
       <text x="186" y="33" text-anchor="middle" ${NF} font-size="13" fill="${INK}">Migo said 5 and 12…</text>
-      <text x="186" y="54" text-anchor="middle" ${HF} font-size="15" fill="#7b61ff">so this must be it!</text>
+      <text x="186" y="54" text-anchor="middle" ${HF} font-size="15" fill="#7a4fd0">so this must be it!</text>
     </g>`, 'Migo\'s cousin Kristine outside Unit 12-05 on Level 12, holding a Christmas gift and looking puzzled');
 }
 
 /* ===================== Math Story: Two Numbers, One Place ===================== */
-const TEAL = { c: '#8fdcd3', lc: '#0f7a73' }, CORAL = { c: '#ffb0a6', lc: '#d6453a' };
+const TEAL = { c: '#8fdcd3', lc: '#0a6b74' }, CORAL = { c: '#ffb0a6', lc: '#c9261c' };
 const S3 = {
   id: 'S3',
   title: 'Two Numbers, One Place',
@@ -398,10 +398,10 @@ const S3 = {
     <path d="M0 196 h360 v4 q0 20 -20 20 h-320 q-20 0 -20 -20z" fill="#9edcaa"/>
     ${blockFace({ x: 52, y: 34, fl: [2, 8], un: [9, 13], cw: 32, ch: 19, vd: 20, body: '#cdeee0', hi: [{ f: 5, u: 12, ...CORAL }], fs: 13, caps: false })}
     <rect x="220" y="12" width="132" height="34" rx="12" fill="#fff" ${S}/>
-    <text x="286" y="35" text-anchor="middle" ${HF} font-size="16" fill="#d6453a">Unit 5-12</text>
+    <text x="286" y="35" text-anchor="middle" ${HF} font-size="16" fill="#c9261c">Unit 5-12</text>
     <path d="M240 48 q-12 32 -52 46" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
-    <path d="M240 48 q-12 32 -52 46" fill="none" stroke="#d6453a" stroke-width="3.5" stroke-linecap="round"/>
-    <path d="M184 96 l14 -1 l-6 -10z" fill="#d6453a" stroke="#d6453a" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M240 48 q-12 32 -52 46" fill="none" stroke="#c9261c" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M184 96 l14 -1 l-6 -10z" fill="#c9261c" stroke="#c9261c" stroke-width="2" stroke-linejoin="round"/>
     <text x="30" y="24" text-anchor="middle" ${NF} font-size="12" fill="#5d6b88">floor</text><text x="28" y="206" text-anchor="middle" ${NF} font-size="12" fill="#5d6b88">unit</text>
     ${leo({ x: 300, y: 122, s: .58, pose: 'wave' })}`, 'The face of Tower B with numbered floors and units; Unit 5-12 (floor 5, unit 12) is highlighted'),
   explore: {
@@ -424,7 +424,7 @@ const S3 = {
       { who: 'aisyah', text: 'To walk from Tower B at (1, 1) to the playground at (4, 3) along the paths, Kristine goes 4 − 1 = <b>3 squares across</b> and 3 − 1 = <b>2 squares up</b>. The shortest walk is 3 + 2 = <b>5 squares</b>. Any route that never turns back is just as short.',
         art: () => estateMap({ path: [[1, 1], [4, 1], [4, 3]] }) },
       { who: 'leo', mood: 'teach', text: 'Grids help with shapes too. A new fitness corner from (2, 1) to (5, 3) is 5 − 2 = 3 squares long and 3 − 1 = 2 squares wide, so it covers 3 × 2 = <b>6 squares</b>. Pairs of numbers like (4, 3) are called <b>coordinates</b>. You use them in later grades too!',
-        art: () => grid(6, 4, { rects: [{ p: [[2, 1], [5, 1], [5, 3], [2, 3]], c: '#ffc94a' }], pts: [{ x: 2, y: 1, t: '(2, 1)', at: 'b', c: INK }, { x: 5, y: 3, t: '(5, 3)', at: 't', c: INK }], bg: '#f2fbef', label: 'A rectangle from (2, 1) to (5, 3) covering 6 squares', maxw: 320 }) },
+        art: () => grid(6, 4, { rects: [{ p: [[2, 1], [5, 1], [5, 3], [2, 3]], c: '#ffbf1f' }], pts: [{ x: 2, y: 1, t: '(2, 1)', at: 'b', c: INK }, { x: 5, y: 3, t: '(5, 3)', at: 't', c: INK }], bg: '#f2fbef', label: 'A rectangle from (2, 1) to (5, 3) covering 6 squares', maxw: 320 }) },
     ],
   },
   keys: [
@@ -471,11 +471,11 @@ const S3 = {
         svg('0 0 300 254', blockFace({ x: 50, y: 28, fl: [2, 12], un: [41, 46], cw: 34, ch: 16, vd: 18, zone: { f0: 3, f1: 10, u0: 42, u1: 45, c: '#ffe08a', flag: true }, hi: [{ f: 3, u: 42, ...CORAL }, { f: 10, u: 45, ...CORAL }] }), 'Tower D: the units from 3-42 to 10-45 form a rectangle 4 units wide and 8 floors high, each with a flag', 'style="max-width:300px"'),
         'Flags: 8 × 4 = <b>32</b>.', 'On the face of a tower, every unit has its own number, so we count the numbers from one end to the other, including both ends.'] },
     { id: 'h', level: 3, type: 'blanks', prompt: 'A cleaning robot at <b>NAIA</b> starts at (0, 0) on the floor grid. It moves <b>3 right</b>, <b>4 up</b>, <b>2 right</b>, <b>1 down</b> and then <b>4 left</b>. Where does it stop? Then it must go back to (0, 0) along the grid lines. What is the shortest distance back, in squares?',
-      art: grid(6, 5, { pts: [{ x: 0, y: 0, t: 'Start', at: 'r', dy: -14, c: '#3dbb6b' }], bg: '#f4f6fb', label: 'A floor grid with the robot starting at (0, 0)', maxw: 320 }),
+      art: grid(6, 5, { pts: [{ x: 0, y: 0, t: 'Start', at: 'r', dy: -14, c: '#2ea35f' }], bg: '#f4f6fb', label: 'A floor grid with the robot starting at (0, 0)', maxw: 320 }),
       template: 'It stops at ( {0} , {1} ). Shortest way back: {2} squares.', blanks: [{ answer: 1, size: 'sm' }, { answer: 3, size: 'sm' }, { answer: 4, size: 'sm' }],
       hint: 'Keep track of both numbers after each move. Right and left change the first number; up and down change the second.',
       solution: ['(0, 0) → 3 right → (3, 0) → 4 up → (3, 4) → 2 right → (5, 4) → 1 down → (5, 3) → 4 left → <b>(1, 3)</b>.',
-        grid(6, 5, { path: [[0, 0], [3, 0], [3, 4], [5, 4], [5, 3], [1, 3]], pts: [{ x: 0, y: 0, t: 'Start', at: 'r', dy: -14, c: '#3dbb6b' }, { x: 1, y: 3, t: 'Stop (1, 3)', at: 't', c: '#ff6b5b' }], bg: '#f4f6fb', label: 'The robot\'s path ends at (1, 3)', maxw: 320 }),
+        grid(6, 5, { path: [[0, 0], [3, 0], [3, 4], [5, 4], [5, 3], [1, 3]], pts: [{ x: 0, y: 0, t: 'Start', at: 'r', dy: -14, c: '#2ea35f' }, { x: 1, y: 3, t: 'Stop (1, 3)', at: 't', c: '#ee4b38' }], bg: '#f4f6fb', label: 'The robot\'s path ends at (1, 3)', maxw: 320 }),
         'To get back from (1, 3): 1 square left and 3 squares down.', 'Shortest distance back = 1 + 3 = <b>4 squares</b>.'] },
     { id: 'i', level: 3, type: 'blanks', prompt: 'At <b>Rizal Park</b>, a rectangular lawn (green) has opposite corners at (1, 1) and (7, 5). A square pond (blue) with corners (3, 2), (5, 2), (5, 4) and (3, 4) sits inside the lawn. Each square is <b>10 m</b> by <b>10 m</b>. What is the area of the <b>grass</b> (the lawn without the pond)?',
       art: grid(8, 6, { rects: [{ p: [[1, 1], [7, 1], [7, 5], [1, 5]], c: '#9edcaa' }, { p: [[3, 2], [5, 2], [5, 4], [3, 4]], c: '#8cc9ff', o: 1 }], label: 'A lawn from (1, 1) to (7, 5) with a square pond from (3, 2) to (5, 4)', maxw: 400 }),

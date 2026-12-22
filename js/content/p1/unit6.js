@@ -5,11 +5,11 @@ import { column } from '../p2/unit6.js';
 
 // a row of tokens: 'c' circle, 's' square, 't' triangle, 'h' heart, '?' dashed box; optional colors per token
 const TOK = {
-  c: (x, y, f) => `<circle cx="${x}" cy="${y}" r="13" fill="${f || '#3dbb6b'}" stroke="${INK}" stroke-width="1.8"/>`,
-  s: (x, y, f) => `<rect x="${x - 12}" y="${y - 12}" width="24" height="24" fill="${f || '#4aa8ff'}" stroke="${INK}" stroke-width="1.8"/>`,
-  t: (x, y, f) => `<polygon points="${x},${y - 14} ${x + 14},${y + 11} ${x - 14},${y + 11}" fill="${f || '#f2a516'}" stroke="${INK}" stroke-width="1.8"/>`,
-  h: (x, y, f) => `<path d="M${x} ${y + 12} C${x - 18} ${y - 2} ${x - 10} ${y - 16} ${x} ${y - 6} C${x + 10} ${y - 16} ${x + 18} ${y - 2} ${x} ${y + 12} z" fill="${f || '#ff6b5b'}" stroke="${INK}" stroke-width="1.6"/>`,
-  '?': (x, y) => `<rect x="${x - 14}" y="${y - 14}" width="28" height="28" rx="5" fill="#fff4d1" stroke="#ff6b5b" stroke-width="1.8" stroke-dasharray="4 3"/>` + T(x, y + 6, '?', { size: 16, fill: '#ff6b5b' }),
+  c: (x, y, f) => `<circle cx="${x}" cy="${y}" r="13" fill="${f || '#2ea35f'}" stroke="${INK}" stroke-width="1.8"/>`,
+  s: (x, y, f) => `<rect x="${x - 12}" y="${y - 12}" width="24" height="24" fill="${f || '#3a97e8'}" stroke="${INK}" stroke-width="1.8"/>`,
+  t: (x, y, f) => `<polygon points="${x},${y - 14} ${x + 14},${y + 11} ${x - 14},${y + 11}" fill="${f || '#f09a0a'}" stroke="${INK}" stroke-width="1.8"/>`,
+  h: (x, y, f) => `<path d="M${x} ${y + 12} C${x - 18} ${y - 2} ${x - 10} ${y - 16} ${x} ${y - 6} C${x + 10} ${y - 16} ${x + 18} ${y - 2} ${x} ${y + 12} z" fill="${f || '#ee4b38'}" stroke="${INK}" stroke-width="1.6"/>`,
+  '?': (x, y) => `<rect x="${x - 14}" y="${y - 14}" width="28" height="28" rx="5" fill="#fff4d1" stroke="#ee4b38" stroke-width="1.8" stroke-dasharray="4 3"/>` + T(x, y + 6, '?', { size: 16, fill: '#ee4b38' }),
 };
 export function tokens(seq, { label = '', colors = [] } = {}) {
   const W = seq.length * 36 + 12;
@@ -36,7 +36,7 @@ function matchSquares(ks, { label = '' } = {}) {
 function dotTriangles(ns, { label = '' } = {}) {
   let g = '', x = 10;
   ns.forEach(n => {
-    for (let r = 0; r < n; r++) for (let c = 0; c <= r; c++) g += `<circle cx="${x + (n - 1 - r) * 7 + c * 14 + 7}" cy="${12 + r * 13}" r="5" fill="#ff6b5b" stroke="${INK}" stroke-width="1"/>`;
+    for (let r = 0; r < n; r++) for (let c = 0; c <= r; c++) g += `<circle cx="${x + (n - 1 - r) * 7 + c * 14 + 7}" cy="${12 + r * 13}" r="5" fill="#ee4b38" stroke="${INK}" stroke-width="1"/>`;
     x += n * 14 + 20;
   });
   const H = Math.max(...ns) * 13 + 12;
@@ -53,7 +53,7 @@ const t16 = {
   explore: {
     setup: 'Kidlat walks along a row of old shophouses in Binondo, Manila. The door numbers on his side go <b>1, 4, 7, 10, …</b> What is the number on the <b>next</b> door?',
     img: { src: 'img/p1/t16-explore.webp', alt: 'Kidlat walks along the sidewalk past old houses with big carved wooden doors in Binondo.' },
-    art: () => svg('0 0 330 70', [1, 4, 7, 10].map((n, i) => `<rect x="${10 + i * 64}" y="12" width="48" height="40" rx="6" fill="#fff" stroke="${INK}" stroke-width="2"/>` + T(34 + i * 64, 40, n, { size: 20, font: 'Baloo 2, sans-serif' })).join('') + `<rect x="266" y="12" width="48" height="40" rx="6" fill="#fff4d1" stroke="#ff6b5b" stroke-width="2" stroke-dasharray="5 4"/>` + T(290, 40, '?', { size: 20, fill: '#ff6b5b' }), 'Door numbers 1, 4, 7, 10 and a missing next number', 'style="max-width:340px"'),
+    art: () => svg('0 0 330 70', [1, 4, 7, 10].map((n, i) => `<rect x="${10 + i * 64}" y="12" width="48" height="40" rx="6" fill="#fff" stroke="${INK}" stroke-width="2"/>` + T(34 + i * 64, 40, n, { size: 20, font: 'Lilita One, sans-serif' })).join('') + `<rect x="266" y="12" width="48" height="40" rx="6" fill="#fff4d1" stroke="#ee4b38" stroke-width="2" stroke-dasharray="5 4"/>` + T(290, 40, '?', { size: 20, fill: '#ee4b38' }), 'Door numbers 1, 4, 7, 10 and a missing next number', 'style="max-width:340px"'),
     steps: [
       { who: 'arjun', mood: 'think', text: '1, 4, 7, 10… they skip some numbers.' },
       { who: 'leo', mood: 'teach', text: 'Find the <b>jump</b> between neighbors: 1 to 4 is +3. 4 to 7 is +3. 7 to 10 is +3.' },
@@ -101,7 +101,7 @@ const t17 = {
   explore: {
     setup: 'Tala makes a bead bracelet for Buwan ng Wika, like the T\'boli beadwork her lola bought at Lake Sebu: red, blue, blue, red, blue, blue, … What color is the <b>10th</b> bead?',
     img: { src: 'img/p1/t17-explore.webp', alt: 'Tala threads red and blue beads onto a string at a table, with bowls of beads beside her.' },
-    art: () => tokens('ccccccccc?', { colors: ['#ff6b5b', '#4aa8ff', '#4aa8ff', '#ff6b5b', '#4aa8ff', '#4aa8ff', '#ff6b5b', '#4aa8ff', '#4aa8ff'], label: 'Beads: red, blue, blue, red, blue, blue, red, blue, blue, then a missing 10th bead' }),
+    art: () => tokens('ccccccccc?', { colors: ['#ee4b38', '#3a97e8', '#3a97e8', '#ee4b38', '#3a97e8', '#3a97e8', '#ee4b38', '#3a97e8', '#3a97e8'], label: 'Beads: red, blue, blue, red, blue, blue, red, blue, blue, then a missing 10th bead' }),
     steps: [
       { who: 'chloe', mood: 'think', text: 'I could keep drawing beads until I get to 10…' },
       { who: 'leo', mood: 'teach', text: 'Find the part that <b>repeats</b>: red, blue, blue. It has <b>3</b> beads.' },

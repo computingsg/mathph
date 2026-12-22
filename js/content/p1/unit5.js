@@ -38,7 +38,7 @@ function flatAt(kind, cx, cy, fill) {
     quarter: `<path d="M${cx - 18} ${cy + 20} V${cy - 22} A42 42 0 0 1 ${cx + 24} ${cy + 20} Z" ${st}/>`,
   }[kind] || '';
 }
-export function flats(kinds, { label = '', colors = ['#ff6b5b', '#4aa8ff', '#3dbb6b', '#f2a516', '#7b61ff', '#ff9f6b'] } = {}) {
+export function flats(kinds, { label = '', colors = ['#ee4b38', '#3a97e8', '#2ea35f', '#f09a0a', '#7a4fd0', '#ff9f6b'] } = {}) {
   const W = kinds.length * 72 + 8;
   let g = '';
   kinds.forEach((k, i) => { g += flatAt(k, 40 + i * 72, 40, colors[i % colors.length]); });
@@ -47,31 +47,31 @@ export function flats(kinds, { label = '', colors = ['#ff6b5b', '#4aa8ff', '#3db
 // point → line → face → solid
 function pointToSolid() {
   let g = `<circle cx="30" cy="50" r="5" fill="${INK}"/>` + T(30, 100, 'point', { size: 12 });
-  g += `<path d="M58 50 h16 m-5 -5 l5 5 l-5 5" fill="none" stroke="#ff6b5b" stroke-width="2.2"/>`;
+  g += `<path d="M58 50 h16 m-5 -5 l5 5 l-5 5" fill="none" stroke="#ee4b38" stroke-width="2.2"/>`;
   g += `<line x1="90" y1="50" x2="140" y2="50" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>` + T(115, 100, 'line', { size: 12 });
-  g += `<path d="M152 50 h16 m-5 -5 l5 5 l-5 5" fill="none" stroke="#ff6b5b" stroke-width="2.2"/>`;
-  g += `<rect x="184" y="26" width="48" height="48" fill="#4aa8ff" stroke="${INK}" stroke-width="2"/>` + T(208, 100, 'face', { size: 12 });
-  g += `<path d="M246 50 h16 m-5 -5 l5 5 l-5 5" fill="none" stroke="#ff6b5b" stroke-width="2.2"/>`;
+  g += `<path d="M152 50 h16 m-5 -5 l5 5 l-5 5" fill="none" stroke="#ee4b38" stroke-width="2.2"/>`;
+  g += `<rect x="184" y="26" width="48" height="48" fill="#3a97e8" stroke="${INK}" stroke-width="2"/>` + T(208, 100, 'face', { size: 12 });
+  g += `<path d="M246 50 h16 m-5 -5 l5 5 l-5 5" fill="none" stroke="#ee4b38" stroke-width="2.2"/>`;
   g += solidAt('cube', 306, 54) + T(306, 100, 'solid', { size: 12 });
   return svg('0 0 350 108', g, 'A point moves to make a line, a line moves to make a face, and a face moves to make a solid cube', 'style="max-width:380px"');
 }
 // a wheel test: round wheel on a flat road vs a square wheel
 function wheels() {
   let g = `<line x1="10" y1="96" x2="170" y2="96" stroke="${INK}" stroke-width="2"/><circle cx="60" cy="64" r="32" fill="#ffe9b3" stroke="${INK}" stroke-width="2.4"/><circle cx="60" cy="64" r="4" fill="${INK}"/>`;
-  for (let a = 0; a < 6; a++) { const r = a * Math.PI / 3; g += `<line x1="60" y1="64" x2="${(60 + 32 * Math.cos(r)).toFixed(1)}" y2="${(64 + 32 * Math.sin(r)).toFixed(1)}" stroke="#ff6b5b" stroke-width="1.6"/>`; }
-  g += `<path d="M76 64 H160" stroke="#3dbb6b" stroke-width="2" stroke-dasharray="6 4"/>` + T(132, 56, 'stays level', { size: 11, fill: '#0b7a73' });
+  for (let a = 0; a < 6; a++) { const r = a * Math.PI / 3; g += `<line x1="60" y1="64" x2="${(60 + 32 * Math.cos(r)).toFixed(1)}" y2="${(64 + 32 * Math.sin(r)).toFixed(1)}" stroke="#ee4b38" stroke-width="1.6"/>`; }
+  g += `<path d="M76 64 H160" stroke="#2ea35f" stroke-width="2" stroke-dasharray="6 4"/>` + T(132, 56, 'stays level', { size: 11, fill: '#0a6b74' });
   g += `<line x1="200" y1="96" x2="360" y2="96" stroke="${INK}" stroke-width="2"/><rect x="230" y="40" width="56" height="56" fill="#ffe9b3" stroke="${INK}" stroke-width="2.4"/><circle cx="258" cy="68" r="4" fill="${INK}"/>`;
-  g += `<path d="M262 68 Q290 52 310 66 T358 66" fill="none" stroke="#ff6b5b" stroke-width="2" stroke-dasharray="6 4"/>` + T(318, 32, 'bumps up and down', { size: 11, fill: '#d6453a' });
+  g += `<path d="M262 68 Q290 52 310 66 T358 66" fill="none" stroke="#ee4b38" stroke-width="2" stroke-dasharray="6 4"/>` + T(318, 32, 'bumps up and down', { size: 11, fill: '#c9261c' });
   return svg('0 0 370 106', g, 'A round wheel with equal spokes keeps its center at the same height; a square wheel makes its center bump up and down', 'style="max-width:400px"');
 }
 // frames: a square frame that leans, and a triangle frame that stays firm
 function frames({ brace = false } = {}) {
   let g = `<polygon points="20,90 80,90 104,30 44,30" fill="none" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`;
-  for (const [x, y] of [[20, 90], [80, 90], [104, 30], [44, 30]]) g += `<circle cx="${x}" cy="${y}" r="5" fill="#ff6b5b" stroke="${INK}" stroke-width="1.5"/>`;
+  for (const [x, y] of [[20, 90], [80, 90], [104, 30], [44, 30]]) g += `<circle cx="${x}" cy="${y}" r="5" fill="#ee4b38" stroke="${INK}" stroke-width="1.5"/>`;
   g += T(62, 112, brace ? 'add a brace' : 'square leans over', { size: 11 });
-  if (brace) g = `<polygon points="20,90 80,90 80,30 20,30" fill="none" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><line x1="20" y1="90" x2="80" y2="30" stroke="#3dbb6b" stroke-width="5" stroke-linecap="round"/>` + T(50, 112, 'square + brace', { size: 11 });
+  if (brace) g = `<polygon points="20,90 80,90 80,30 20,30" fill="none" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><line x1="20" y1="90" x2="80" y2="30" stroke="#2ea35f" stroke-width="5" stroke-linecap="round"/>` + T(50, 112, 'square + brace', { size: 11 });
   g += `<polygon points="150,90 220,90 185,30" fill="none" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`;
-  for (const [x, y] of [[150, 90], [220, 90], [185, 30]]) g += `<circle cx="${x}" cy="${y}" r="5" fill="#3dbb6b" stroke="${INK}" stroke-width="1.5"/>`;
+  for (const [x, y] of [[150, 90], [220, 90], [185, 30]]) g += `<circle cx="${x}" cy="${y}" r="5" fill="#2ea35f" stroke="${INK}" stroke-width="1.5"/>`;
   g += T(185, 112, 'triangle stays firm', { size: 11 });
   return svg('0 0 240 120', g, brace ? 'A square frame with a diagonal brace, and a triangle frame' : 'A square frame made of 4 sticks leaning over, and a triangle frame made of 3 sticks staying firm', 'style="max-width:300px"');
 }

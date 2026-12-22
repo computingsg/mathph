@@ -4,9 +4,9 @@ const { svg, kid, leo } = A;
 const ink = A.ink, S = A.stroke;
 
 /* ===================== shared drawing helpers ===================== */
-const HF = 'font-family="Baloo 2, sans-serif" font-weight="800"';
-const NF = 'font-family="Nunito, sans-serif" font-weight="800"';
-const COL = { teal: '#0f9d94', coral: '#ff6b5b', sun: '#ffc94a', grape: '#7b61ff', leaf: '#3dbb6b', sky: '#4aa8ff' };
+const HF = 'font-family="Lilita One, sans-serif" font-weight="800"';
+const NF = 'font-family="Andika, sans-serif" font-weight="800"';
+const COL = { teal: '#0c8b95', coral: '#ee4b38', sun: '#ffbf1f', grape: '#7a4fd0', leaf: '#2ea35f', sky: '#3a97e8' };
 const FILL = { '#': '#fff3cf', a: '#ffd66b', b: '#8fc8ff', c: '#ff9d92', d: '#86dca0', e: '#b9a8ff', f: '#7fd6cf', '?': '#ffe0ea' };
 let uidN = 0;
 const uid = p => `u3${p}${++uidN}`;
@@ -51,7 +51,7 @@ function grid(spec, { u = 34, pad = 6, ox = 0, oy = 0, fills = FILL, nums = fals
     if (ch === '.') return;
     const X = ox + pad + x * u, Y = oy + pad + y * u;
     s += `<rect x="${X}" y="${Y}" width="${u}" height="${u}" fill="${fills[ch] || '#fff'}" stroke="${thin}" stroke-width="1.5"/>`;
-    if (ch === '?') s += txt(X + u / 2, Y + u / 2 + 1, '?', { size: u * .5, fill: '#d6453a', font: HF });
+    if (ch === '?') s += txt(X + u / 2, Y + u / 2 + 1, '?', { size: u * .5, fill: '#c9261c', font: HF });
     else if (nums) s += txt(X + u / 2, Y + u / 2 + 1, ++n, { size: u * .42, fill: '#5d6b88' });
     if (at(x, y - 1) !== ch) d += `M${X} ${Y}h${u}`;
     if (at(x, y + 1) !== ch) d += `M${X} ${Y + u}h${u}`;
@@ -118,7 +118,7 @@ function triPatch(x, y, w, h, s, cols = ['#8fc8ff', '#e3f1ff']) {
     const p = [x + a * e1[0] + b * e2[0], y + h + a * e1[1] + b * e2[1]];
     if (p[0] < x - 2 * s || p[0] > x + w + s || p[1] < y - s || p[1] > y + h + 2 * s) continue;
     const q = [p[0] + e1[0], p[1]], r = [p[0] + e2[0], p[1] + e2[1]], t = [q[0] + e2[0], q[1] + e2[1]];
-    g += poly([p, q, r], cols[0], 'stroke="#23304a" stroke-width="2"') + poly([q, t, r], cols[1], 'stroke="#23304a" stroke-width="2"');
+    g += poly([p, q, r], cols[0], 'stroke="#17224d" stroke-width="2"') + poly([q, t, r], cols[1], 'stroke="#17224d" stroke-width="2"');
   }
   return clipBox(x, y, w, h, g);
 }
@@ -133,7 +133,7 @@ function hexPatch(x, y, w, h, s, cols = ['#86dca0', '#c9f0d4', '#e9f9ee'], ox = 
   for (let i = -1; i * 1.5 * s < w + 2 * s; i++) for (let j = -1; j * Math.sqrt(3) * s < h + 2 * s; j++) {
     const cx = x + ox + i * 1.5 * s, cy = y + oy + Math.sqrt(3) * s * (j + (i & 1) / 2);
     const pts = [0, 60, 120, 180, 240, 300].map(d => P(cx, cy, s, d));
-    g += poly(pts, cols[((i % 3) + 3 + 2 * j) % 3], 'stroke="#23304a" stroke-width="2"');
+    g += poly(pts, cols[((i % 3) + 3 + 2 * j) % 3], 'stroke="#17224d" stroke-width="2"');
   }
   return clipBox(x, y, w, h, g);
 }
@@ -142,9 +142,9 @@ function octPatch(x, y, w, h, s, cols = ['#ffd66b', '#7fd6cf']) {
   let g = '';
   for (let i = -1; i * d < w + d; i++) for (let j = -1; j * d < h + d; j++) {
     const cx = x + i * d, cy = y + j * d;
-    g += poly([0, 1, 2, 3, 4, 5, 6, 7].map(k => P(cx, cy, R, 22.5 + 45 * k)), cols[0], 'stroke="#23304a" stroke-width="2"');
+    g += poly([0, 1, 2, 3, 4, 5, 6, 7].map(k => P(cx, cy, R, 22.5 + 45 * k)), cols[0], 'stroke="#17224d" stroke-width="2"');
     const qx = cx + d / 2, qy = cy + d / 2, hd = s / Math.SQRT2;
-    g += poly([[qx, qy - hd], [qx + hd, qy], [qx, qy + hd], [qx - hd, qy]], cols[1], 'stroke="#23304a" stroke-width="2"');
+    g += poly([[qx, qy - hd], [qx + hd, qy], [qx, qy + hd], [qx - hd, qy]], cols[1], 'stroke="#17224d" stroke-width="2"');
   }
   return clipBox(x, y, w, h, g);
 }
@@ -174,8 +174,8 @@ function bigTri(x0, y0, n, s, { fills = ['#fff3cf', '#ffd66b'] } = {}) {
   let g = '';
   for (let r = 0; r < n; r++) for (let i = 0; i < n - r; i++) {
     const bx = x0 + (i + r / 2) * s, by = y0 - r * h;
-    g += poly([[bx, by], [bx + s, by], [bx + s / 2, by - h]], fills[0], 'stroke="#23304a" stroke-width="2.5"');
-    if (i < n - r - 1) g += poly([[bx + s, by], [bx + s / 2, by - h], [bx + 1.5 * s, by - h]], fills[1], 'stroke="#23304a" stroke-width="2.5"');
+    g += poly([[bx, by], [bx + s, by], [bx + s / 2, by - h]], fills[0], 'stroke="#17224d" stroke-width="2.5"');
+    if (i < n - r - 1) g += poly([[bx + s, by], [bx + s / 2, by - h], [bx + 1.5 * s, by - h]], fills[1], 'stroke="#17224d" stroke-width="2.5"');
   }
   return g + poly([[x0, y0], [x0 + n * s, y0], [x0 + n * s / 2, y0 - n * h]], 'none', `${S} stroke-width="3.5"`);
 }
@@ -493,7 +493,7 @@ function peranakanTile(x, y, u, scheme) {
   return s + `<rect x="${x}" y="${y}" width="${u}" height="${u}" fill="none" stroke="${ink}" stroke-width="1.6"/>`;
 }
 function L2banner() {
-  const u = 54, x0 = 18, y0 = 16, schemes = [['#fdf3e1', '#0f9d94', '#ff6b5b', '#ffc94a'], ['#eef4ff', '#7b61ff', '#3dbb6b', '#ff6b5b']];
+  const u = 54, x0 = 18, y0 = 16, schemes = [['#fdf3e1', '#0c8b95', '#ee4b38', '#ffbf1f'], ['#eef4ff', '#7a4fd0', '#2ea35f', '#ee4b38']];
   let g = '';
   for (let i = 0; i < 6; i++) for (let j = 0; j < 3; j++) g += peranakanTile(x0 + i * u, y0 + j * u, u, schemes[(i + j) % 2]);
   return svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#fff0f5"/>${g}<rect x="${x0}" y="${y0}" width="${6 * u}" height="${3 * u}" fill="none" ${S}/>
@@ -523,7 +523,7 @@ const L2 = {
           return svg('0 0 340 226', a.inner + b.inner + txt(82, 212, '6 × 60° = 360°', { size: 15, fill: COL.grape }) + txt(252, 212, '3 × 120° = 360°', { size: 15, fill: COL.grape }), 'Six triangles meet at a point, and three hexagons meet at a point', 'style="max-width:340px"'); } },
       { who: 'weiming', mood: 'think', text: 'So why are there no floors of regular <b>pentagons</b>? Each corner is 108°. Three of them make 324°, which leaves a <b>36° gap</b>. Four would need 432°, which is too much: they would overlap.',
         art: () => { const v = vertexFig([170, 100], 62, [5, 5, 5], 288, { labels: ['108°', '108°', '108°'], size: 15 }); const O = [170, 100];
-          return svg('0 0 340 200', v.inner + arc(O[0], O[1], 50, 252, 288, { col: COL.coral, fill: '#ff6b5b', w: 2.5 }) + txt(170, 188, 'gap: 360° − 324° = 36°', { size: 15, fill: '#d6453a' }), 'Three regular pentagons around a point leave a 36° gap', 'style="max-width:340px"'); } },
+          return svg('0 0 340 200', v.inner + arc(O[0], O[1], 50, 252, 288, { col: COL.coral, fill: '#ee4b38', w: 2.5 }) + txt(170, 188, 'gap: 360° − 324° = 36°', { size: 15, fill: '#c9261c' }), 'Three regular pentagons around a point leave a 36° gap', 'style="max-width:340px"'); } },
       { who: 'arjun', text: 'Our carinderia floor mixes two shapes: <b>octagons</b> with 135° corners and small <b>squares</b>. At each point: 135° + 135° + 90° = 360°. It works!',
         art: () => { const v = vertexFig([110, 104], 44, [8, 8, 4], 90, { labels: ['135°', '135°', '90°'], size: 14, fills: [FILL.a, FILL.a, FILL.f] });
           return svg('0 0 340 222', octPatch(212, 36, 116, 150, 26) + v.inner, 'Octagons and squares: two octagons and a square meet at a point', 'style="max-width:340px"'); } },
@@ -560,7 +560,7 @@ const L2 = {
       hint: 'The 3 equal angles at the point make a full turn.',
       solution: ['The 3 equal corners make 360°.', '360° ÷ 3 = <b>120°</b>'] },
     { id: 'd', level: 2, type: 'blanks', prompt: 'Each corner of a regular pentagon is 108°. Farhana puts 3 pentagon tiles around a point. How big is the gap?',
-      art: (() => { const O = [130, 105], v = vertexFig(O, 62, [5, 5, 5], 288, { labels: ['108°', '108°', '108°'], size: 15 }); return svg('0 0 260 220', v.inner + arc(O[0], O[1], 48, 252, 288, { col: COL.coral, fill: '#ff6b5b', w: 2.5 }) + txt(O[0], 206, 'gap = ?', { size: 15, fill: '#d6453a' }), 'Three pentagons around a point with a gap', 'style="max-width:250px"'); })(),
+      art: (() => { const O = [130, 105], v = vertexFig(O, 62, [5, 5, 5], 288, { labels: ['108°', '108°', '108°'], size: 15 }); return svg('0 0 260 220', v.inner + arc(O[0], O[1], 48, 252, 288, { col: COL.coral, fill: '#ee4b38', w: 2.5 }) + txt(O[0], 206, 'gap = ?', { size: 15, fill: '#c9261c' }), 'Three pentagons around a point with a gap', 'style="max-width:250px"'); })(),
       template: 'Gap = {0}°', blanks: [{ answer: 36 }],
       hint: 'Add up the 3 corners, then see how much is missing from 360°.',
       solution: ['3 × 108° = 324°', 'Gap = 360° − 324° = <b>36°</b>', 'That is why regular pentagons can\'t tile a floor on their own.'] },
@@ -602,8 +602,8 @@ const L2 = {
         let g = '';
         for (let a = -4; a <= 4; a++) for (let b = -4; b <= 4; b++) {
           const p = [O[0] + a * e1[0] + b * e2[0], O[1] + b * e2[1]], q = [p[0] + s, p[1]], r = [p[0] + e2[0], p[1] + e2[1]], t = [q[0] + e2[0], q[1] + e2[1]];
-          if (inside((p[0] + q[0] + r[0]) / 3, (p[1] + q[1] + r[1]) / 3)) g += poly([p, q, r], '#ffd66b', 'stroke="#23304a" stroke-width="2"');
-          if (inside((q[0] + t[0] + r[0]) / 3, (q[1] + t[1] + r[1]) / 3)) g += poly([q, t, r], '#ff9d92', 'stroke="#23304a" stroke-width="2"');
+          if (inside((p[0] + q[0] + r[0]) / 3, (p[1] + q[1] + r[1]) / 3)) g += poly([p, q, r], '#ffd66b', 'stroke="#17224d" stroke-width="2"');
+          if (inside((q[0] + t[0] + r[0]) / 3, (q[1] + t[1] + r[1]) / 3)) g += poly([q, t, r], '#ff9d92', 'stroke="#17224d" stroke-width="2"');
         }
         return svg('0 0 220 200', g + poly([0, 60, 120, 180, 240, 300].map(d => P(O[0], O[1], 2 * s, d)), 'none', `${S} stroke-width="3.5"`), 'A large hexagon made of small equilateral triangles', 'style="max-width:220px"');
       })(),

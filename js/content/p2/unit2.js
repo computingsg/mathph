@@ -7,7 +7,7 @@ function ruler(n, len, { label = '', name = '', from = 0 } = {}) {
   const s = Math.min(26, 360 / n), W = n * s + 40;
   let g = `<rect x="14" y="44" width="${n * s}" height="26" fill="#ffe9b3" stroke="${INK}" stroke-width="2"/>`;
   for (let i = 0; i <= n; i++) g += `<line x1="${14 + i * s}" y1="44" x2="${14 + i * s}" y2="56" stroke="${INK}" stroke-width="1.6"/>` + T(14 + i * s, 66, i, { size: 11 });
-  g += `<rect x="${14 + from * s}" y="14" width="${len * s}" height="20" rx="4" fill="#4aa8ff" stroke="${INK}" stroke-width="2"/>`;
+  g += `<rect x="${14 + from * s}" y="14" width="${len * s}" height="20" rx="4" fill="#3a97e8" stroke="${INK}" stroke-width="2"/>`;
   if (name) g += T(14 + (from + len / 2) * s, 29, name, { size: 12, fill: '#fff' });
   return svg(`0 0 ${W} 78`, g, label || `A ruler in centimeters from 0 to ${n}, with an object ${len} cm long`, `style="max-width:${Math.min(W, 420)}px"`);
 }
@@ -24,13 +24,13 @@ export function balance(left, right, { tilt = 0, label = '' } = {}) {
     });
     return g;
   };
-  let g = `<path d="M150 64 v66 M118 134 h64" stroke="${INK}" stroke-width="4" stroke-linecap="round"/><polygon points="150,58 141,72 159,72" fill="#ffc94a" stroke="${INK}" stroke-width="2"/>`;
+  let g = `<path d="M150 64 v66 M118 134 h64" stroke="${INK}" stroke-width="4" stroke-linecap="round"/><polygon points="150,58 141,72 159,72" fill="#ffbf1f" stroke="${INK}" stroke-width="2"/>`;
   g += `<line x1="58" y1="${64 + dy}" x2="242" y2="${64 - dy}" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`;
   g += pan(58, 64 + dy + 46, left) + pan(242, 64 - dy + 46, right);
   return svg(`0 0 ${W} 140`, g, label, 'style="max-width:300px"');
 }
 export const FRUIT = {
-  apple: { c: '#ff6b5b', t: 'A' }, orange: { c: '#ffb347', t: 'O' }, mango: { c: '#ffd84a', t: 'M' }, papaya: { c: '#ff9f6b', t: 'P' },
+  apple: { c: '#ee4b38', t: 'A' }, orange: { c: '#ffb347', t: 'O' }, mango: { c: '#ffd84a', t: 'M' }, papaya: { c: '#ff9f6b', t: 'P' },
   pear: { c: '#b8e07a', t: 'Pe' }, weight: { c: '#9aa6ba', t: '' },
 };
 const many = (k, n) => Array(n).fill(FRUIT[k]);

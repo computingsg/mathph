@@ -2,7 +2,7 @@
 import * as A from '../../art.js';
 import { T, INK, svg } from './draw.js';
 
-const MIN = ['#0f9d94', '#ff6b5b', '#7b61ff', '#f2a516', '#4aa8ff'];
+const MIN = ['#0c8b95', '#ee4b38', '#7a4fd0', '#f09a0a', '#3a97e8'];
 
 /* ---------- diagrams ---------- */
 // Phone tree: everyone who knows calls one new person each minute. Shows `mins` minutes.
@@ -19,7 +19,7 @@ function phoneTree(mins = 3, first = 'Ma\'am Santos') {
   const Y = n => 26 + n.m * 62;
   const edges = n => n.kids.forEach(k => { g += `<line x1="${n.x + 20}" y1="${Y(n) + 10}" x2="${k.x + 20}" y2="${Y(k) - 12}" stroke="${MIN[k.m]}" stroke-width="2.5"/>`; edges(k); });
   edges(root);
-  all.forEach(n => { g += `<circle cx="${n.x + 20}" cy="${Y(n)}" r="11" fill="${n.m === 0 ? '#ffc94a' : MIN[n.m]}" stroke="${INK}" stroke-width="2"/>`; });
+  all.forEach(n => { g += `<circle cx="${n.x + 20}" cy="${Y(n)}" r="11" fill="${n.m === 0 ? '#ffbf1f' : MIN[n.m]}" stroke="${INK}" stroke-width="2"/>`; });
   for (let m = 1; m <= mins; m++) g += T(width - 4, 26 + m * 62 + 4, `min ${m}`, { size: 12, anchor: 'end', fill: MIN[m] });
   g += T(root.x + 20, 10, first, { size: 12 });
   return svg(`0 0 ${width} ${H}`, g, `Phone tree over ${mins} minutes`, `style="max-width:${Math.min(width, 380)}px"`);
@@ -28,7 +28,7 @@ function phoneTree(mins = 3, first = 'Ma\'am Santos') {
 function pile(n, k, { first = 0, color = '#ff8fb1' } = {}) {
   let g = '', x = 10;
   const draw = (cnt, c, gap) => { for (let i = 0; i < cnt; i++) { g += `<rect x="${x}" y="14" width="7" height="34" rx="3" fill="${c}" stroke="${INK}" stroke-width="1.6"/>`; x += 10; } x += gap; };
-  if (first) draw(first, '#ffc94a', 10);
+  if (first) draw(first, '#ffbf1f', 10);
   for (let r = 0; r < (n - first) / k; r++) draw(k, r % 2 ? color : '#7fd4cf', 10);
   return svg(`0 0 ${x + 6} 62`, g + (first ? T(10 + first * 5, 60, 'first move', { size: 11 }) : ''), `${n} sticks in groups`, `style="max-width:${Math.min(380, x + 6)}px"`);
 }
@@ -36,7 +36,7 @@ function pile(n, k, { first = 0, color = '#ff8fb1' } = {}) {
 function tables(n, per = 2) {
   const s = 46, x0 = 30, y0 = 30; let g = '';
   for (let i = 0; i < n; i++) g += `<rect x="${x0 + i * s}" y="${y0}" width="${s}" height="${s}" fill="#ffe3b3" stroke="${INK}" stroke-width="2.5"/>`;
-  const seat = (x, y) => `<circle cx="${x}" cy="${y}" r="6.5" fill="#0f9d94" stroke="${INK}" stroke-width="1.6"/>`;
+  const seat = (x, y) => `<circle cx="${x}" cy="${y}" r="6.5" fill="#0c8b95" stroke="${INK}" stroke-width="1.6"/>`;
   for (let i = 0; i < n; i++) for (let j = 0; j < per; j++) { const x = x0 + i * s + s * (j + 1) / (per + 1); g += seat(x, y0 - 12) + seat(x, y0 + s + 12); }
   for (let j = 0; j < per; j++) { const y = y0 + s * (j + 1) / (per + 1); g += seat(x0 - 12, y) + seat(x0 + n * s + 12, y); }
   return svg(`0 0 ${x0 * 2 + n * s} ${y0 * 2 + s}`, g, `${n} tables in a row`, `style="max-width:${Math.min(360, x0 * 2 + n * s + 20)}px"`);
@@ -44,7 +44,7 @@ function tables(n, per = 2) {
 // matchstick squares in a row
 function stickSquares(n) {
   const s = 34, x0 = 10, y0 = 10; let g = '';
-  const st = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#e0794a" stroke-width="5" stroke-linecap="round"/><circle cx="${x2}" cy="${y2}" r="2.8" fill="#d6453a"/>`;
+  const st = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#e0794a" stroke-width="5" stroke-linecap="round"/><circle cx="${x2}" cy="${y2}" r="2.8" fill="#c9261c"/>`;
   for (let i = 0; i < n; i++) g += st(x0 + i * s + 4, y0, x0 + (i + 1) * s - 4, y0) + st(x0 + i * s + 4, y0 + s, x0 + (i + 1) * s - 4, y0 + s);
   for (let i = 0; i <= n; i++) g += st(x0 + i * s, y0 + 4, x0 + i * s, y0 + s - 4);
   return svg(`0 0 ${x0 * 2 + n * s} ${y0 * 2 + s}`, g, `${n} squares of matchsticks`, `style="max-width:${x0 * 2 + n * s + 10}px"`);
@@ -62,7 +62,7 @@ function stickHexes(n) {
 }
 function dotTriangle(n) {
   let g = '', s = 16;
-  for (let r = 0; r < n; r++) for (let c = 0; c <= r; c++) g += `<circle cx="${12 + (n - 1 - r) * s / 2 + c * s}" cy="${12 + r * s * 0.9}" r="5" fill="#7b61ff"/>`;
+  for (let r = 0; r < n; r++) for (let c = 0; c <= r; c++) g += `<circle cx="${12 + (n - 1 - r) * s / 2 + c * s}" cy="${12 + r * s * 0.9}" r="5" fill="#7a4fd0"/>`;
   return `<g>${g}</g>`;
 }
 function tileFrame(n) {

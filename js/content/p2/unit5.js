@@ -53,7 +53,7 @@ function folds(n, { label = '' } = {}) {
   for (let k = 0; k <= n; k++) {
     const w = 80 / 2 ** Math.floor((k + 1) / 2), h = 80 / 2 ** Math.floor(k / 2);
     g += `<rect x="${x}" y="${8 + (80 - h)}" width="${w}" height="${h}" fill="#fff4d1" stroke="${INK}" stroke-width="2"/>`;
-    if (k < n) g += `<path d="M${x + w + 6} 60 h18 m-6 -5 l6 5 l-6 5" fill="none" stroke="#ff6b5b" stroke-width="2.4" stroke-linecap="round"/>`;
+    if (k < n) g += `<path d="M${x + w + 6} 60 h18 m-6 -5 l6 5 l-6 5" fill="none" stroke="#ee4b38" stroke-width="2.4" stroke-linecap="round"/>`;
     x += w + 32;
   }
   return svg(`0 0 ${x} 96`, g, label || `A sheet of paper folded in half ${n} times`, `style="max-width:${Math.min(x, 420)}px"`);

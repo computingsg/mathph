@@ -3,9 +3,9 @@ import * as A from '../art.js';
 const { svg, kid } = A;
 const INK = A.ink, S = A.stroke;
 const S2 = `stroke="${INK}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"`;
-const HEAD = 'font-family="Baloo 2, sans-serif" font-weight="800"';
-const BODY = 'font-family="Nunito, sans-serif" font-weight="800"';
-const TEAL = '#0f9d94', CORAL = '#ff6b5b', SUN = '#ffc94a', GRAPE = '#7b61ff', LEAF = '#3dbb6b', SKY = '#4aa8ff';
+const HEAD = 'font-family="Lilita One, sans-serif" font-weight="800"';
+const BODY = 'font-family="Andika, sans-serif" font-weight="800"';
+const TEAL = '#0c8b95', CORAL = '#ee4b38', SUN = '#ffbf1f', GRAPE = '#7a4fd0', LEAF = '#2ea35f', SKY = '#3a97e8';
 
 const nb = t => t.replace(/ /g, '&nbsp;');   // keep a short sum on one line
 
@@ -77,7 +77,7 @@ function holes(boxes, { item = 'pigeon', labels = [], note = '', label = 'Items 
       const cy = top + bh - 8 - j * slot - slot / 2;
       g += item === 'pigeon' ? pigeon(x + bw / 2 - 2, cy, .6, { hi: it === 'n' }) : puff(x + bw / 2, cy + 2, .95);
     });
-    g += `<text x="${x + bw / 2}" y="${top + bh + 24}" text-anchor="middle" ${HEAD} font-size="18" fill="${hi ? '#d6453a' : INK}">${labels[i] ? labels[i] + ': ' : ''}${b.length}</text>`;
+    g += `<text x="${x + bw / 2}" y="${top + bh + 24}" text-anchor="middle" ${HEAD} font-size="18" fill="${hi ? '#c9261c' : INK}">${labels[i] ? labels[i] + ': ' : ''}${b.length}</text>`;
   });
   const H = top + bh + 34 + (note ? 26 : 0);
   if (note) g += `<text x="${W / 2}" y="${H - 8}" text-anchor="middle" ${BODY} font-size="17" fill="${TEAL}">${note}</text>`;
@@ -89,15 +89,15 @@ function pickRow(items, { kind = 'sweet', sp = 46, r = 16, x0 = 44, label = 'Unl
   const n = items.length + 1, cy = 72, W = x0 * 2 + (n - 1) * sp;
   const xa = x0 - r - 4, xb = x0 + (n - 2) * sp + r + 4, xl = x0 + (n - 1) * sp;
   let g = `<path d="M${xa} 44 v-8 H${xb} v8" fill="none" stroke="${CORAL}" stroke-width="3" stroke-linecap="round"/>
-    <text x="${(xa + xb) / 2}" y="26" text-anchor="middle" ${BODY} font-size="15" fill="#d6453a">unlucky picks</text>
-    <text x="${xl}" y="26" text-anchor="middle" ${BODY} font-size="15" fill="#0f7a73">sure!</text>`;
+    <text x="${(xa + xb) / 2}" y="26" text-anchor="middle" ${BODY} font-size="15" fill="#c9261c">unlucky picks</text>
+    <text x="${xl}" y="26" text-anchor="middle" ${BODY} font-size="15" fill="#0a6b74">sure!</text>`;
   items.forEach((it, i) => {
     g += token(kind, x0 + i * sp, cy, it, r);
     g += `<text x="${x0 + i * sp}" y="122" text-anchor="middle" ${BODY} font-size="14" fill="#55607a">${i + 1}</text>`;
   });
   g += `<circle cx="${xl}" cy="${cy}" r="${r + 5}" fill="#e3f7f5" stroke="${TEAL}" stroke-width="3" stroke-dasharray="5 4"/>
     <text x="${xl}" y="${cy + 8}" text-anchor="middle" ${HEAD} font-size="${r + 6}" fill="${TEAL}">?</text>
-    <text x="${xl}" y="122" text-anchor="middle" ${BODY} font-size="14" fill="#0f7a73">${n}${under ? ': ' + under : ''}</text>`;
+    <text x="${xl}" y="122" text-anchor="middle" ${BODY} font-size="14" fill="#0a6b74">${n}${under ? ': ' + under : ''}</text>`;
   return svg(`0 0 ${W} 132`, g, label, `style="max-width:${max}px"`);
 }
 
@@ -111,7 +111,7 @@ function groupRow(groups, { label = 'Worst case in groups', max = 260 } = {}) {
       ? `<rect x="${x + 2}" y="6" width="${cw - 4}" height="104" rx="12" fill="#e3f7f5" stroke="${TEAL}" stroke-width="3"/>`
       : `<rect x="${x + 2}" y="6" width="${cw - 4}" height="104" rx="12" fill="#fff1ef" stroke="${CORAL}" stroke-width="2.5" stroke-dasharray="6 4"/>`;
     g += sweet(cx, 32, gr.f, 16) + `<text x="${cx}" y="74" text-anchor="middle" ${HEAD} font-size="24" fill="${INK}">×${gr.n}</text>`;
-    g += `<text x="${cx}" y="98" text-anchor="middle" ${BODY} font-size="15" fill="${gr.sure ? '#0f7a73' : '#d6453a'}">${gr.sure ? 'sure!' : 'unlucky'}</text>`;
+    g += `<text x="${cx}" y="98" text-anchor="middle" ${BODY} font-size="15" fill="${gr.sure ? '#0a6b74' : '#c9261c'}">${gr.sure ? 'sure!' : 'unlucky'}</text>`;
     x += cw;
     if (i < groups.length - 1) { g += `<text x="${x + pw / 2}" y="66" text-anchor="middle" ${HEAD} font-size="24" fill="${INK}">+</text>`; x += pw; }
   });
@@ -169,7 +169,7 @@ const bannerArt = () => {
   return svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#e4f5f3"/>
     ${A.cloud(250, 120, .8)}
     <text x="24" y="38" ${HEAD} font-size="22" fill="${INK}">4 pigeons, 3 holes…</text>
-    <text x="24" y="62" ${BODY} font-size="15" fill="#d6453a">someone is sure to share!</text>
+    <text x="24" y="62" ${BODY} font-size="15" fill="#c9261c">someone is sure to share!</text>
     ${cab}
     ${pigeon(77, 150, .95)}${pigeon(147, 150, .95)}${pigeon(217, 150, .95)}
     ${pigeon(300, 78, 1.05, { fly: true, flip: true })}
@@ -238,7 +238,7 @@ const stickArt = (() => {
 const boardArt = (() => {
   const bag = (x, y, c) => `<path d="M${x - 11} ${y - 8} q11 -6 22 0 q4 8 0 16 q-11 6 -22 0 q-4 -8 0 -16z" fill="${c}" ${S2}/>`;
   return svg('0 0 350 130', `<rect x="10" y="10" width="262" height="104" rx="12" fill="${SKY}" ${S}/>
-    ${[1, 2, 3].map((p, i) => `<circle cx="${54 + i * 87}" cy="52" r="24" fill="#23304a"/><circle cx="${54 + i * 87}" cy="52" r="24" fill="none" stroke="#fff" stroke-width="3"/>
+    ${[1, 2, 3].map((p, i) => `<circle cx="${54 + i * 87}" cy="52" r="24" fill="#17224d"/><circle cx="${54 + i * 87}" cy="52" r="24" fill="none" stroke="#fff" stroke-width="3"/>
       <text x="${54 + i * 87}" y="100" text-anchor="middle" ${HEAD} font-size="17" fill="#fff">${p} point${p > 1 ? 's' : ''}</text>`).join('')}
     ${bag(306, 40, CORAL)}${bag(322, 70, SUN)}${bag(300, 96, LEAF)}
     <text x="310" y="126" text-anchor="middle" ${BODY} font-size="13" fill="#55607a">3 bean bags</text>`,

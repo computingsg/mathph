@@ -2,8 +2,8 @@
 import * as A from '../art.js';
 const { svg, kid, leo } = A;
 const INK = A.ink, S = A.stroke;
-const HF = 'font-family="Baloo 2, sans-serif" font-weight="800"';
-const NF = 'font-family="Nunito, sans-serif" font-weight="800"';
+const HF = 'font-family="Lilita One, sans-serif" font-weight="800"';
+const NF = 'font-family="Andika, sans-serif" font-weight="800"';
 
 /* ===================== shared helpers ===================== */
 // Simple HTML table. head: [..], rows: [[..],..]; cells may be {v, cls}
@@ -12,7 +12,7 @@ function tbl(head, rows, caption = '', compact = false) {
   const cell = (c, tag) => (c && typeof c === 'object') ? `<${tag} class="${c.cls || ''}"${pad}>${c.v}</${tag}>` : `<${tag}${pad}>${c}</${tag}>`;
   return `<table class="tbl"${compact ? ' style="font-size:15px"' : ''}>${head ? `<thead><tr>${head.map(h => cell(h, 'th')).join('')}</tr></thead>` : ''}<tbody>${rows.map(r => `<tr>${r.map((c, i) => cell(c, i === 0 ? 'th' : 'td')).join('')}</tr>`).join('')}</tbody></table>${caption ? `<small>${caption}</small>` : ''}`;
 }
-const YES = { v: '<b style="color:#0f7a73;font-size:1.2em">✓</b>', cls: 'hl' }, NO = '<b style="color:#d6453a;font-size:1.2em">✗</b>';
+const YES = { v: '<b style="color:#0a6b74;font-size:1.2em">✓</b>', cls: 'hl' }, NO = '<b style="color:#c9261c;font-size:1.2em">✗</b>';
 
 // Step pictures must not widen the speech bubble on phones: this wrapper adds no width of its own.
 const fit = html => `<div style="width:0;min-width:100%;overflow-x:auto">${html}</div>`;
@@ -39,20 +39,20 @@ function gantt(rows, T, { unit = 34, label = 'Timeline', end = true, tick = 1, m
     g += `<line x1="${x}" y1="${axisY}" x2="${x}" y2="${axisY + 6}" stroke="${INK}" stroke-width="2"/><text x="${x}" y="${axisY + 22}" text-anchor="middle" ${NF} font-size="15" fill="${INK}">${m}</text>`;
   }
   g += `<text x="${L - 10}" y="${axisY + 22}" text-anchor="end" ${NF} font-size="15" fill="#5d6b88">min</text>`;
-  if (end) g += `<line x1="${L + T * unit}" y1="${top - 6}" x2="${L + T * unit}" y2="${axisY}" stroke="#d6453a" stroke-width="2.5" stroke-dasharray="6 5"/>`;
+  if (end) g += `<line x1="${L + T * unit}" y1="${top - 6}" x2="${L + T * unit}" y2="${axisY}" stroke="#c9261c" stroke-width="2.5" stroke-dasharray="6 5"/>`;
   return svg(`0 0 ${W} ${H}`, g, label, `style="max-width:${maxw || Math.round(W * 1.1)}px"`);
 }
-const C = { hand: '#ffc94a', mach: '#9fd8ff', wait: '#ffd2cc', ok: '#bfe9e6', grape: '#d9d0ff', leaf: '#c8efd5' };
+const C = { hand: '#ffbf1f', mach: '#9fd8ff', wait: '#ffd2cc', ok: '#bfe9e6', grape: '#d9d0ff', leaf: '#c8efd5' };
 
 function kettle(x, y, s = 1, steam = true) {
   return `<g transform="translate(${x} ${y}) scale(${s})">
     ${steam ? `<path d="M58 -18 q-8 -10 0 -20 q8 -10 0 -20 M72 -14 q-8 -10 0 -20" fill="none" stroke="#b9c3d6" stroke-width="4" stroke-linecap="round"/>` : ''}
     <path d="M10 70 q-6 -50 18 -62 h28 q24 12 18 62z" fill="#e8eef8" ${S}/>
     <path d="M74 34 q20 -6 26 -26 l6 4 q-4 26 -30 34z" fill="#e8eef8" ${S}/>
-    <path d="M24 8 q20 -26 40 0" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M24 8 q20 -26 40 0" fill="none" stroke="#ff6b5b" stroke-width="3.5" stroke-linecap="round"/>
-    <rect x="34" y="0" width="16" height="9" rx="3" fill="#ff6b5b" ${S} stroke-width="2.4"/>
+    <path d="M24 8 q20 -26 40 0" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M24 8 q20 -26 40 0" fill="none" stroke="#ee4b38" stroke-width="3.5" stroke-linecap="round"/>
+    <rect x="34" y="0" width="16" height="9" rx="3" fill="#ee4b38" ${S} stroke-width="2.4"/>
     <rect x="2" y="68" width="82" height="10" rx="4" fill="#5d6b88" ${S} stroke-width="2.4"/>
-    <circle cx="20" cy="60" r="3.5" fill="#3dbb6b"/></g>`;
+    <circle cx="20" cy="60" r="3.5" fill="#2ea35f"/></g>`;
 }
 function pan(x, y, s = 1, n = 2) {
   const k = n === 3 ? .74 : 1;
@@ -64,31 +64,31 @@ function pan(x, y, s = 1, n = 2) {
     ${spots.slice(0, n).map(([dx, dy]) => pr(dx, dy)).join('')}</g>`;
 }
 function bridgeArt() {
-  const ppl = [['Toto', 1, '#4aa8ff'], ['Mei', 2, '#ff6b5b'], ['Tito Dodong', 6, '#3dbb6b'], ['Lola', 8, '#7b61ff']];
+  const ppl = [['Toto', 1, '#3a97e8'], ['Mei', 2, '#ee4b38'], ['Tito Dodong', 6, '#2ea35f'], ['Lola', 8, '#7a4fd0']];
   return svg('0 0 460 170', `<rect width="460" height="170" rx="16" fill="#1f2a48"/>
     <circle cx="420" cy="30" r="16" fill="#fff3b0"/><circle cx="413" cy="25" r="16" fill="#1f2a48"/>
     <path d="M196 122 q80 -10 150 0 v48 h-150z" fill="#2f6fb3"/><path d="M0 110 h204 v60 h-204z M338 110 h122 v60 h-122z" fill="#2f7a4a"/>
     <rect x="194" y="98" width="154" height="12" rx="4" fill="#c98b55" ${S}/>${[0, 1, 2, 3, 4].map(i => `<line x1="${214 + i * 28}" y1="98" x2="${214 + i * 28}" y2="110" stroke="${INK}" stroke-width="2"/>`).join('')}
     <path d="M196 98 v-26 M346 98 v-26 M196 76 q75 14 150 0" fill="none" stroke="#c98b55" stroke-width="4"/>
     ${ppl.map(([n, t, c], i) => `<circle cx="22" cy="${20 + i * 22}" r="7" fill="${c}" stroke="#fff" stroke-width="2"/><text x="36" y="${25 + i * 22}" ${NF} font-size="15" fill="#fff">${n}: ${t} min</text>`).join('')}
-    <g transform="translate(140 132) rotate(-15)"><rect x="-6" y="-6" width="34" height="13" rx="4" fill="#ffc94a" ${S} stroke-width="2"/><path d="M28 -8 l22 -10 v28 l-22 -6z" fill="#fff3b0" opacity=".8"/></g>
+    <g transform="translate(140 132) rotate(-15)"><rect x="-6" y="-6" width="34" height="13" rx="4" fill="#ffbf1f" ${S} stroke-width="2"/><path d="M28 -8 l22 -10 v28 l-22 -6z" fill="#fff3b0" opacity=".8"/></g>
     <text x="64" y="150" text-anchor="middle" ${NF} font-size="14" fill="#fff">1 flashlight</text>
     <text x="271" y="158" text-anchor="middle" ${HF} font-size="15" fill="#fff">at most 2 on the bridge</text>`, 'Four people, one flashlight and a narrow bridge at night', 'style="max-width:470px"');
 }
-const panArt = (n, label) => svg('0 0 330 100', `${pan(100, 46, .8, n)}<text x="270" y="40" text-anchor="middle" ${HF} font-size="17" fill="${INK}">each side</text><text x="270" y="66" text-anchor="middle" ${HF} font-size="24" fill="#d6453a">2 min</text>`, label, 'style="max-width:340px"');
+const panArt = (n, label) => svg('0 0 330 100', `${pan(100, 46, .8, n)}<text x="270" y="40" text-anchor="middle" ${HF} font-size="17" fill="${INK}">each side</text><text x="270" y="66" text-anchor="middle" ${HF} font-size="24" fill="#c9261c">2 min</text>`, label, 'style="max-width:340px"');
 function clock(x, y, r, mins = 10) {
   const a = mins / 60 * 2 * Math.PI - Math.PI / 2;
   let t = '';
   for (let i = 0; i < 12; i++) { const b = i * Math.PI / 6; t += `<line x1="${x + (r - 6) * Math.cos(b)}" y1="${y + (r - 6) * Math.sin(b)}" x2="${x + (r - 2) * Math.cos(b)}" y2="${y + (r - 2) * Math.sin(b)}" stroke="${INK}" stroke-width="2"/>`; }
   return `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" ${S}/>${t}
-    <line x1="${x}" y1="${y}" x2="${x + (r - 10) * Math.cos(a)}" y2="${y + (r - 10) * Math.sin(a)}" stroke="#ff6b5b" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="${x}" y1="${y}" x2="${x + (r - 10) * Math.cos(a)}" y2="${y + (r - 10) * Math.sin(a)}" stroke="#ee4b38" stroke-width="3.5" stroke-linecap="round"/>
     <line x1="${x}" y1="${y}" x2="${x}" y2="${y - r * .45}" stroke="${INK}" stroke-width="4" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="4" fill="${INK}"/>`;
 }
 function stove(x, y, w = 200) {
   return `<rect x="${x}" y="${y}" width="${w}" height="16" rx="6" fill="#c9cfdc" ${S}/><rect x="${x + 10}" y="${y + 16}" width="${w - 20}" height="44" rx="6" fill="#eef1f7" ${S}/>
     <circle cx="${x + 34}" cy="${y + 38}" r="7" fill="#fff" ${S} stroke-width="2.4"/><circle cx="${x + 60}" cy="${y + 38}" r="7" fill="#fff" ${S} stroke-width="2.4"/>`;
 }
-function bucket(x, y, c = '#4aa8ff') { return `<path d="M${x} ${y} h34 l-5 34 h-24z" fill="${c}" ${S}/><path d="M${x + 2} ${y} q15 -16 30 0" fill="none" ${S} stroke-width="2.4"/>`; }
+function bucket(x, y, c = '#3a97e8') { return `<path d="M${x} ${y} h34 l-5 34 h-24z" fill="${c}" ${S}/><path d="M${x + 2} ${y} q15 -16 30 0" fill="none" ${S} stroke-width="2.4"/>`; }
 
 /* ---------- t10 helpers ---------- */
 function block(x, y, c = '#ffe3b3', s = 1) {
@@ -98,7 +98,7 @@ function block(x, y, c = '#ffe3b3', s = 1) {
 }
 function busStop(x, y, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})"><line x1="0" y1="0" x2="0" y2="-52" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>
-    <rect x="-15" y="-74" width="30" height="26" rx="6" fill="#0f9d94" ${S} stroke-width="2.4"/>
+    <rect x="-15" y="-74" width="30" height="26" rx="6" fill="#0c8b95" ${S} stroke-width="2.4"/>
     <text x="0" y="-55" text-anchor="middle" ${HF} font-size="14" fill="#fff">BUS</text></g>`;
 }
 const BC = ['#ffe3b3', '#cdeee0', '#ffd2cc', '#dcecff', '#efe3ff', '#fff3b0'];
@@ -109,12 +109,12 @@ function road(pts, len, { W = 560, stop = null, range = null, label = 'Points on
   const hasN = pts.some(q => q.n);
   let g = `<rect x="16" y="${ry}" width="${W - 32}" height="22" rx="11" fill="#c9cfdc" ${S}/>
     <line x1="30" y1="${ry + 11}" x2="${W - 30}" y2="${ry + 11}" stroke="#fff" stroke-width="3" stroke-dasharray="12 10"/>`;
-  if (range) g += `<rect x="${X(range[0])}" y="${ry - 4}" width="${X(range[1]) - X(range[0])}" height="30" rx="8" fill="#3dbb6b" opacity=".45" stroke="#2c9654" stroke-width="2.5"/>`;
+  if (range) g += `<rect x="${X(range[0])}" y="${ry - 4}" width="${X(range[1]) - X(range[0])}" height="30" rx="8" fill="#2ea35f" opacity=".45" stroke="#2c9654" stroke-width="2.5"/>`;
   pts.forEach((q, i) => {
     const x = X(q.p);
     if (icon === 'block') g += block(x, ry - 4, q.c || BC[i % BC.length], .9);
-    else if (icon === 'dot') g += `<circle cx="${x}" cy="${ry - 16}" r="10" fill="${q.c || '#ff6b5b'}" ${S} stroke-width="2.4"/>`;
-    if (q.n) g += `<rect x="${x - 22}" y="${ry - 86}" width="44" height="24" rx="12" fill="#7b61ff" ${S} stroke-width="2"/><text x="${x}" y="${ry - 68}" text-anchor="middle" ${NF} font-size="14" fill="#fff">${q.n}</text>`;
+    else if (icon === 'dot') g += `<circle cx="${x}" cy="${ry - 16}" r="10" fill="${q.c || '#ee4b38'}" ${S} stroke-width="2.4"/>`;
+    if (q.n) g += `<rect x="${x - 22}" y="${ry - 86}" width="44" height="24" rx="12" fill="#7a4fd0" ${S} stroke-width="2"/><text x="${x}" y="${ry - 68}" text-anchor="middle" ${NF} font-size="14" fill="#fff">${q.n}</text>`;
     g += `<circle cx="${x}" cy="${ry + 11}" r="5" fill="${INK}"/>`;
     g += `<text x="${x}" y="${ry + 44}" text-anchor="middle" ${NF} font-size="17" fill="${INK}">${q.name}</text>`;
     if (showM) g += `<text x="${x}" y="${ry + 63}" text-anchor="middle" ${NF} font-size="14" fill="#5d6b88">${q.sub ?? q.p + ' m'}</text>`;
@@ -128,7 +128,7 @@ function road(pts, len, { W = 560, stop = null, range = null, label = 'Points on
 /* ---------- t11 helpers ---------- */
 function magnifier(x, y, s = 1, rot = -35) {
   return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><rect x="-8" y="34" width="16" height="56" rx="7" fill="#a86f3f" ${S}/>
-    <circle cx="0" cy="0" r="38" fill="#dff3ff" opacity=".85"/><circle cx="0" cy="0" r="38" fill="none" stroke="${INK}" stroke-width="11"/><circle cx="0" cy="0" r="38" fill="none" stroke="#ffc94a" stroke-width="6"/>
+    <circle cx="0" cy="0" r="38" fill="#dff3ff" opacity=".85"/><circle cx="0" cy="0" r="38" fill="none" stroke="${INK}" stroke-width="11"/><circle cx="0" cy="0" r="38" fill="none" stroke="#ffbf1f" stroke-width="6"/>
     <path d="M-20 -14 q8 -14 22 -16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>`;
 }
 function detHat(x, y, s = 1) {
@@ -156,7 +156,7 @@ const t09 = {
   art: () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#fff4dd"/>
     <rect x="0" y="0" width="360" height="60" rx="20" fill="#ffe1b0"/>
     ${clock(44, 32, 22, 20)}
-    <text x="78" y="42" ${HF} font-size="26" fill="#d6453a">Save time!</text>
+    <text x="78" y="42" ${HF} font-size="26" fill="#c9261c">Save time!</text>
     ${stove(22, 132, 186)}${pan(104, 112, .72, 2)}
     ${kettle(238, 70, .86)}
     <rect x="222" y="137" width="120" height="14" rx="6" fill="#c98b55" ${S}/>
@@ -174,7 +174,7 @@ const t09 = {
       ${kettle(130, 137, .75)}
       ${A.cup(214, 156, 0, { w: 28, h: 40 })}${A.cup(246, 156, 0, { w: 28, h: 40 })}
       ${A.kayaToast(282, 186, .5)}
-      <text x="228" y="258" text-anchor="middle" ${HF} font-size="22" fill="#0f7a73">6 jobs</text>`, 'Tala in the kitchen with a kettle, cups and toast with coco jam'),
+      <text x="228" y="258" text-anchor="middle" ${HF} font-size="22" fill="#0a6b74">6 jobs</text>`, 'Tala in the kitchen with a kettle, cups and toast with coco jam'),
     steps: [
       { who: 'chloe', text: 'Here are my jobs. If I do them one at a time, it takes 1 + 8 + 2 + 1 + 3 + 1 = <b>16 minutes</b>. My family is hungry!',
         art: () => tbl(['Job', 'Time'], [
@@ -270,7 +270,7 @@ const t10 = {
     <rect x="10" y="150" width="340" height="28" rx="14" fill="#c9cfdc" ${S}/><line x1="24" y1="164" x2="336" y2="164" stroke="#fff" stroke-width="3" stroke-dasharray="14 10"/>
     ${busStop(206, 150, 1)}
     <circle cx="55" cy="164" r="6" fill="${INK}"/><circle cx="180" cy="164" r="6" fill="${INK}"/><circle cx="310" cy="164" r="6" fill="${INK}"/>
-    <text x="236" y="98" ${HF} font-size="30" fill="#ff6b5b">?</text>
+    <text x="236" y="98" ${HF} font-size="30" fill="#ee4b38">?</text>
     <text x="180" y="206" text-anchor="middle" ${HF} font-size="18" fill="${INK}">Where is the best spot?</text>`, 'Three apartment buildings along a road and a bus stop with a question mark'),
   explore: {
     setup: 'Kidlat, Tala and Migo live along the same straight road, Sampaguita Street. They want to meet at one spot and then walk to the barangay library together. Where should they meet so that their <b>total</b> walking distance is the least?',
@@ -279,7 +279,7 @@ const t10 = {
       <path d="M0 214 q170 -24 340 0 v66 q0 20 -20 20 h-300 q-20 0 -20 -20z" fill="#9edcaa"/>
       <rect x="10" y="226" width="320" height="24" rx="12" fill="#e9d8b8" ${S}/>
       ${kid('arjun', { x: 46, y: 104, s: .72, pose: 'wave' })}${kid('chloe', { x: 126, y: 104, s: .72, pose: 'think', mood: 'think' })}${kid('weiming', { x: 292, y: 104, s: .72, pose: 'wave', flip: true })}
-      <rect x="150" y="36" width="128" height="40" rx="10" fill="#fff" ${S}/><text x="214" y="62" text-anchor="middle" ${HF} font-size="18" fill="#d6453a">Meet here?</text>
+      <rect x="150" y="36" width="128" height="40" rx="10" fill="#fff" ${S}/><text x="214" y="62" text-anchor="middle" ${HF} font-size="18" fill="#c9261c">Meet here?</text>
       <line x1="214" y1="76" x2="214" y2="226" stroke="${INK}" stroke-width="3" stroke-dasharray="6 6"/>
       <g ${NF} font-size="13" fill="${INK}" text-anchor="middle"><text x="46" y="270">0 m</text><text x="126" y="270">200 m</text><text x="292" y="270">700 m</text><text x="214" y="270">?</text></g>`, 'Kidlat, Tala and Migo standing along a road wondering where to meet'),
     steps: [
@@ -365,9 +365,9 @@ function suppose() {
   });
   return tbl(['Suppose…', 'Who would be lying?', 'Lies'], rows, 'Only one case gives exactly 1 liar.', true);
 }
-const queueArt = () => svg('0 0 470 120', `<rect x="6" y="14" width="86" height="96" rx="10" fill="#ffe1b0" ${S}/><rect x="6" y="14" width="86" height="26" rx="10" fill="#ff6b5b" ${S}/>
-  <text x="49" y="33" text-anchor="middle" ${HF} font-size="14" fill="#fff">DRINKS</text>${A.cup(30, 56, .7, { w: 20, h: 28, color: '#ffc94a' })}${A.cup(56, 56, .7, { w: 20, h: 28, color: '#ff8fb1' })}
-  ${['1st', '2nd', '3rd', '4th', '5th'].map((t, i) => `<rect x="${108 + i * 72}" y="44" width="62" height="50" rx="10" fill="${i === 2 ? '#fff3b0' : '#fff'}" ${S} ${i === 2 ? '' : 'stroke-dasharray="7 6"'}/><text x="${139 + i * 72}" y="112" text-anchor="middle" ${NF} font-size="15" fill="${INK}">${t}</text><text x="${139 + i * 72}" y="76" text-anchor="middle" ${HF} font-size="22" fill="#7b61ff">?</text>`).join('')}`, 'A queue of five places at the drinks stall', 'style="max-width:480px"');
+const queueArt = () => svg('0 0 470 120', `<rect x="6" y="14" width="86" height="96" rx="10" fill="#ffe1b0" ${S}/><rect x="6" y="14" width="86" height="26" rx="10" fill="#ee4b38" ${S}/>
+  <text x="49" y="33" text-anchor="middle" ${HF} font-size="14" fill="#fff">DRINKS</text>${A.cup(30, 56, .7, { w: 20, h: 28, color: '#ffbf1f' })}${A.cup(56, 56, .7, { w: 20, h: 28, color: '#ff8fb1' })}
+  ${['1st', '2nd', '3rd', '4th', '5th'].map((t, i) => `<rect x="${108 + i * 72}" y="44" width="62" height="50" rx="10" fill="${i === 2 ? '#fff3b0' : '#fff'}" ${S} ${i === 2 ? '' : 'stroke-dasharray="7 6"'}/><text x="${139 + i * 72}" y="112" text-anchor="middle" ${NF} font-size="15" fill="${INK}">${t}</text><text x="${139 + i * 72}" y="76" text-anchor="middle" ${HF} font-size="22" fill="#7a4fd0">?</text>`).join('')}`, 'A queue of five places at the drinks stall', 'style="max-width:480px"');
 const g11a = ['Abdul', 'Leah', 'Inday'], f11a = ['adobo', 'sinigang', 'pancit'];
 const g11d = ['Farhana', 'Jun Wei', 'Carlo', 'Nonoy'], f11d = ['sapin-sapin', 'turon', 'empanada', 'lumpia'];
 const answerTbl = sol => tbl(null, Object.entries(sol).map(([k, v]) => [k, v]), '', true);
@@ -383,11 +383,11 @@ const t11 = {
       ${[1, 2, 3].map(i => `<line x1="${i * 45}" y1="0" x2="${i * 45}" y2="150" stroke="${INK}" stroke-width="2.4"/>`).join('')}
       ${[1, 2].map(i => `<line x1="0" y1="${i * 50}" x2="180" y2="${i * 50}" stroke="${INK}" stroke-width="2.4"/>`).join('')}
       <g ${HF} font-size="26" text-anchor="middle">
-        <text x="22" y="34" fill="#d6453a">✗</text><text x="67" y="34" fill="#0f9d94">✓</text><text x="112" y="34" fill="#d6453a">✗</text><text x="157" y="34" fill="#d6453a">✗</text>
-        <text x="22" y="84" fill="#d6453a">✗</text><text x="67" y="84" fill="#d6453a">✗</text><text x="157" y="84" fill="#0f9d94">✓</text>
-        <text x="112" y="134" fill="#0f9d94">✓</text><text x="157" y="134" fill="#d6453a">✗</text></g></g>
+        <text x="22" y="34" fill="#c9261c">✗</text><text x="67" y="34" fill="#0c8b95">✓</text><text x="112" y="34" fill="#c9261c">✗</text><text x="157" y="34" fill="#c9261c">✗</text>
+        <text x="22" y="84" fill="#c9261c">✗</text><text x="67" y="84" fill="#c9261c">✗</text><text x="157" y="84" fill="#0c8b95">✓</text>
+        <text x="112" y="134" fill="#0c8b95">✓</text><text x="157" y="134" fill="#c9261c">✗</text></g></g>
     ${magnifier(92, 92, 1.05)}
-    <text x="78" y="108" ${HF} font-size="44" fill="#7b61ff">?</text>
+    <text x="78" y="108" ${HF} font-size="44" fill="#7a4fd0">?</text>
     ${detHat(70, 200, .9)}
     <text x="250" y="206" text-anchor="middle" ${HF} font-size="18" fill="${INK}">Who did it?</text>`, 'A magnifying glass and a logic grid with ticks and crosses'),
   explore: {
@@ -395,14 +395,14 @@ const t11 = {
     img: { src: 'img/p4/t11-explore.webp', alt: 'Tala and Kidlat in detective hats inspecting an empty plate of crumbs after the class party' },
     svgArt: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff0f5"/>
       <rect x="0" y="0" width="340" height="70" rx="20" fill="#ffd8e6"/>
-      ${[0, 1, 2, 3, 4, 5].map(i => `<path d="M${20 + i * 54} 30 l12 18 l12 -18" fill="none" stroke="${['#ff6b5b', '#ffc94a', '#3dbb6b', '#4aa8ff', '#7b61ff', '#0f9d94'][i]}" stroke-width="5" stroke-linecap="round"/>`).join('')}
+      ${[0, 1, 2, 3, 4, 5].map(i => `<path d="M${20 + i * 54} 30 l12 18 l12 -18" fill="none" stroke="${['#ee4b38', '#ffbf1f', '#2ea35f', '#3a97e8', '#7a4fd0', '#0c8b95'][i]}" stroke-width="5" stroke-linecap="round"/>`).join('')}
       ${kid('chloe', { x: 70, y: 110, s: .82, pose: 'stand' })}${detHat(70, 82, .72)}
       ${kid('arjun', { x: 274, y: 110, s: .82, pose: 'think', mood: 'think' })}
       ${A.table(110, 214, 130)}
       ${A.kuehBox(128, 172, {}, { w: 92, h: 42 })}
       <g fill="#ff8fb1"><circle cx="146" cy="207" r="2.5"/><circle cx="172" cy="210" r="2"/><circle cx="196" cy="206" r="2.5"/><circle cx="160" cy="200" r="2"/></g>
       ${magnifier(110, 150, .5, -20)}
-      <text x="175" y="160" text-anchor="middle" ${HF} font-size="30" fill="#7b61ff">?</text>`, 'Tala in a detective hat and Kidlat looking at an empty kakanin box'),
+      <text x="175" y="160" text-anchor="middle" ${HF} font-size="30" fill="#7a4fd0">?</text>`, 'Tala in a detective hat and Kidlat looking at an empty kakanin box'),
     steps: [
       { who: 'chloe', text: 'Here is what the four classmates said:',
         art: () => says(SAY.map(([w, s]) => [w, s.slice(1, -1)])) },

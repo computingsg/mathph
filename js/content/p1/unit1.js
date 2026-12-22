@@ -12,14 +12,14 @@ export function blocks(h, t, o, { label = '' } = {}) {
     x += 10 * u + 12;
   }
   for (let i = 0; i < t; i++) {
-    g += `<rect x="${x}" y="8" width="${u}" height="${10 * u}" fill="#4aa8ff" stroke="${INK}" stroke-width="1.4"/>`;
+    g += `<rect x="${x}" y="8" width="${u}" height="${10 * u}" fill="#3a97e8" stroke="${INK}" stroke-width="1.4"/>`;
     for (let k = 1; k < 10; k++) g += `<path d="M${x} ${8 + k * u} h${u}" stroke="#1f6fbf" stroke-width="0.8"/>`;
     x += u + 6;
   }
   if (t) x += 6;
   for (let i = 0; i < o; i++) {
     const cx = x + (i % 5) * (u + 4), cy = 8 + 10 * u - u - Math.floor(i / 5) * (u + 4);
-    g += `<rect x="${cx}" y="${cy}" width="${u}" height="${u}" fill="#ff6b5b" stroke="${INK}" stroke-width="1.2"/>`;
+    g += `<rect x="${cx}" y="${cy}" width="${u}" height="${u}" fill="#ee4b38" stroke="${INK}" stroke-width="1.2"/>`;
   }
   x += Math.min(o, 5) * (u + 4);
   const W = Math.max(x + 8, 60);
@@ -35,8 +35,8 @@ export function pvChart(heads, cells, { label = '' } = {}) {
     g += `<rect x="${x}" y="8" width="${cw}" height="30" fill="#e7f6f4" stroke="${INK}" stroke-width="1.6"/>` + T(x + cw / 2, 28, h, { size: 13 });
     g += `<rect x="${x}" y="38" width="${cw}" height="40" fill="#fff" stroke="${INK}" stroke-width="1.6"/>`;
     const c = cells[i];
-    if (c === '?') g += `<rect x="${x + 18}" y="46" width="28" height="26" rx="5" fill="#fff4d1" stroke="#ff6b5b" stroke-width="1.6" stroke-dasharray="4 3"/>` + T(x + cw / 2, 66, '?', { size: 18, fill: '#ff6b5b' });
-    else if (c !== '') g += T(x + cw / 2, 68, String(c), { size: 24, font: 'Baloo 2, sans-serif' });
+    if (c === '?') g += `<rect x="${x + 18}" y="46" width="28" height="26" rx="5" fill="#fff4d1" stroke="#ee4b38" stroke-width="1.6" stroke-dasharray="4 3"/>` + T(x + cw / 2, 66, '?', { size: 18, fill: '#ee4b38' });
+    else if (c !== '') g += T(x + cw / 2, 68, String(c), { size: 24, font: 'Lilita One, sans-serif' });
   });
   return svg(`0 0 ${W} 86`, g, label || 'place-value chart', `style="max-width:${Math.min(W * 1.2, 360)}px"`);
 }
@@ -48,7 +48,7 @@ export function abacus(heads, beads, { label = '' } = {}) {
   heads.forEach((h, i) => {
     const x = 12 + cw / 2 + i * cw;
     g += `<path d="M${x} 10 V104" stroke="${INK}" stroke-width="3"/>`;
-    for (let b = 0; b < beads[i]; b++) g += `<ellipse cx="${x}" cy="${96 - b * 9.5}" rx="15" ry="5" fill="${['#ff6b5b', '#4aa8ff', '#3dbb6b', '#f2a516'][i % 4]}" stroke="${INK}" stroke-width="1.2"/>`;
+    for (let b = 0; b < beads[i]; b++) g += `<ellipse cx="${x}" cy="${96 - b * 9.5}" rx="15" ry="5" fill="${['#ee4b38', '#3a97e8', '#2ea35f', '#f09a0a'][i % 4]}" stroke="${INK}" stroke-width="1.2"/>`;
     g += T(x, 134, h, { size: 12 });
   });
   return svg(`0 0 ${W} 142`, g, label || 'abacus', `style="max-width:${Math.min(W * 1.2, 340)}px"`);

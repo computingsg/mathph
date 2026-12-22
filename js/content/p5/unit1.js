@@ -14,27 +14,27 @@ function wholeDecLine(x, a, b, label = '') {
   const L = 30, R = 330, sx = v => L + (v - a) * (R - L) / (b - a);
   const n = Math.floor(x), px = sx(x), pn = sx(n);
   let ticks = '';
-  for (let v = a; v <= b; v++) ticks += `<path d="M${sx(v)} 62 v16" stroke="${A.ink}" stroke-width="3"/><text x="${sx(v)}" y="100" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="16" fill="${A.ink}">${v}</text>`;
+  for (let v = a; v <= b; v++) ticks += `<path d="M${sx(v)} 62 v16" stroke="${A.ink}" stroke-width="3"/><text x="${sx(v)}" y="100" text-anchor="middle" font-family="Andika, sans-serif" font-weight="800" font-size="16" fill="${A.ink}">${v}</text>`;
   for (let v = a; v < b; v += .1) { const t = sx(v); if (Math.abs(v - Math.round(v)) > 1e-6) ticks += `<path d="M${t.toFixed(1)} 66 v8" stroke="${A.ink}" stroke-width="1.5" opacity=".5"/>`; }
   return svg('0 0 360 150', `
     <path d="M${L - 12} 70 H${R + 14}" stroke="${A.ink}" stroke-width="3" stroke-linecap="round"/>${ticks}
-    <path d="M${pn} 48 H${px}" stroke="#ff6b5b" stroke-width="7" stroke-linecap="round"/>
-    <text x="${(pn + px) / 2}" y="40" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="15" fill="#d6453a">decimal part ${label ? '{' + label + '}' : ''}</text>
-    <circle cx="${pn}" cy="70" r="9" fill="#0f9d94" stroke="${A.ink}" stroke-width="3"/>
-    <text x="${pn}" y="128" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="15" fill="#0b7a73">whole part [${label}]</text>
-    <path d="M${px} 56 v26" stroke="#ff6b5b" stroke-width="3"/><circle cx="${px}" cy="70" r="7" fill="#ff6b5b" stroke="${A.ink}" stroke-width="2.5"/>
-    <text x="${px}" y="22" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="18" fill="${A.ink}">${label} = ${x}</text>`,
+    <path d="M${pn} 48 H${px}" stroke="#ee4b38" stroke-width="7" stroke-linecap="round"/>
+    <text x="${(pn + px) / 2}" y="40" text-anchor="middle" font-family="Andika, sans-serif" font-weight="800" font-size="15" fill="#c9261c">decimal part ${label ? '{' + label + '}' : ''}</text>
+    <circle cx="${pn}" cy="70" r="9" fill="#0c8b95" stroke="${A.ink}" stroke-width="3"/>
+    <text x="${pn}" y="128" text-anchor="middle" font-family="Andika, sans-serif" font-weight="800" font-size="15" fill="#0a6b74">whole part [${label}]</text>
+    <path d="M${px} 56 v26" stroke="#ee4b38" stroke-width="3"/><circle cx="${px}" cy="70" r="7" fill="#ee4b38" stroke="${A.ink}" stroke-width="2.5"/>
+    <text x="${px}" y="22" text-anchor="middle" font-family="Lilita One, sans-serif" font-weight="800" font-size="18" fill="${A.ink}">${label} = ${x}</text>`,
   `Number line: ${x} lies between ${n} and ${n + 1}`, 'style="max-width:420px"');
 }
 
 // Six-hole kakanin boxes: `full` complete boxes and `left` loose pieces.
 function kuehBoxes(full, left) {
-  const box = (x, y) => `<g transform="translate(${x} ${y})"><rect width="70" height="48" rx="8" fill="#fff4d1" stroke="${A.ink}" stroke-width="2.5"/>${[0, 1, 2].map(c => [0, 1].map(r => `<circle cx="${14 + c * 21}" cy="${13 + r * 22}" r="8" fill="#3dbb6b" stroke="${A.ink}" stroke-width="2"/><circle cx="${12 + c * 21}" cy="${10 + r * 22}" r="2" fill="#fff" opacity=".8"/>`).join('')).join('')}</g>`;
+  const box = (x, y) => `<g transform="translate(${x} ${y})"><rect width="70" height="48" rx="8" fill="#fff4d1" stroke="${A.ink}" stroke-width="2.5"/>${[0, 1, 2].map(c => [0, 1].map(r => `<circle cx="${14 + c * 21}" cy="${13 + r * 22}" r="8" fill="#2ea35f" stroke="${A.ink}" stroke-width="2"/><circle cx="${12 + c * 21}" cy="${10 + r * 22}" r="2" fill="#fff" opacity=".8"/>`).join('')).join('')}</g>`;
   let g = '';
   for (let i = 0; i < full; i++) g += box(10 + (i % 4) * 80, 10 + Math.floor(i / 4) * 58);
   const rows = Math.ceil(full / 4);
-  for (let j = 0; j < left; j++) g += `<circle cx="${30 + j * 22}" cy="${30 + rows * 58}" r="8" fill="#3dbb6b" stroke="${A.ink}" stroke-width="2"/>`;
-  return svg(`0 0 340 ${48 + rows * 58}`, g + `<text x="${40 + left * 22}" y="${36 + rows * 58}" font-family="Nunito, sans-serif" font-weight="800" font-size="15" fill="#d6453a">${left} left over</text>`,
+  for (let j = 0; j < left; j++) g += `<circle cx="${30 + j * 22}" cy="${30 + rows * 58}" r="8" fill="#2ea35f" stroke="${A.ink}" stroke-width="2"/>`;
+  return svg(`0 0 340 ${48 + rows * 58}`, g + `<text x="${40 + left * 22}" y="${36 + rows * 58}" font-family="Andika, sans-serif" font-weight="800" font-size="15" fill="#c9261c">${left} left over</text>`,
     `${full} full boxes of 6 kakanin and ${left} left over`, 'style="max-width:380px"');
 }
 

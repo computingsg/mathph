@@ -24,7 +24,7 @@ export function bars(rows, { u = 22, braces = [], label = 'bar model', maxw = 44
   });
   braces.forEach(b => {
     const a = x0 + b.from * u, c = x0 + b.to * u, y = b.top ? tops[b.row] - 6 : tops[b.row] + rh + 6, d = b.top ? -6 : 6;
-    g += `<path d="M${a} ${y} V${y + d} H${c} V${y}" fill="none" stroke="#ff6b5b" stroke-width="2"/>` + T((a + c) / 2, y + d + (b.top ? -5 : 16), b.text, { size: 13, fill: '#ff6b5b' });
+    g += `<path d="M${a} ${y} V${y + d} H${c} V${y}" fill="none" stroke="#ee4b38" stroke-width="2"/>` + T((a + c) / 2, y + d + (b.top ? -5 : 16), b.text, { size: 13, fill: '#ee4b38' });
   });
   const W = Math.max(maxX, ...braces.map(b => x0 + b.to * u)) + 14, H = tops[rows.length - 1] + rh + 30;
   return svg(`0 0 ${W.toFixed(0)} ${H}`, g, label, `style="max-width:${Math.min(maxw, W).toFixed(0)}px"`);
@@ -36,7 +36,7 @@ export function queue(n, { hl = [], label = '' } = {}) {
   let g = T(14, 20, 'front', { size: 11, anchor: 'start', fill: '#4a5670' });
   for (let i = 0; i < n; i++) {
     const x = 20 + i * s + s / 2, on = hl.includes(i + 1);
-    g += `<circle cx="${x}" cy="34" r="${s * 0.22}" fill="${on ? '#ff6b5b' : '#ffd27a'}" stroke="${INK}" stroke-width="1.4"/><rect x="${x - s * 0.25}" y="${34 + s * 0.24}" width="${s * 0.5}" height="${s * 0.7}" rx="4" fill="${on ? '#ff6b5b' : '#9fd8ff'}" stroke="${INK}" stroke-width="1.4"/>`;
+    g += `<circle cx="${x}" cy="34" r="${s * 0.22}" fill="${on ? '#ee4b38' : '#ffd27a'}" stroke="${INK}" stroke-width="1.4"/><rect x="${x - s * 0.25}" y="${34 + s * 0.24}" width="${s * 0.5}" height="${s * 0.7}" rx="4" fill="${on ? '#ee4b38' : '#9fd8ff'}" stroke="${INK}" stroke-width="1.4"/>`;
   }
   return svg(`0 0 ${W} ${40 + s}`, g, label || `A queue of ${n} people`, `style="max-width:${Math.min(W, 420)}px"`);
 }

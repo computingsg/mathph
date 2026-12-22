@@ -4,18 +4,18 @@ import { svg, T, INK } from './p5/draw.js';
 import { isFil } from '../i18n.js';
 
 export const w = x => (Array.isArray(x) ? x[isFil ? 1 : 0] : String(x));
-export const C1 = '#0f9d94', C2 = '#c93a2e';
+export const C1 = '#0c8b95', C2 = '#c93a2e';
 const GRID = '#cfd8e6';
 export const MONTHS = [['Jan', 'Ene'], ['Feb', 'Peb'], ['Mar', 'Mar'], ['Apr', 'Abr'], ['May', 'May'], ['Jun', 'Hun'], ['Jul', 'Hul'], ['Aug', 'Ago'], ['Sep', 'Set'], ['Oct', 'Okt'], ['Nov', 'Nob'], ['Dec', 'Dis']];
 const say = s => s.replace(/"/g, '');
 
 // Small pictures for pictographs, each drawn in a 28 × 28 box centred on (0, 0).
 export const ICON = {
-  mango: `<path d="M-10 4 C-12 -8 2 -13 9 -6 C14 2 6 12 -2 11 C-7 11 -10 8 -10 4z" fill="#ffc94a" stroke="${INK}" stroke-width="2"/><path d="M7 -8 q3 -6 8 -4 q-2 6 -8 4z" fill="#3dbb6b" stroke="${INK}" stroke-width="1.5"/>`,
+  mango: `<path d="M-10 4 C-12 -8 2 -13 9 -6 C14 2 6 12 -2 11 C-7 11 -10 8 -10 4z" fill="#ffbf1f" stroke="${INK}" stroke-width="2"/><path d="M7 -8 q3 -6 8 -4 q-2 6 -8 4z" fill="#2ea35f" stroke="${INK}" stroke-width="1.5"/>`,
   banana: `<path d="M-11 -7 C-9 8 5 12 12 3 C4 5 -4 1 -7 -9z" fill="#ffe27a" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`,
   calamansi: `<circle cx="0" cy="2" r="10" fill="#6fcf7c" stroke="${INK}" stroke-width="2"/><path d="M0 -8 q4 -6 9 -4 q-2 6 -9 4z" fill="#2f9e55" stroke="${INK}" stroke-width="1.5"/>`,
   child: `<circle cx="0" cy="0" r="11" fill="#ffd9a8" stroke="${INK}" stroke-width="2"/><path d="M-11 -2 a11 11 0 0 1 22 0 q-11 -6 -22 0z" fill="${INK}"/><circle cx="-4" cy="2" r="1.6" fill="${INK}"/><circle cx="4" cy="2" r="1.6" fill="${INK}"/><path d="M-4 6 q4 3 8 0" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round"/>`,
-  parol: `<path d="${[...Array(10)].map((_, i) => { const r = i % 2 ? 5.5 : 13, a = -Math.PI / 2 + i * Math.PI / 5; return (i ? 'L' : 'M') + (r * Math.cos(a)).toFixed(1) + ' ' + (r * Math.sin(a)).toFixed(1); }).join(' ')}z" fill="#ff6b5b" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><circle r="3" fill="#ffe27a"/>`,
+  parol: `<path d="${[...Array(10)].map((_, i) => { const r = i % 2 ? 5.5 : 13, a = -Math.PI / 2 + i * Math.PI / 5; return (i ? 'L' : 'M') + (r * Math.cos(a)).toFixed(1) + ' ' + (r * Math.sin(a)).toFixed(1); }).join(' ')}z" fill="#ee4b38" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><circle r="3" fill="#ffe27a"/>`,
   book: `<path d="M0 -8 q-6 -4 -12 -1 v16 q6 -3 12 1 q6 -4 12 -1 v-16 q-6 -3 -12 1z" fill="#8fd0ff" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><path d="M0 -8 v16" stroke="${INK}" stroke-width="2"/>`,
   cup: `<path d="M-9 -7 h18 l-3 19 h-12z" fill="#e7d7ff" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><path d="M-9 -7 a9 7 0 0 1 18 0z" fill="#b79cf0" stroke="${INK}" stroke-width="2"/>`,
 };
@@ -81,7 +81,7 @@ export function lines(cats, series, { max, step, ylab = '', label = 'Line graph'
 }
 // slices: [[label, share, text?], …]; shares are parts of `total` (100 for percent, 360 for degrees). Text sits outside the circle.
 export function pie(slices, { total = 100, unit = '%', label = 'Pie graph', maxw = 340 } = {}) {
-  const cols = [C1, '#ffc94a', '#ff6b5b', '#8fd0ff', '#b79cf0'], r = 78, cx = 170, cy = 112;
+  const cols = [C1, '#ffbf1f', '#ee4b38', '#8fd0ff', '#b79cf0'], r = 78, cx = 170, cy = 112;
   let a = -Math.PI / 2, g = '', t = '';
   slices.forEach(([n, v, txt], i) => {
     const b = a + v / total * 2 * Math.PI, m = (a + b) / 2, P = (q, k = r) => `${(cx + k * Math.cos(q)).toFixed(1)} ${(cy + k * Math.sin(q)).toFixed(1)}`;

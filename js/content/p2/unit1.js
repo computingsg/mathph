@@ -9,9 +9,9 @@ export function sticks(n, { label = '' } = {}) {
   for (let p = 0; p < pairs; p++) {
     const x = 12 + p * gw;
     g += `<rect x="${x}" y="10" width="6" height="54" rx="3" fill="#c98b4a" stroke="${INK}" stroke-width="1.4"/><rect x="${x + 11}" y="10" width="6" height="54" rx="3" fill="#c98b4a" stroke="${INK}" stroke-width="1.4"/>`;
-    g += `<path d="M${x - 3} 70 Q${x + 9} 78 ${x + 20} 70" fill="none" stroke="#3dbb6b" stroke-width="2"/>`;
+    g += `<path d="M${x - 3} 70 Q${x + 9} 78 ${x + 20} 70" fill="none" stroke="#2ea35f" stroke-width="2"/>`;
   }
-  if (left) g += `<rect x="${12 + pairs * gw + 5}" y="10" width="6" height="54" rx="3" fill="#ff6b5b" stroke="${INK}" stroke-width="1.4"/>`;
+  if (left) g += `<rect x="${12 + pairs * gw + 5}" y="10" width="6" height="54" rx="3" fill="#ee4b38" stroke="${INK}" stroke-width="1.4"/>`;
   return svg(`0 0 ${W} 82`, g, label || `${n} sticks put into ${pairs} pairs${left ? ' with 1 left over' : ''}`, `style="max-width:${Math.min(W, 420)}px"`);
 }
 // slippers laid out in pairs, left foot and right foot; an odd one left over is shown in coral
@@ -21,19 +21,19 @@ function slippers(n, { label = '' } = {}) {
   let g = '';
   for (let p = 0; p < pairs; p++) {
     const x = 8 + p * gw;
-    g += one(x, -1, '#4aa8ff') + one(x + 22, 1, '#4aa8ff') + `<path d="M${x + 2} 68 Q${x + 21} 78 ${x + 40} 68" fill="none" stroke="#3dbb6b" stroke-width="2"/>`;
+    g += one(x, -1, '#3a97e8') + one(x + 22, 1, '#3a97e8') + `<path d="M${x + 2} 68 Q${x + 21} 78 ${x + 40} 68" fill="none" stroke="#2ea35f" stroke-width="2"/>`;
   }
-  if (left) g += one(8 + pairs * gw + 4, -1, '#ff6b5b');
+  if (left) g += one(8 + pairs * gw + 4, -1, '#ee4b38');
   return svg(`0 0 ${W} 80`, g, label || `${n} slippers put into ${pairs} pairs${left ? ' with 1 left over' : ''}`, `style="max-width:${Math.min(W, 420)}px"`);
 }
 // a cup that is turned over k times: shows start and end positions
 function cupFlip(k, { label = '' } = {}) {
   const cup = (x, up) => up
-    ? `<path d="M${x} 20 h40 l-6 44 h-28 z" fill="#4aa8ff" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`
-    : `<path d="M${x + 6} 20 h28 l6 44 h-40 z" fill="#4aa8ff" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`;
+    ? `<path d="M${x} 20 h40 l-6 44 h-28 z" fill="#3a97e8" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`
+    : `<path d="M${x + 6} 20 h28 l6 44 h-40 z" fill="#3a97e8" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`;
   const g = cup(14, false) + T(34, 84, 'start', { size: 12 }) +
-    `<path d="M66 42 H196 m-8 -6 l8 6 l-8 6" fill="none" stroke="#ff6b5b" stroke-width="2.5" stroke-linecap="round"/>` + T(131, 32, `turned over ${k} times`, { size: 12, fill: '#ff6b5b' }) +
-    `<rect x="208" y="20" width="40" height="44" rx="6" fill="#fff4d1" stroke="${INK}" stroke-width="2" stroke-dasharray="5 4"/>` + T(228, 50, '?', { size: 22, font: 'Baloo 2, sans-serif' }) + T(228, 84, 'end', { size: 12 });
+    `<path d="M66 42 H196 m-8 -6 l8 6 l-8 6" fill="none" stroke="#ee4b38" stroke-width="2.5" stroke-linecap="round"/>` + T(131, 32, `turned over ${k} times`, { size: 12, fill: '#ee4b38' }) +
+    `<rect x="208" y="20" width="40" height="44" rx="6" fill="#fff4d1" stroke="${INK}" stroke-width="2" stroke-dasharray="5 4"/>` + T(228, 50, '?', { size: 22, font: 'Lilita One, sans-serif' }) + T(228, 84, 'end', { size: 12 });
   return svg('0 0 262 92', g, label || `A cup that starts upside down and is turned over ${k} times`, 'style="max-width:300px"');
 }
 

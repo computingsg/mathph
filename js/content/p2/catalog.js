@@ -2,23 +2,23 @@
 // all questions, stories and art in this site are original and set in the Philippines.
 // Topic ids carry a "p2" prefix so they never clash with other levels (progress is stored by id).
 export const PARTS = [
-  { id: 'A', title: 'Math Abilities', blurb: 'Build your number sense, sense of size, symbol sense, calculation power, shape sense, logical thinking and modeling skills.', color: '#0f9d94' },
-  { id: 'B', title: 'Math Methods', blurb: 'Learn two powerful methods: draw a diagram and work backwards.', color: '#ff6b5b' },
+  { id: 'A', title: 'Math Abilities', blurb: 'Build your number sense, sense of size, symbol sense, calculation power, shape sense, logical thinking and modeling skills.', color: '#0b4fae' },
+  { id: 'B', title: 'Math Methods', blurb: 'Learn two powerful methods: draw a diagram and work backwards.', color: '#c9261c' },
 ];
 export const UNITS = [
-  { id: 1, part: 'A', title: 'Number Sense', icon: 'number', color: '#0f9d94',
+  { id: 1, part: 'A', title: 'Number Sense', icon: 'number', color: '#0b4fae',
     topics: [{ id: 'p2t01', n: 1, title: 'Odd and Even Numbers' }] },
-  { id: 2, part: 'A', title: 'Sense of Size', icon: 'bar', color: '#4aa8ff',
+  { id: 2, part: 'A', title: 'Sense of Size', icon: 'bar', color: '#0a7285',
     topics: [
       { id: 'p2t02', n: 2, title: 'Units of Length' },
       { id: 'p2t03', n: 3, title: 'Units of Mass' },
     ] },
-  { id: 3, part: 'A', title: 'Symbol Sense', icon: 'logic', color: '#7b61ff',
+  { id: 3, part: 'A', title: 'Symbol Sense', icon: 'logic', color: '#b81e6e',
     topics: [
       { id: 'p2t04', n: 4, title: 'What × and ÷ Mean' },
       { id: 'p2t05', n: 5, title: 'Parentheses Go First' },
     ] },
-  { id: 4, part: 'A', title: 'Calculation Power', icon: 'calc', color: '#ff6b5b',
+  { id: 4, part: 'A', title: 'Calculation Power', icon: 'calc', color: '#c9261c',
     topics: [
       { id: 'p2t06', n: 6, title: 'Split and Make Tens' },
       { id: 'p2t07', n: 7, title: 'How Multiplication Works' },
@@ -26,14 +26,14 @@ export const UNITS = [
       { id: 'p2S1', n: 'Story', title: 'Math Story: The Magic Square Lantern', feature: true },
       { id: 'p2L1', n: 'Life', title: 'Math in Life: Did Uncle Really Earn ₱15?', feature: true },
     ] },
-  { id: 5, part: 'A', title: 'Shape Sense', icon: 'geometry', color: '#f2a516',
+  { id: 5, part: 'A', title: 'Shape Sense', icon: 'geometry', color: '#ffbf1f',
     topics: [
       { id: 'p2t09', n: 9, title: 'Perimeter and Area on a Grid' },
       { id: 'p2t10', n: 10, title: 'Adding and Taking Away Cubes' },
       { id: 'p2t11', n: 11, title: 'Moving Cubes' },
       { id: 'p2L2', n: 'Life', title: 'Math in Life: A Big Ring Through a Small Hole', feature: true },
     ] },
-  { id: 6, part: 'A', title: 'Logical Thinking', icon: 'logic', color: '#7b61ff',
+  { id: 6, part: 'A', title: 'Logical Thinking', icon: 'logic', color: '#b81e6e',
     topics: [
       { id: 'p2t12', n: 12, title: 'Missing Digits in Multiplication' },
       { id: 'p2t13', n: 13, title: 'Missing Digits in Division' },
@@ -43,14 +43,14 @@ export const UNITS = [
       { id: 'p2L3', n: 'Life', title: 'Math in Life: Footprint Detectives', feature: true },
       { id: 'p2L4', n: 'Life', title: 'Math in Life: The Hundred Birds Rhyme', feature: true },
     ] },
-  { id: 7, part: 'A', title: 'Math Modeling', icon: 'model', color: '#3dbb6b',
+  { id: 7, part: 'A', title: 'Math Modeling', icon: 'model', color: '#0a7a48',
     topics: [
       { id: 'p2t17', n: 17, title: 'Planting Trees in a Row' },
       { id: 'p2t18', n: 18, title: 'Climbing Stairs' },
       { id: 'p2t19', n: 19, title: 'Cutting Logs' },
       { id: 'p2S2', n: 'Story', title: 'Math Story: Counting Oranges in 3s, 5s and 7s', feature: true },
     ] },
-  { id: 8, part: 'B', title: 'Draw a Diagram', icon: 'bar', color: '#0f9d94',
+  { id: 8, part: 'B', title: 'Draw a Diagram', icon: 'bar', color: '#0b4fae',
     topics: [
       { id: 'p2t20', n: 20, title: 'Queue Problems' },
       { id: 'p2t21', n: 21, title: 'Sum and Times' },
@@ -58,15 +58,15 @@ export const UNITS = [
       { id: 'p2S3', n: 'Story', title: 'Math Story: Crossing Every Bridge Once', feature: true },
       { id: 'p2L5', n: 'Life', title: 'Math in Life: How Many Times Can You Fold Paper?', feature: true },
     ] },
-  { id: 9, part: 'B', title: 'Work Backwards', icon: 'back', color: '#4aa8ff',
+  { id: 9, part: 'B', title: 'Work Backwards', icon: 'back', color: '#0a7285',
     topics: [
       { id: 'p2t23', n: 23, title: 'Half and Half Again' },
       { id: 'p2t24', n: 24, title: 'Fixing Mistakes in + and −' },
     ] },
-  { id: 10, part: 'B', title: 'Data and Chance', icon: 'data', color: '#4aa8ff',
+  { id: 10, part: 'B', title: 'Data and Chance', icon: 'data', color: '#0a7285',
     topics: [
       { id: 'p2D1', n: 'Life', title: 'Math in Life: One Parol Means Five', feature: true },
     ] },
-  { id: 11, part: 'B', title: 'Challenge Zone', icon: 'star', color: '#3dbb6b',
+  { id: 11, part: 'B', title: 'Challenge Zone', icon: 'star', color: '#0a7a48',
     topics: [{ id: 'p2CZ', n: '★', title: 'Mixed Challenge Problems', feature: true }] },
 ];

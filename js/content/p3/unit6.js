@@ -2,7 +2,7 @@
 // Topics: meeting problems; catching up; overlapping lengths; Math in Life: the counting-off game.
 import { svg, T, INK } from './draw.js';
 
-const CORAL = '#ff6b5b', BLUE = '#4aa8ff', GREEN = '#3dbb6b';
+const CORAL = '#ee4b38', BLUE = '#3a97e8', GREEN = '#2ea35f';
 
 // A straight path with walkers. ends: [leftText, rightText]; walkers: [{ at: 0..1, dir: 1 | -1, text, color }];
 // spans: [{ from, to, text, row }] braces under the path (fractions of the path length).

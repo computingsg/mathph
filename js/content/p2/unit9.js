@@ -6,12 +6,12 @@ import { svg, T, INK } from './draw.js';
 export function flow(ops, result, { label = '', start = '?' } = {}) {
   const bw = 54, aw = 74, h = 34, W = (ops.length + 1) * bw + ops.length * aw + 16;
   let g = '', x = 8;
-  const box = (x, t, hl) => `<rect x="${x}" y="18" width="${bw}" height="${h}" rx="8" fill="${hl ? '#fff4d1' : '#fff'}" stroke="${INK}" stroke-width="2"/>` + T(x + bw / 2, 40, t, { size: 16, fill: hl ? '#ff6b5b' : INK, font: 'Baloo 2, sans-serif' });
+  const box = (x, t, hl) => `<rect x="${x}" y="18" width="${bw}" height="${h}" rx="8" fill="${hl ? '#fff4d1' : '#fff'}" stroke="${INK}" stroke-width="2"/>` + T(x + bw / 2, 40, t, { size: 16, fill: hl ? '#ee4b38' : INK, font: 'Lilita One, sans-serif' });
   g += box(x, start, true);
   ops.forEach(([f, b], i) => {
     const a = x + bw, c = a + aw;
-    g += `<path d="M${a + 4} 28 H${c - 6} m-7 -5 l7 5 l-7 5" fill="none" stroke="#3dbb6b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>` + T((a + c) / 2, 14, f, { size: 13, fill: '#1a9e5a' });
-    g += `<path d="M${c - 4} 44 H${a + 6} m7 -5 l-7 5 l7 5" fill="none" stroke="#ff6b5b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>` + T((a + c) / 2, 68, b, { size: 13, fill: '#ff6b5b' });
+    g += `<path d="M${a + 4} 28 H${c - 6} m-7 -5 l7 5 l-7 5" fill="none" stroke="#2ea35f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>` + T((a + c) / 2, 14, f, { size: 13, fill: '#1a9e5a' });
+    g += `<path d="M${c - 4} 44 H${a + 6} m7 -5 l-7 5 l7 5" fill="none" stroke="#ee4b38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>` + T((a + c) / 2, 68, b, { size: 13, fill: '#ee4b38' });
     x = c; g += box(x, i === ops.length - 1 ? String(result) : '', false);
   });
   return svg(`0 0 ${W} 78`, g, label || 'A flow chart from the start number to the result, with the undo steps underneath', `style="max-width:${Math.min(W, 470)}px"`);
@@ -75,7 +75,7 @@ const t24 = {
   img: { src: 'img/p2/t24-banner.webp', alt: 'Two learners at the front desk work in their exercise books with pencils and an eraser, while two classmates write at the desks behind them.' },
   explore: {
     setup: 'Tala adds two numbers and gets <b>100</b>. When she checks her work, she sees that she copied <b>36</b> wrongly as <b>63</b>. She tells Sir Reyes and sets out to fix it. What is the correct answer?',
-    art: () => svg('0 0 340 220', `<rect x="20" y="14" width="300" height="192" rx="10" fill="#fff" stroke="${INK}" stroke-width="2.5"/>${[54, 94, 134, 174].map(y => `<line x1="34" y1="${y}" x2="306" y2="${y}" stroke="#cfe3ff" stroke-width="2"/>`).join('')}<line x1="60" y1="14" x2="60" y2="206" stroke="#ffb3a8" stroke-width="2"/>` + T(150, 84, '63 + ? = 100', { size: 26 }) + `<line x1="76" y1="88" x2="108" y2="62" stroke="#ff6b5b" stroke-width="4" stroke-linecap="round"/>` + T(92, 120, '36', { size: 22, fill: '#1a9e5a' }), 'An exercise book page: 63 + ? = 100, with 63 crossed out in red and the correct number 36 written underneath'),
+    art: () => svg('0 0 340 220', `<rect x="20" y="14" width="300" height="192" rx="10" fill="#fff" stroke="${INK}" stroke-width="2.5"/>${[54, 94, 134, 174].map(y => `<line x1="34" y1="${y}" x2="306" y2="${y}" stroke="#cfe3ff" stroke-width="2"/>`).join('')}<line x1="60" y1="14" x2="60" y2="206" stroke="#ffb3a8" stroke-width="2"/>` + T(150, 84, '63 + ? = 100', { size: 26 }) + `<line x1="76" y1="88" x2="108" y2="62" stroke="#ee4b38" stroke-width="4" stroke-linecap="round"/>` + T(92, 120, '36', { size: 22, fill: '#1a9e5a' }), 'An exercise book page: 63 + ? = 100, with 63 crossed out in red and the correct number 36 written underneath'),
     steps: [
       { who: 'chloe', mood: 'think', text: 'Oh no! Do I need to find the other number first?' },
       { who: 'leo', mood: 'teach', text: 'You could: 100 − 63 = 37 is the other number, and 37 + 36 = <b>73</b>.' },

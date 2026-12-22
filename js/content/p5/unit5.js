@@ -7,10 +7,10 @@ export function graph(series, { xmax, ymax, xstep, ystep, xlab = 'Time (min)', y
   const L = 58, B = 40, R = 16, Tp = 18, W = w, H = h;
   const X = t => L + t / xmax * (W - L - R), Y = d => H - B - d / ymax * (H - B - Tp);
   let g = '';
-  for (let t = 0; t <= xmax + 1e-9; t += xstep) g += `<line x1="${X(t)}" y1="${Y(0)}" x2="${X(t)}" y2="${Y(ymax)}" stroke="#e3e9f2" stroke-width="1"/>` + T(X(t), H - B + 16, +t.toFixed(2), { size: 11, weight: 700, fill: '#56627a' });
-  for (let d = 0; d <= ymax + 1e-9; d += ystep) g += `<line x1="${X(0)}" y1="${Y(d)}" x2="${X(xmax)}" y2="${Y(d)}" stroke="#e3e9f2" stroke-width="1"/>` + T(L - 6, Y(d) + 4, +d.toFixed(2), { size: 11, weight: 700, fill: '#56627a', anchor: 'end' });
+  for (let t = 0; t <= xmax + 1e-9; t += xstep) g += `<line x1="${X(t)}" y1="${Y(0)}" x2="${X(t)}" y2="${Y(ymax)}" stroke="#e3e9f2" stroke-width="1"/>` + T(X(t), H - B + 16, +t.toFixed(2), { size: 11, weight: 700, fill: '#4a5478' });
+  for (let d = 0; d <= ymax + 1e-9; d += ystep) g += `<line x1="${X(0)}" y1="${Y(d)}" x2="${X(xmax)}" y2="${Y(d)}" stroke="#e3e9f2" stroke-width="1"/>` + T(L - 6, Y(d) + 4, +d.toFixed(2), { size: 11, weight: 700, fill: '#4a5478', anchor: 'end' });
   g += `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(xmax)}" y2="${Y(0)}" stroke="${INK}" stroke-width="2.5"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(ymax)}" stroke="${INK}" stroke-width="2.5"/>`;
-  g += T((L + W - R) / 2, H - 6, xlab, { size: 12 }) + `<text x="14" y="${(Tp + H - B) / 2}" transform="rotate(-90 14 ${(Tp + H - B) / 2})" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="12" fill="${INK}">${ylab}</text>`;
+  g += T((L + W - R) / 2, H - 6, xlab, { size: 12 }) + `<text x="14" y="${(Tp + H - B) / 2}" transform="rotate(-90 14 ${(Tp + H - B) / 2})" text-anchor="middle" font-family="Andika, sans-serif" font-weight="800" font-size="12" fill="${INK}">${ylab}</text>`;
   series.forEach((s, i) => {
     g += `<polyline points="${s.pts.map(([t, d]) => `${X(t).toFixed(1)},${Y(d).toFixed(1)}`).join(' ')}" fill="none" stroke="${s.color}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>`;
     if (s.label) { const [t, d] = s.pts[s.lp ?? 1]; g += T(X(t) + (s.dx ?? 8), Y(d) + (s.dy ?? -8), s.label, { size: 12, fill: s.color, anchor: 'start' }); }
@@ -22,8 +22,8 @@ export function graph(series, { xmax, ymax, xstep, ystep, xlab = 'Time (min)', y
 function track(a, b, la, lb) {
   return svg('0 0 320 170', `<rect x="20" y="20" width="280" height="130" rx="65" fill="#ff8a7a" stroke="${INK}" stroke-width="3"/><rect x="52" y="48" width="216" height="74" rx="37" fill="#8edb9f" stroke="${INK}" stroke-width="3"/>
     <line x1="160" y1="20" x2="160" y2="48" stroke="#fff" stroke-width="4"/>${T(160, 92, '400 m track', { size: 14 })}
-    <circle cx="${a[0]}" cy="${a[1]}" r="9" fill="#0f9d94" stroke="${INK}" stroke-width="2"/><circle cx="${b[0]}" cy="${b[1]}" r="9" fill="#7b61ff" stroke="${INK}" stroke-width="2"/>
-    ${T(a[0], a[1] - 14, la, { size: 12, fill: '#0b7a73' })}${T(b[0], b[1] + 24, lb, { size: 12, fill: '#5b45d6' })}`, 'Running track with two runners', 'style="max-width:320px"');
+    <circle cx="${a[0]}" cy="${a[1]}" r="9" fill="#0c8b95" stroke="${INK}" stroke-width="2"/><circle cx="${b[0]}" cy="${b[1]}" r="9" fill="#7a4fd0" stroke="${INK}" stroke-width="2"/>
+    ${T(a[0], a[1] - 14, la, { size: 12, fill: '#0a6b74' })}${T(b[0], b[1] + 24, lb, { size: 12, fill: '#5b45d6' })}`, 'Running track with two runners', 'style="max-width:320px"');
 }
 
 const HAFIZ = [[0, 0], [12, 2400], [18, 2400], [34, 0]];
@@ -32,7 +32,7 @@ const BUS = [[0, 0], [10, 8], [15, 8], [30, 14]];
 const WM = [[0, 0], [20, 1200]], SIS = [[8, 0], [12, 720], [14.67, 1200]];
 const COUS = [[0, 1500], [10, 0], [14, 600]];
 const RAVI = [[0, 0], [30, 4500]], DAD = [[10, 0], [20, 4500]];
-const hGraph = () => graph([{ pts: HAFIZ, color: '#0f9d94', label: 'Jun-jun', lp: 1 }], { xmax: 36, ymax: 2800, xstep: 6, ystep: 400, label: 'Graph of Jun-jun\'s distance from home' });
+const hGraph = () => graph([{ pts: HAFIZ, color: '#0c8b95', label: 'Jun-jun', lp: 1 }], { xmax: 36, ymax: 2800, xstep: 6, ystep: 400, label: 'Graph of Jun-jun\'s distance from home' });
 
 /* ===================== Topic 15: Reading Journey Graphs ===================== */
 const t15 = {
@@ -69,7 +69,7 @@ const t15 = {
       hint: 'Speed = distance ÷ time. Read the distance and the time for each part.',
       solution: ['There: 2400 m in 12 min → 2400 ÷ 12 = <b>200 m/min</b>.', 'Back: 2400 m in 34 − 18 = 16 min → <b>150 m/min</b>.'] },
     { id: 'c', level: 1, type: 'mcq', prompt: 'A bus goes from the bus terminal to the town center. Its journey graph is shown. During which part was the bus <b>fastest</b>?',
-      art: graph([{ pts: BUS, color: '#7b61ff', label: 'Bus', lp: 3, dx: -40 }], { xmax: 30, ymax: 16, xstep: 5, ystep: 2, ylab: 'Distance (km)', label: 'Graph of the bus journey' }),
+      art: graph([{ pts: BUS, color: '#7a4fd0', label: 'Bus', lp: 3, dx: -40 }], { xmax: 30, ymax: 16, xstep: 5, ystep: 2, ylab: 'Distance (km)', label: 'Graph of the bus journey' }),
       options: ['0 to 10 min', '10 to 15 min', '15 to 30 min'], answer: 0,
       hint: 'Find the steepest part, or work out each speed in km per minute.',
       solution: ['0 to 10 min: 8 km in 10 min = 0.8 km/min (steepest).', '10 to 15 min: flat, so the bus stopped.', '15 to 30 min: 6 km in 15 min = 0.4 km/min.', 'Fastest: <b>0 to 10 min</b>.'] },
@@ -78,22 +78,22 @@ const t15 = {
       hint: 'Average speed = total distance ÷ total time (including the stop). 30 minutes is half an hour.',
       solution: ['Total distance: 14 km. Total time: 30 min = ½ h.', '14 ÷ ½ = <b>28 km/h</b>.'] },
     { id: 'e', level: 2, type: 'blanks', prompt: 'Migo walks from school towards the MRT station at 60 m/min. His sister leaves school <b>8 minutes later</b> on her bicycle at 180 m/min along the same path. The graph shows both journeys. When and where does she catch up with him?',
-      art: graph([{ pts: WM, color: '#0f9d94', label: 'Migo', lp: 1, dx: -70, dy: -10 }, { pts: SIS, color: '#ff6b5b', label: 'Sister', lp: 2, dx: -50, dy: -8 }], { xmax: 20, ymax: 1200, xstep: 4, ystep: 200, marks: [[12, 720, '']], label: 'Graph of Migo and his sister' }),
+      art: graph([{ pts: WM, color: '#0c8b95', label: 'Migo', lp: 1, dx: -70, dy: -10 }, { pts: SIS, color: '#ee4b38', label: 'Sister', lp: 2, dx: -50, dy: -8 }], { xmax: 20, ymax: 1200, xstep: 4, ystep: 200, marks: [[12, 720, '']], label: 'Graph of Migo and his sister' }),
       template: 'After {0} minutes (from when Migo left), {1} m from school', blanks: [{ answer: 12, label: 'time' }, { answer: 720, label: 'distance' }],
       hint: 'When she starts, Migo is already 8 × 60 m ahead. She gains 180 − 60 m every minute.',
       solution: ['At 8 min Migo is 480 m ahead.', 'She gains 120 m per minute: 480 ÷ 120 = 4 min.', 'She catches him at 8 + 4 = <b>12 minutes</b>, at 12 × 60 = <b>720 m</b> from school (where the lines cross).'] },
     { id: 'f', level: 2, type: 'blanks', prompt: 'Two cousins live <b>1500 m</b> apart and walk towards each other along the same road, then carry on walking. The graph shows the <b>distance between them</b>. When do they meet, and what is their total speed?',
-      art: graph([{ pts: COUS, color: '#7b61ff' }], { xmax: 14, ymax: 1600, xstep: 2, ystep: 200, ylab: 'Distance apart (m)', label: 'Graph of the distance between the cousins' }),
+      art: graph([{ pts: COUS, color: '#7a4fd0' }], { xmax: 14, ymax: 1600, xstep: 2, ystep: 200, ylab: 'Distance apart (m)', label: 'Graph of the distance between the cousins' }),
       template: 'They meet after {0} minutes. Total speed: {1} m/min', blanks: [{ answer: 10, label: 'meeting time' }, { answer: 150, label: 'total speed' }],
       hint: 'They meet when the distance between them is 0. Each minute they close the gap by both speeds added together.',
       solution: ['The distance reaches 0 at <b>10 minutes</b>: that is when they meet.', '1500 m closed in 10 min: 1500 ÷ 10 = <b>150 m/min</b> together.', '(After that the gap grows again at the same rate: 600 m after 4 more minutes.)'] },
     { id: 'g', level: 2, type: 'blanks', prompt: 'Tarsi walks to Rizal Park, rests, then walks home. The graph shows his distance from home. At which two times was he exactly <b>800 m</b> from home?',
-      art: graph([{ pts: LEO, color: '#f2a516', label: 'Tarsi', lp: 1 }], { xmax: 40, ymax: 1800, xstep: 5, ystep: 200, label: 'Graph of Tarsi\'s walk' }),
+      art: graph([{ pts: LEO, color: '#f09a0a', label: 'Tarsi', lp: 1 }], { xmax: 40, ymax: 1800, xstep: 5, ystep: 200, label: 'Graph of Tarsi\'s walk' }),
       template: 'At {0} minutes and at {1} minutes', blanks: [{ answer: 10, label: 'first time' }, { answer: 35, label: 'second time' }],
       hint: 'On the way out he walks 1600 m in 20 min. On the way back he walks 1600 m in 10 min. 800 m is half of 1600 m.',
       solution: ['Going: 800 m is halfway, so halfway through 0–20 min: <b>10 minutes</b>.', 'Returning (30 to 40 min): he is halfway home at <b>35 minutes</b>.'] },
     { id: 'h', level: 3, type: 'blanks', prompt: 'Carlo cycles from home to The Mind Museum, <b>4500 m</b> away, at 150 m/min. <b>10 minutes</b> later his dad drives the same route at 450 m/min. When and where does Dad catch up?',
-      art: graph([{ pts: RAVI, color: '#0f9d94', label: 'Carlo', lp: 1, dx: -50, dy: -10 }, { pts: DAD, color: '#ff6b5b', label: 'Dad', lp: 1, dx: 6, dy: 12 }], { xmax: 30, ymax: 4500, xstep: 5, ystep: 500, label: 'Graph of Carlo and his dad' }),
+      art: graph([{ pts: RAVI, color: '#0c8b95', label: 'Carlo', lp: 1, dx: -50, dy: -10 }, { pts: DAD, color: '#ee4b38', label: 'Dad', lp: 1, dx: 6, dy: 12 }], { xmax: 30, ymax: 4500, xstep: 5, ystep: 500, label: 'Graph of Carlo and his dad' }),
       template: '{0} minutes after Carlo leaves, {1} m from home', blanks: [{ answer: 15, label: 'time' }, { answer: 2250, label: 'distance' }],
       hint: 'When Dad starts, Carlo is 10 × 150 m ahead. Dad gains 450 − 150 m per minute.',
       solution: ['Head start: 10 × 150 = 1500 m.', 'Dad gains 300 m/min: 1500 ÷ 300 = 5 min.', 'Catch-up at 10 + 5 = <b>15 minutes</b>, at 15 × 150 = <b>2250 m</b> from home.'] },

@@ -44,7 +44,7 @@ const t19 = {
     setup: 'Migo\'s calculator shows "Error" when he tries to compare<br><b>A</b> = 123 456 789 × 987 654 322 and <b>B</b> = 123 456 790 × 987 654 321.<br>Which is bigger, and by how much?',
     art: () => svg('0 0 340 200', `<rect x="8" y="8" width="324" height="184" rx="16" fill="#fff8e6" stroke="${INK}" stroke-width="2.5"/>`
       + T(170, 52, 'A = 123 456 789 × 987 654 322', { size: 15 }) + T(170, 84, 'B = 123 456 790 × 987 654 321', { size: 15 })
-      + T(170, 124, 'a × b + a', { size: 18, fill: '#2f6fd6', weight: 700 }) + T(170, 160, 'a × b + b', { size: 18, fill: '#d6453a', weight: 700 }),
+      + T(170, 124, 'a × b + a', { size: 18, fill: '#2f6fd6', weight: 700 }) + T(170, 160, 'a × b + b', { size: 18, fill: '#c9261c', weight: 700 }),
       'Two long products A and B, rewritten as a times b plus a, and a times b plus b', 'style="max-width:340px"'),
     steps: [
       { who: 'weiming', mood: 'think', text: 'The numbers are too long for my calculator. And they look almost the same!' },

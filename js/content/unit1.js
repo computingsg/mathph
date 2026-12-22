@@ -32,12 +32,12 @@ const t01 = {
   art: () => svg('0 0 360 210', `
     <rect width="360" height="210" rx="20" fill="#fff0f5"/>
     ${A.bottle(24, 50, { label: '1 L' })}
-    <text x="100" y="40" font-family="Baloo 2, sans-serif" font-weight="800" font-size="17" fill="${A.ink}">4 friends</text>
+    <text x="100" y="40" font-family="Lilita One, sans-serif" font-weight="800" font-size="17" fill="${A.ink}">4 friends</text>
     ${[0, 1, 2, 3].map(i => A.cup(98 + i * 50, 52, .5)).join('')}
-    <text x="100" y="135" font-family="Nunito, sans-serif" font-weight="800" font-size="15" fill="#0f7a73">0.25 L each ✓ stops</text>
-    <text x="100" y="158" font-family="Baloo 2, sans-serif" font-weight="800" font-size="17" fill="${A.ink}">3 friends</text>
+    <text x="100" y="135" font-family="Andika, sans-serif" font-weight="800" font-size="15" fill="#0a6b74">0.25 L each ✓ stops</text>
+    <text x="100" y="158" font-family="Lilita One, sans-serif" font-weight="800" font-size="17" fill="${A.ink}">3 friends</text>
     ${[0, 1, 2].map(i => A.cup(98 + i * 50, 165, .66, { h: 34, w: 34 })).join('')}
-    <text x="262" y="190" font-family="Nunito, sans-serif" font-weight="800" font-size="15" fill="#d6453a">0.333… L ∞</text>`, 'A 1-liter bottle of sago\'t gulaman shared among 4 cups and among 3 cups'),
+    <text x="262" y="190" font-family="Andika, sans-serif" font-weight="800" font-size="15" fill="#c9261c">0.333… L ∞</text>`, 'A 1-liter bottle of sago\'t gulaman shared among 4 cups and among 3 cups'),
   explore: {
     setup: 'Aling Nena makes <b>1 liter</b> of pink sago\'t gulaman (a sweet drink with jelly and pearls) and shares it equally among her children.',
     img: { src: 'img/p4/t01-explore.webp', alt: 'Amina and Migo at a dining table looking at a big bottle of pink sago\'t gulaman and some empty glasses' },
@@ -112,8 +112,8 @@ const t02 = {
     setup: 'In a class game, each learner draws a number card. <b>The bigger number wins!</b> Tala draws [[r:0.(3)]] and Kidlat draws 0.33.',
     img: { src: 'img/p4/t02-explore.webp', alt: 'Tala and Kidlat each holding up a card in a classroom game' },
     art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff6e4"/>
-      <g transform="translate(40 20) rotate(-6)"><rect width="110" height="70" rx="12" fill="#fff" stroke="${A.ink}" stroke-width="3"/><text x="55" y="48" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="30" fill="#ff6b5b">0.3̇</text></g>
-      <g transform="translate(190 20) rotate(5)"><rect width="110" height="70" rx="12" fill="#fff" stroke="${A.ink}" stroke-width="3"/><text x="55" y="48" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="30" fill="#0f9d94">0.33</text></g>
+      <g transform="translate(40 20) rotate(-6)"><rect width="110" height="70" rx="12" fill="#fff" stroke="${A.ink}" stroke-width="3"/><text x="55" y="48" text-anchor="middle" font-family="Lilita One, sans-serif" font-weight="800" font-size="30" fill="#ee4b38">0.3̇</text></g>
+      <g transform="translate(190 20) rotate(5)"><rect width="110" height="70" rx="12" fill="#fff" stroke="${A.ink}" stroke-width="3"/><text x="55" y="48" text-anchor="middle" font-family="Lilita One, sans-serif" font-weight="800" font-size="30" fill="#0c8b95">0.33</text></g>
       ${kid('chloe', { x: 95, y: 150, s: .85, pose: 'think', mood: 'think' })}${kid('arjun', { x: 245, y: 150, s: .85, pose: 'wave' })}`, 'Tala and Kidlat holding number cards'),
     steps: [
       { who: 'chloe', mood: 'think', text: 'They look almost the same… Who wins?' },
@@ -172,7 +172,7 @@ const t02 = {
 /* ===================== Topic 3 ===================== */
 const prataArt = () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#fff4dd"/>
   ${A.prata(95, 105, 4, 0)}${A.prata(240, 105, 4, 1)}
-  <text x="168" y="200" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="20" fill="${A.ink}">7 quarters = 1¾ bibingka</text>
+  <text x="168" y="200" text-anchor="middle" font-family="Lilita One, sans-serif" font-weight="800" font-size="20" fill="${A.ink}">7 quarters = 1¾ bibingka</text>
   ${A.kopi(300, 20, .7)}`, 'Two bibingka cut into quarters, with 7 pieces left');
 const t03 = {
   id: 't03',
@@ -185,7 +185,7 @@ const t03 = {
     setup: 'In the Christmas season, Mang Ramon at the bibingka stall cuts every bibingka into <b>4 equal pieces</b>. Each piece is [[f:1/4]] of a bibingka.',
     img: { src: 'img/p4/t03-explore.webp', alt: 'Amina and Migo at a bibingka stall table with round bibingka cut into quarters' },
     svgArt: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff4dd"/>
-      <rect x="0" y="0" width="340" height="60" rx="20" fill="#ffd8a8"/><path d="M0 40 h340" stroke="#ff6b5b" stroke-width="10" stroke-dasharray="26 14"/>
+      <rect x="0" y="0" width="340" height="60" rx="20" fill="#ffd8a8"/><path d="M0 40 h340" stroke="#ee4b38" stroke-width="10" stroke-dasharray="26 14"/>
       ${kid('aisyah', { x: 85, y: 110, s: .9, pose: 'wave' })}${kid('weiming', { x: 255, y: 110, s: .9, pose: 'cheer' })}
       ${A.table(30, 210, 280)}${A.prata(100, 198, 4, 1, 34)}${A.prata(240, 198, 4, 0, 34)}`, 'Amina and Migo at the bibingka stall'),
     steps: [
@@ -218,7 +218,7 @@ const t03 = {
       hint: '3 wholes = how many fifths?',
       solution: ['3 wholes = 15 fifths', '15 fifths + 2 fifths = 17 fifths', '[[m:3 2/5]] = [[f:17/5]]'] },
     { id: 'd', level: 2, type: 'blanks', prompt: 'Each circle is <b>1 whole</b>. Write the shaded part as an improper fraction <b>and</b> as a mixed number.',
-      art: A.fractionCircles(6, 17, 3, { color: '#4aa8ff', label: '17 sixths shaded' }),
+      art: A.fractionCircles(6, 17, 3, { color: '#3a97e8', label: '17 sixths shaded' }),
       template: '{f:0,1} = {m:2,3,4}', blanks: [{ answer: 17 }, { answer: 6 }, { answer: 2 }, { answer: 5 }, { answer: 6 }],
       hint: 'Each circle has 6 equal parts. Count all the shaded parts.',
       solution: ['Each circle is cut into 6 parts, so each part is [[f:1/6]].', 'Shaded parts: 6 + 6 + 5 = 17, so the shaded part is [[f:17/6]].', '17 ÷ 6 = 2 remainder 5, so [[f:17/6]] = [[m:2 5/6]].'] },
@@ -249,9 +249,9 @@ const t03 = {
 /* ===================== Topic 4 ===================== */
 const toastArt = () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#eafaf0"/>
   ${A.kayaToast(30, 120, 1)}${A.kopi(140, 80, .9)}${A.eggs(70, 170, 1)}
-  <text x="70" y="40" font-family="Baloo 2, sans-serif" font-weight="800" font-size="22" fill="${A.ink}">1 pandesal = ₱4</text>
+  <text x="70" y="40" font-family="Lilita One, sans-serif" font-weight="800" font-size="22" fill="${A.ink}">1 pandesal = ₱4</text>
   ${A.mysteryBox(230, 70, 'n', 1.05)}
-  <text x="272" y="185" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="20" fill="#7b61ff">cost = 4n</text>`, 'One pandesal costs 4 pesos; a mystery box labeled n');
+  <text x="272" y="185" text-anchor="middle" font-family="Lilita One, sans-serif" font-weight="800" font-size="20" fill="#7a4fd0">cost = 4n</text>`, 'One pandesal costs 4 pesos; a mystery box labeled n');
 const t04 = {
   id: 't04',
   title: 'Using Letters to Stand for Numbers',
@@ -264,8 +264,8 @@ const t04 = {
     img: { src: 'img/p4/t04-explore.webp', alt: 'Tala at the panaderya counter thinking, with trays of pandesal in front of her' },
     art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#eafaf0"/>
       <rect x="40" y="18" width="260" height="56" rx="12" fill="#fff" stroke="${A.ink}" stroke-width="3"/>
-      <text x="170" y="44" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="18" fill="#0f9d94">PANADERYA</text>
-      <text x="170" y="64" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="14" fill="${A.ink}">Pandesal ........ ₱4 each</text>
+      <text x="170" y="44" text-anchor="middle" font-family="Lilita One, sans-serif" font-weight="800" font-size="18" fill="#0c8b95">PANADERYA</text>
+      <text x="170" y="64" text-anchor="middle" font-family="Andika, sans-serif" font-weight="800" font-size="14" fill="${A.ink}">Pandesal ........ ₱4 each</text>
       ${kid('chloe', { x: 80, y: 120, s: .85, pose: 'think', mood: 'think' })}
       ${leo({ x: 250, y: 130, s: .72, pose: 'point' })}
       ${A.table(20, 232, 300)}${A.kayaToast(40, 226, .7)}${A.kopi(130, 186, .7)}${A.mysteryBox(220, 162, 'n', .8)}`, 'Tala and Tarsi at a panaderya with a mystery box labeled n'),
@@ -328,8 +328,8 @@ const t04 = {
 
 /* ===================== Math in Life: Spread the Risk ===================== */
 const L1art = () => svg('0 0 400 230', `<rect width="400" height="230" rx="20" fill="#e9f7ff"/>
-  <text x="38" y="66" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="20" fill="#d6453a">Plan</text><text x="38" y="88" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="26" fill="#d6453a">A</text>
-  <text x="38" y="166" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="20" fill="#0f7a73">Plan</text><text x="38" y="188" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="26" fill="#0f7a73">B</text>
+  <text x="38" y="66" text-anchor="middle" font-family="Lilita One, sans-serif" font-weight="800" font-size="20" fill="#c9261c">Plan</text><text x="38" y="88" text-anchor="middle" font-family="Lilita One, sans-serif" font-weight="800" font-size="26" fill="#c9261c">A</text>
+  <text x="38" y="166" text-anchor="middle" font-family="Lilita One, sans-serif" font-weight="800" font-size="20" fill="#0a6b74">Plan</text><text x="38" y="188" text-anchor="middle" font-family="Lilita One, sans-serif" font-weight="800" font-size="26" fill="#0a6b74">B</text>
   ${A.kuehBox(76, 30, { ondeh: 12 }, { w: 98, h: 66 })}${A.kuehBox(184, 30, { lapis: 12 }, { w: 98, h: 66 })}${A.kuehBox(292, 30, { tart: 12 }, { w: 98, h: 66 })}
   <path d="M70 116 h320" stroke="#b9d7ee" stroke-width="3" stroke-dasharray="8 8"/>
   ${[0, 1, 2].map(i => A.kuehBox(76 + i * 108, 134, { ondeh: 4, lapis: 4, tart: 4 }, { w: 98, h: 66 })).join('')}`, 'Plan A: one kind of kakanin per box. Plan B: every box has all three kinds');

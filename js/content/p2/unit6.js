@@ -12,8 +12,8 @@ export function column(rows, op, { label = '' } = {}) {
     [...r.padStart(w, ' ')].forEach((ch, j) => {
       const x = 14 + (j + 1) * cw;
       if (ch === ' ') return;
-      if (ch === '□' || /[A-Z]/.test(ch)) g += `<rect x="${x}" y="${y}" width="${cw - 4}" height="${rh - 8}" rx="4" fill="#fff4d1" stroke="${INK}" stroke-width="1.8"/>` + (ch === '□' ? '' : T(x + cw / 2 - 2, y + 21, ch, { size: 17, fill: '#ff6b5b', font: 'Baloo 2, sans-serif' }));
-      else g += T(x + cw / 2 - 2, y + 22, ch, { size: 22, font: 'Baloo 2, sans-serif' });
+      if (ch === '□' || /[A-Z]/.test(ch)) g += `<rect x="${x}" y="${y}" width="${cw - 4}" height="${rh - 8}" rx="4" fill="#fff4d1" stroke="${INK}" stroke-width="1.8"/>` + (ch === '□' ? '' : T(x + cw / 2 - 2, y + 21, ch, { size: 17, fill: '#ee4b38', font: 'Lilita One, sans-serif' }));
+      else g += T(x + cw / 2 - 2, y + 22, ch, { size: 22, font: 'Lilita One, sans-serif' });
     });
     if (i === rows.length - 2) g += T(22, y + 22, op, { size: 22 }) + `<line x1="12" y1="${y + rh + 2}" x2="${W - 6}" y2="${y + rh + 2}" stroke="${INK}" stroke-width="2.4"/>`;
   });
@@ -22,10 +22,10 @@ export function column(rows, op, { label = '' } = {}) {
 // a row of shape tokens with a value: e.g. [['star',2],['tri',1]] = 15
 const SHAPE = {
   star: (x, y) => `<polygon points="${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(k => { const r = k % 2 ? 7 : 15, a = -Math.PI / 2 + k * Math.PI / 5; return `${(x + r * Math.cos(a)).toFixed(1)},${(y + r * Math.sin(a)).toFixed(1)}`; }).join(' ')}" fill="#ffd84a" stroke="${INK}" stroke-width="1.6"/>`,
-  tri: (x, y) => `<polygon points="${x},${y - 14} ${x + 14},${y + 11} ${x - 14},${y + 11}" fill="#4aa8ff" stroke="${INK}" stroke-width="1.6"/>`,
+  tri: (x, y) => `<polygon points="${x},${y - 14} ${x + 14},${y + 11} ${x - 14},${y + 11}" fill="#3a97e8" stroke="${INK}" stroke-width="1.6"/>`,
   sq: (x, y) => `<rect x="${x - 12}" y="${y - 12}" width="24" height="24" fill="#ff9fb8" stroke="${INK}" stroke-width="1.6"/>`,
-  ci: (x, y) => `<circle cx="${x}" cy="${y}" r="13" fill="#3dbb6b" stroke="${INK}" stroke-width="1.6"/>`,
-  heart: (x, y) => `<path d="M${x} ${y + 12} C${x - 18} ${y - 2} ${x - 10} ${y - 16} ${x} ${y - 6} C${x + 10} ${y - 16} ${x + 18} ${y - 2} ${x} ${y + 12} z" fill="#ff6b5b" stroke="${INK}" stroke-width="1.6"/>`,
+  ci: (x, y) => `<circle cx="${x}" cy="${y}" r="13" fill="#2ea35f" stroke="${INK}" stroke-width="1.6"/>`,
+  heart: (x, y) => `<path d="M${x} ${y + 12} C${x - 18} ${y - 2} ${x - 10} ${y - 16} ${x} ${y - 6} C${x + 10} ${y - 16} ${x + 18} ${y - 2} ${x} ${y + 12} z" fill="#ee4b38" stroke="${INK}" stroke-width="1.6"/>`,
 };
 export function shapeSum(lines, { label = '' } = {}) {
   const rh = 40; let g = '', W = 0;
@@ -35,7 +35,7 @@ export function shapeSum(lines, { label = '' } = {}) {
       if (k) { g += T(x - 2, y + 6, it.op || '+', { size: 18 }); x += 16; }
       g += SHAPE[it.s](x + 6, y); x += 34;
     });
-    g += T(x + 4, y + 7, '= ' + res, { size: 18, anchor: 'start', font: 'Baloo 2, sans-serif' }); W = Math.max(W, x + 60);
+    g += T(x + 4, y + 7, '= ' + res, { size: 18, anchor: 'start', font: 'Lilita One, sans-serif' }); W = Math.max(W, x + 60);
   });
   return svg(`0 0 ${W} ${lines.length * rh + 8}`, g, label, `style="max-width:${Math.min(W, 380)}px"`);
 }

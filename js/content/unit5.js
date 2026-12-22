@@ -2,8 +2,8 @@
 import * as A from '../art.js';
 const { svg, kid, leo } = A;
 const INK = A.ink, S = A.stroke;
-const F = 'font-family="Nunito, sans-serif" font-weight="800"';
-const FB = 'font-family="Baloo 2, sans-serif" font-weight="800"';
+const F = 'font-family="Andika, sans-serif" font-weight="800"';
+const FB = 'font-family="Lilita One, sans-serif" font-weight="800"';
 const tx = (x, y, t, { size = 14, fill = INK, anchor = 'middle', b = false } = {}) =>
   `<text x="${x}" y="${y}" text-anchor="${anchor}" ${b ? FB : F} font-size="${size}" fill="${fill}">${t}</text>`;
 let uid = 0;
@@ -43,12 +43,12 @@ function flowArrow(x, y, len = 44, c = '#1b6fa8') {
   return `<path d="M${x} ${y} h${len}" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 7"/><path d="M${x + len - 4} ${y - 6} l9 6 l-9 6" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
 }
 // a boat whose waterline is at y. dir 1 = facing right, -1 = facing left
-function boat(x, y, { kind = 'bumboat', dir = 1, color = '#ff6b5b', s = 1 } = {}) {
+function boat(x, y, { kind = 'bumboat', dir = 1, color = '#ee4b38', s = 1 } = {}) {
   let g = '';
   if (kind === 'bumboat') g = `
     <ellipse cx="0" cy="2" rx="68" ry="5" fill="#fff" opacity=".55"/>
     <path d="M-38 -16 V-40 M30 -16 V-40" ${S}/>
-    <path d="M-50 -38 Q-4 -50 44 -38 L46 -34 H-52Z" fill="#ffc94a" ${S}/>
+    <path d="M-50 -38 Q-4 -50 44 -38 L46 -34 H-52Z" fill="#ffbf1f" ${S}/>
     <path d="M-62 -18 H66 Q60 -4 46 2 H-46 Q-58 -4 -62 -18Z" fill="${color}" ${S}/>
     <path d="M-54 -11 H58" stroke="#fff" stroke-width="3" opacity=".75"/>
     ${[-38, -14, 10, 34].map(t => `<circle cx="${t}" cy="-5" r="4.5" fill="#3b3f58"/>`).join('')}
@@ -56,15 +56,15 @@ function boat(x, y, { kind = 'bumboat', dir = 1, color = '#ff6b5b', s = 1 } = {}
   else if (kind === 'kayak') g = `
     <ellipse cx="0" cy="2" rx="64" ry="5" fill="#fff" opacity=".55"/>
     <path d="M-30 -36 L28 -4" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>
-    <ellipse cx="-32" cy="-37" rx="4" ry="9" transform="rotate(-60 -32 -37)" fill="#ffc94a" ${S} stroke-width="2"/>
-    <ellipse cx="30" cy="-3" rx="4" ry="9" transform="rotate(-60 30 -3)" fill="#ffc94a" ${S} stroke-width="2"/>
-    <path d="M-10 -8 q10 -20 20 0z" fill="#4aa8ff" ${S} stroke-width="2.4"/>
+    <ellipse cx="-32" cy="-37" rx="4" ry="9" transform="rotate(-60 -32 -37)" fill="#ffbf1f" ${S} stroke-width="2"/>
+    <ellipse cx="30" cy="-3" rx="4" ry="9" transform="rotate(-60 30 -3)" fill="#ffbf1f" ${S} stroke-width="2"/>
+    <path d="M-10 -8 q10 -20 20 0z" fill="#3a97e8" ${S} stroke-width="2.4"/>
     <circle cx="0" cy="-26" r="8" fill="#e8b48a" ${S} stroke-width="2.4"/>
-    <path d="M-9 -28 q9 -12 18 0" fill="#ff6b5b" ${S} stroke-width="2.4"/>
+    <path d="M-9 -28 q9 -12 18 0" fill="#ee4b38" ${S} stroke-width="2.4"/>
     <path d="M-60 -6 Q0 -18 62 -6 Q0 8 -60 -6Z" fill="${color}" ${S}/>`;
   else g = `
     <ellipse cx="0" cy="2" rx="78" ry="5" fill="#fff" opacity=".55"/>
-    <path d="M-8 -58 v-16" ${S}/><path d="M-8 -74 l12 4 l-12 4z" fill="#ff6b5b" ${S} stroke-width="2"/>
+    <path d="M-8 -58 v-16" ${S}/><path d="M-8 -74 l12 4 l-12 4z" fill="#ee4b38" ${S} stroke-width="2"/>
     <rect x="-30" y="-58" width="44" height="16" rx="4" fill="#fff" ${S}/>
     <rect x="-52" y="-44" width="88" height="26" rx="6" fill="#fff" ${S}/>
     ${[-44, -24, -4, 16].map(t => `<rect x="${t}" y="-38" width="12" height="10" rx="2" fill="#8fc8ff"/>`).join('')}
@@ -73,10 +73,10 @@ function boat(x, y, { kind = 'bumboat', dir = 1, color = '#ff6b5b', s = 1 } = {}
   return `<g transform="translate(${x} ${y}) scale(${dir * s} ${s})">${g}</g>`;
 }
 function bottle(x, y) {
-  return `<g transform="translate(${x} ${y}) rotate(-70)"><rect x="-7" y="-18" width="14" height="28" rx="5" fill="#7b61ff" ${S} stroke-width="2.4"/><rect x="-4" y="-25" width="8" height="8" rx="2" fill="#ffc94a" ${S} stroke-width="2"/></g>`;
+  return `<g transform="translate(${x} ${y}) rotate(-70)"><rect x="-7" y="-18" width="14" height="28" rx="5" fill="#7a4fd0" ${S} stroke-width="2.4"/><rect x="-4" y="-25" width="8" height="8" rx="2" fill="#ffbf1f" ${S} stroke-width="2"/></g>`;
 }
 // a cast kid sitting in a kayak (legs hidden by the hull)
-function kayaker(key, x, y, dir = 1, color = '#ffc94a') {
+function kayaker(key, x, y, dir = 1, color = '#ffbf1f') {
   const c = nid('kc');
   return `<g transform="translate(${x} ${y})">
     <defs><clipPath id="${c}"><rect x="-60" y="-70" width="120" height="98"/></clipPath></defs>
@@ -84,8 +84,8 @@ function kayaker(key, x, y, dir = 1, color = '#ffc94a') {
     <g clip-path="url(#${c})">${kid(key, { x: 0, y: 0, s: .55, flip: dir < 0 })}</g>
     <g transform="scale(${dir} 1)">
       <path d="M-46 0 L44 34" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>
-      <ellipse cx="-48" cy="-1" rx="5" ry="12" transform="rotate(-70 -48 -1)" fill="#ff6b5b" ${S} stroke-width="2"/>
-      <ellipse cx="46" cy="35" rx="5" ry="12" transform="rotate(-70 46 35)" fill="#ff6b5b" ${S} stroke-width="2"/>
+      <ellipse cx="-48" cy="-1" rx="5" ry="12" transform="rotate(-70 -48 -1)" fill="#ee4b38" ${S} stroke-width="2"/>
+      <ellipse cx="46" cy="35" rx="5" ry="12" transform="rotate(-70 46 35)" fill="#ee4b38" ${S} stroke-width="2"/>
       <path d="M-80 30 Q0 12 82 28 Q0 46 -80 30Z" fill="${color}" ${S}/>
       <path d="M-22 25 q22 -6 44 0" fill="none" ${S} stroke-width="2.4"/>
     </g></g>`;
@@ -110,31 +110,31 @@ function flowDiag(b, c, dir = 'down', { kind = 'kayak', unit = 'km/h' } = {}) {
     currentTag(16, 42, `current ${c} ${unit}`);
   if (dir === 'down') {
     const x0 = 60, x1 = x0 + b * k, x2 = x1 + c * k;
-    g += boat(180, 90, { kind, dir: 1, color: '#ffc94a' }) + tx(268, 46, 'downstream →', { size: 14, fill: '#2c9654' }) +
-      arrowH(x0, x1, 148, '#ff6b5b') + arrowH(x1, x2, 148, '#0f9d94') +
-      tx((x0 + x1) / 2, 134, `${word} ${b}`, { size: 14, fill: '#d6453a' }) + tx((x1 + x2) / 2 + 6, 134, `current + ${c}`, { size: 14, fill: '#0f7a73' }) +
+    g += boat(180, 90, { kind, dir: 1, color: '#ffbf1f' }) + tx(268, 46, 'downstream →', { size: 14, fill: '#2c9654' }) +
+      arrowH(x0, x1, 148, '#ee4b38') + arrowH(x1, x2, 148, '#0c8b95') +
+      tx((x0 + x1) / 2, 134, `${word} ${b}`, { size: 14, fill: '#c9261c' }) + tx((x1 + x2) / 2 + 6, 134, `current + ${c}`, { size: 14, fill: '#0a6b74' }) +
       bracket(x0, x2, 168, '') + tx(W / 2, 192, `downstream speed = ${b} + ${c} = ${b + c} ${unit}`, { size: 16, fill: '#2c9654', b: true });
   } else {
     const xR = 290, x1 = xR - b * k, x2 = x1 + c * k;
-    g += boat(200, 90, { kind, dir: -1, color: '#ffc94a' }) + tx(70, 96, '← upstream', { size: 14, fill: '#d6453a' }) +
-      arrowH(xR, x1, 144, '#ff6b5b') + arrowH(x1, x2, 162, '#0f9d94') +
-      tx((x1 + xR) / 2, 132, `← ${word} ${b}`, { size: 14, fill: '#d6453a' }) + tx(x1 - 8, 167, `current − ${c}`, { size: 14, fill: '#0f7a73', anchor: 'end' }) +
-      bracket(x2, xR, 180, '') + tx(W / 2, 204, `upstream speed = ${b} − ${c} = ${b - c} ${unit}`, { size: 16, fill: '#d6453a', b: true });
+    g += boat(200, 90, { kind, dir: -1, color: '#ffbf1f' }) + tx(70, 96, '← upstream', { size: 14, fill: '#c9261c' }) +
+      arrowH(xR, x1, 144, '#ee4b38') + arrowH(x1, x2, 162, '#0c8b95') +
+      tx((x1 + xR) / 2, 132, `← ${word} ${b}`, { size: 14, fill: '#c9261c' }) + tx(x1 - 8, 167, `current − ${c}`, { size: 14, fill: '#0a6b74', anchor: 'end' }) +
+      bracket(x2, xR, 180, '') + tx(W / 2, 204, `upstream speed = ${b} − ${c} = ${b - c} ${unit}`, { size: 16, fill: '#c9261c', b: true });
   }
   return svg(`0 0 ${W} ${H}`, panel(W, H, g), `${dir === 'down' ? 'Downstream' : 'Upstream'}: ${word} speed ${b} ${dir === 'down' ? 'plus' : 'minus'} current ${c}`, 'style="max-width:400px"');
 }
 // bar model: downstream and upstream bars
 function sdBars(down, up) {
-  const boatS = (down + up) / 2, cur = (down - up) / 2, k = 16, x0 = 90, W = 340, H = 134;
+  const boatS = (down + up) / 2, cur = (down - up) / 2, k = 16, x0 = 90, W = 352, H = 134;
   const bw = boatS * k, cw = cur * k;
   const g = tx(84, 40, 'Down', { anchor: 'end', size: 15 }) +
     `<rect x="${x0}" y="20" width="${bw}" height="30" fill="#ffb3ab" ${S} stroke-width="2.4"/><rect x="${x0 + bw}" y="20" width="${cw}" height="30" fill="#9fe3dc" ${S} stroke-width="2.4"/>` +
-    tx(x0 + bw / 2, 40, 'boat', { size: 13 }) + tx(x0 + bw + cw / 2, 14, 'current', { size: 12, fill: '#0f7a73' }) + tx(x0 + bw + cw + 6, 40, `= ${down} km/h`, { anchor: 'start', size: 15 }) +
+    tx(x0 + bw / 2, 40, 'boat', { size: 13 }) + tx(x0 + bw + cw / 2, 14, 'current', { size: 12, fill: '#0a6b74' }) + tx(x0 + bw + cw + 6, 40, `= ${down} km/h`, { anchor: 'start', size: 15 }) +
     tx(84, 84, 'Up', { anchor: 'end', size: 15 }) +
     `<rect x="${x0}" y="64" width="${bw - cw}" height="30" fill="#ffb3ab" ${S} stroke-width="2.4"/><rect x="${x0 + bw - cw}" y="64" width="${cw}" height="30" fill="#fff" stroke="${INK}" stroke-width="2.4" stroke-dasharray="5 4"/>` +
-    `<path d="M${x0 + bw - cw + 6} 70 l${cw - 12} 18 M${x0 + bw - 6} 70 l-${cw - 12} 18" stroke="#d6453a" stroke-width="2.4" stroke-linecap="round"/>` +
+    `<path d="M${x0 + bw - cw + 6} 70 l${cw - 12} 18 M${x0 + bw - 6} 70 l-${cw - 12} 18" stroke="#c9261c" stroke-width="2.4" stroke-linecap="round"/>` +
     tx(x0 + (bw - cw) / 2, 84, 'boat − current', { size: 13 }) + tx(x0 + bw + 6, 84, `= ${up} km/h`, { anchor: 'start', size: 15 }) +
-    bracket(x0 + bw - cw, x0 + bw + cw, 104, '', { color: '#7b61ff' }) + tx(W / 2 + 20, 124, `${down} − ${up} = ${down - up} = 2 lots of current`, { size: 14, fill: '#7b61ff' });
+    bracket(x0 + bw - cw, x0 + bw + cw, 104, '', { color: '#7a4fd0' }) + tx(W / 2 + 20, 124, `${down} − ${up} = ${down - up} = 2 lots of current`, { size: 14, fill: '#7a4fd0' });
   return svg(`0 0 ${W} ${H}`, panel(W, H, g, '#fffaf0'), `Bar model: downstream ${down} is boat plus current, upstream ${up} is boat minus current`, 'style="max-width:400px"');
 }
 
@@ -164,7 +164,7 @@ function track(x1, x2, yT) {
   return g + `<path d="M${x1} ${yT} H${x2}" stroke="${INK}" stroke-width="2.6"/>`;
 }
 function lampPost(x, yT) {
-  return `<rect x="${x - 3}" y="${yT - 44}" width="6" height="44" fill="#5d6b88" ${S} stroke-width="2"/><path d="M${x} ${yT - 42} q0 -6 10 -6 h4" fill="none" ${S}/><rect x="${x + 10}" y="${yT - 52}" width="14" height="7" rx="3" fill="#ffc94a" ${S} stroke-width="2"/>`;
+  return `<rect x="${x - 3}" y="${yT - 44}" width="6" height="44" fill="#5d6b88" ${S} stroke-width="2"/><path d="M${x} ${yT - 42} q0 -6 10 -6 h4" fill="none" ${S}/><rect x="${x + 10}" y="${yT - 52}" width="14" height="7" rx="3" fill="#ffbf1f" ${S} stroke-width="2"/>`;
 }
 // ground/water under the line, plus bridge/tunnel/causeway between bx1 and bx2
 function structure(kind, bx1, bx2, yT, W, layer) {
@@ -193,7 +193,7 @@ function structure(kind, bx1, bx2, yT, W, layer) {
   }
   if (kind === 'tunnel') {
     const m = r1((bx1 + bx2) / 2);
-    return `<path d="M${r1(bx1 - 8)} ${yT} Q${r1(bx1 - 4)} ${yT - 40} ${r1(bx1 + 24)} ${yT - 42} Q${m} ${yT - 56} ${r1(bx2 - 24)} ${yT - 42} Q${r1(bx2 + 4)} ${yT - 40} ${r1(bx2 + 8)} ${yT}Z" fill="#3dbb6b" opacity=".42" ${S}/>` +
+    return `<path d="M${r1(bx1 - 8)} ${yT} Q${r1(bx1 - 4)} ${yT - 40} ${r1(bx1 + 24)} ${yT - 42} Q${m} ${yT - 56} ${r1(bx2 - 24)} ${yT - 42} Q${r1(bx2 + 4)} ${yT - 40} ${r1(bx2 + 8)} ${yT}Z" fill="#2ea35f" opacity=".42" ${S}/>` +
       `<path d="M${r1(bx1)} ${yT} V${yT - 34} M${r1(bx2)} ${yT} V${yT - 34}" stroke="${INK}" stroke-width="4"/>`;
   }
   return '';
@@ -207,46 +207,46 @@ function crossDiag({ L = 0, T, kind = 'bridge', mode = 'cross', Llab = '', Tlab 
   const s0 = mode === 'inside' ? bx1 : bx1 - T * k, s1 = mode === 'inside' ? bx2 - T * k : bx2;
   const f0 = s0 + T * k, f1 = s1 + T * k;
   const y1 = 92 + ex, y2 = 200 + 2 * ex, yb = y2 + 42, H = yb + (travel ? 30 : 8);
-  const row = (yT, sx, cap) => tx(pad - 8, yT - 68 - ex, cap, { anchor: 'start', size: 14, fill: '#0f7a73', b: true }) +
+  const row = (yT, sx, cap) => tx(pad - 8, yT - 68 - ex, cap, { anchor: 'start', size: 14, fill: '#0a6b74', b: true }) +
     structure(kind, bx1, bx2, yT, W, 'back') + track(0, W, yT) + train(sx, yT, T * k, { cars }) + structure(kind, bx1, bx2, yT, W, 'front');
   let g = row(y1, s0, start) + row(y2, s1, end);
   if (Llab) g += bracket(bx1, bx2, y1 - 40 - ex, Llab, { up: true, size: 14 });
   if (Tlab) g += mode === 'inside' ? bracket(s0, s0 + T * k, y1 + 5, '', { up: true }) + tx(r1(s0 + T * k / 2), y1 + 20, Tlab, { size: 13 })
     : bracket(s0, s0 + T * k, y1 - 40 - ex, Tlab, { up: true, size: 14 });
   if (travel) {
-    g += `<path d="M${r1(f0)} ${y1 - 12} V${yb} M${r1(f1)} ${y2 - 12} V${yb}" stroke="#d6453a" stroke-width="2" stroke-dasharray="4 4"/>` +
-      bracket(f0, f1, yb, '', { color: '#d6453a' }) + tx(Math.min(W - 8 - travel.length * 3.9, Math.max(8 + travel.length * 3.9, r1((f0 + f1) / 2))), yb + 21, travel, { size: 16, fill: '#d6453a', b: true });
+    g += `<path d="M${r1(f0)} ${y1 - 12} V${yb} M${r1(f1)} ${y2 - 12} V${yb}" stroke="#c9261c" stroke-width="2" stroke-dasharray="4 4"/>` +
+      bracket(f0, f1, yb, '', { color: '#c9261c' }) + tx(Math.min(W - 8 - travel.length * 3.9, Math.max(8 + travel.length * 3.9, r1((f0 + f1) / 2))), yb + 21, travel, { size: 16, fill: '#c9261c', b: true });
   }
-  g += `<circle cx="${r1(f0)}" cy="${y1 - 16}" r="5.5" fill="#ff6b5b" ${S} stroke-width="2"/><circle cx="${r1(f1)}" cy="${y2 - 16}" r="5.5" fill="#ff6b5b" ${S} stroke-width="2"/>`;
+  g += `<circle cx="${r1(f0)}" cy="${y1 - 16}" r="5.5" fill="#ee4b38" ${S} stroke-width="2"/><circle cx="${r1(f1)}" cy="${y2 - 16}" r="5.5" fill="#ee4b38" ${S} stroke-width="2"/>`;
   return svg(`0 0 ${W} ${H}`, panel(W, H, g, '#f4fbff'), label || 'A train at its start and end positions; the red dot marks the front of the train', `style="max-width:${W + 40}px"`);
 }
 // two trains passing each other in opposite directions
 function passDiag({ a, b, sa, sb, W = 420, total = '', label = 'Two trains passing each other' }) {
   const t = (a + b) / (sa + sb), lo = Math.min(-a, -sb * t), hi = Math.max(b, sa * t);
   const pad = 24, k = (W - 2 * pad) / (hi - lo), X = v => r1(pad + (v - lo) * k);
-  const row = (yT, aL, bL, cap, mark) => tx(pad - 8, yT - 48, cap, { anchor: 'start', size: 14, fill: '#0f7a73', b: true }) +
+  const row = (yT, aL, bL, cap, mark) => tx(pad - 8, yT - 48, cap, { anchor: 'start', size: 14, fill: '#0a6b74', b: true }) +
     `<rect y="${yT}" width="${W}" height="34" fill="#e9e2d2"/>` + track(0, W, yT) + track(0, W, yT + 34) +
-    train(X(aL), yT, a * k, { dir: 1, body: '#ffe9c2', stripe: '#f2a516' }) + train(X(bL), yT + 34, b * k, { dir: -1, body: '#dcefff', stripe: '#4aa8ff' }) +
+    train(X(aL), yT, a * k, { dir: 1, body: '#ffe9c2', stripe: '#f09a0a' }) + train(X(bL), yT + 34, b * k, { dir: -1, body: '#dcefff', stripe: '#3a97e8' }) +
     tx(X(aL + a / 2), yT - 33, 'Train A →', { size: 14, fill: '#c77d00' }) + tx(X(bL + b / 2), yT + 55, '← Train B', { size: 14, fill: '#1b6fa8' }) +
-    `<path d="M${X(mark)} ${yT - 28} V${yT + 38}" stroke="#d6453a" stroke-width="2.4" stroke-dasharray="4 4"/>`;
+    `<path d="M${X(mark)} ${yT - 28} V${yT + 38}" stroke="#c9261c" stroke-width="2.4" stroke-dasharray="4 4"/>`;
   const y1 = 72, y2 = 208, H = total ? 294 : 272;
   let g = row(y1, -a, 0, 'Start: the two fronts meet', 0) + row(y2, sa * t - a, -sb * t, 'End: the two tails separate', sa * t - a);
-  if (total) g += bracket(X(-sb * t), X(sa * t), 264, '', { color: '#d6453a' }) + tx(W / 2, 284, total, { size: 14, fill: '#d6453a', b: true });
+  if (total) g += bracket(X(-sb * t), X(sa * t), 264, '', { color: '#c9261c' }) + tx(W / 2, 284, total, { size: 14, fill: '#c9261c', b: true });
   return svg(`0 0 ${W} ${H}`, panel(W, H, g, '#f4fbff'), label, `style="max-width:${W + 40}px"`);
 }
 function bike(x, yb) {
   return `<circle cx="${x - 11}" cy="${yb - 8}" r="8" fill="#fff" ${S} stroke-width="2.2"/><circle cx="${x + 11}" cy="${yb - 8}" r="8" fill="#fff" ${S} stroke-width="2.2"/>
-    <path d="M${x - 11} ${yb - 8} L${x - 2} ${yb - 20} L${x + 11} ${yb - 8} M${x - 2} ${yb - 20} H${x + 8} L${x + 11} ${yb - 8} M${x + 8} ${yb - 20} l-2 -6" fill="none" stroke="#0f9d94" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-    <path d="M${x - 2} ${yb - 22} L${x + 2} ${yb - 38} L${x + 7} ${yb - 26}" fill="none" stroke="#ff6b5b" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="${x + 4}" cy="${yb - 45}" r="6" fill="#d9a77d" ${S} stroke-width="2"/><path d="M${x - 3} ${yb - 47} q7 -10 14 0z" fill="#ffc94a" ${S} stroke-width="2"/>`;
+    <path d="M${x - 11} ${yb - 8} L${x - 2} ${yb - 20} L${x + 11} ${yb - 8} M${x - 2} ${yb - 20} H${x + 8} L${x + 11} ${yb - 8} M${x + 8} ${yb - 20} l-2 -6" fill="none" stroke="#0c8b95" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M${x - 2} ${yb - 22} L${x + 2} ${yb - 38} L${x + 7} ${yb - 26}" fill="none" stroke="#ee4b38" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="${x + 4}" cy="${yb - 45}" r="6" fill="#d9a77d" ${S} stroke-width="2"/><path d="M${x - 3} ${yb - 47} q7 -10 14 0z" fill="#ffbf1f" ${S} stroke-width="2"/>`;
 }
 // a train overtaking a cyclist on the path beside the track
 function cycleDiag({ T, st, sc, W = 420 }) {
   const t = T / (st - sc), lo = -T, hi = st * t, pad = 30, k = (W - 2 * pad) / (hi - lo), X = v => r1(pad + (v - lo) * k);
-  const row = (yT, tl, c, cap) => tx(pad - 14, yT - 42, cap, { anchor: 'start', size: 14, fill: '#0f7a73', b: true }) +
+  const row = (yT, tl, c, cap) => tx(pad - 14, yT - 42, cap, { anchor: 'start', size: 14, fill: '#0a6b74', b: true }) +
     `<rect y="${yT}" width="${W}" height="12" fill="#d9b98a"/><rect y="${yT + 12}" width="${W}" height="56" fill="#8edb9f"/><rect y="${yT + 42}" width="${W}" height="14" fill="#e6e1d6"/>` +
     track(0, W, yT) + train(X(tl), yT, T * k, {}) +
-    `<path d="M${X(c)} ${yT - 30} V${yT + 56}" stroke="#d6453a" stroke-width="2" stroke-dasharray="4 4"/>` + bike(X(c), yT + 52);
+    `<path d="M${X(c)} ${yT - 30} V${yT + 56}" stroke="#c9261c" stroke-width="2" stroke-dasharray="4 4"/>` + bike(X(c), yT + 52);
   const H = 262;
   const g = row(62, -T, 0, 'Start: the front reaches Mang Bong') + row(188, sc * t, sc * t, 'End: the tail passes Mang Bong');
   return svg(`0 0 ${W} ${H}`, panel(W, H, g, '#f4fbff'), 'A train overtaking a cyclist: start and end positions', `style="max-width:${W + 40}px"`);
@@ -279,9 +279,9 @@ const t14 = {
     ${water(0, 138, 360, 82)}
     ${currentTag(172, 160, 'current')}
     <path d="M24 178 h18 M14 188 h24 M26 198 h14" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-    ${boat(108, 196, { kind: 'bumboat', dir: 1, color: '#ff6b5b', s: .8 })}
+    ${boat(108, 196, { kind: 'bumboat', dir: 1, color: '#ee4b38', s: .8 })}
     ${tx(108, 214, 'with the current: faster!', { size: 12, fill: '#1f7a3f' })}
-    ${boat(286, 192, { kind: 'kayak', dir: -1, color: '#ffc94a', s: .8 })}
+    ${boat(286, 192, { kind: 'kayak', dir: -1, color: '#ffbf1f', s: .8 })}
     ${tx(286, 214, 'against it: slower', { size: 12, fill: '#b8372d' })}`, '#dff3ff'), 'A river cruise boat going downstream past shophouses and a kayak going upstream'),
   explore: {
     setup: 'The school kayaking club is at a river camp in Bohol. In still water (like a calm lake), Migo can paddle at <b>6 km/h</b>. But this river flows at a steady <b>2 km/h</b>. The checkpoint is <b>8 km</b> downstream.',
@@ -294,8 +294,8 @@ const t14 = {
       ${tx(262, 34, 'current 2 km/h →', { size: 14, fill: '#1b6fa8' })}
       ${water(0, 108, 340, 192)}
       ${flowArrow(150, 150, 40)}${flowArrow(40, 258, 40)}${flowArrow(250, 286, 40)}
-      ${kayaker('weiming', 100, 172, 1, '#ffc94a')}
-      ${kayaker('aisyah', 238, 232, -1, '#ff6b5b')}`, '#e3f4ff'), 'Migo and Amina in kayaks on a river, with Tarsi pointing at a sign showing the current'),
+      ${kayaker('weiming', 100, 172, 1, '#ffbf1f')}
+      ${kayaker('aisyah', 238, 232, -1, '#ee4b38')}`, '#e3f4ff'), 'Migo and Amina in kayaks on a river, with Tarsi pointing at a sign showing the current'),
     steps: [
       { who: 'leo', text: '<b>Speed</b> tells us how far you go in each unit of time. <b>6 km/h</b> (say "6 kilometers per hour") means 6 km in every hour. So <b>speed = distance ÷ time</b>, and distance = speed × time.' },
       { who: 'weiming', text: 'Going <b>downstream</b>, the river carries me along! Every hour I paddle 6 km, and the water carries me another 2 km.', art: () => flowDiag(6, 2, 'down') },
@@ -315,7 +315,7 @@ const t14 = {
   ],
   practice: [
     { id: 'a', level: 1, type: 'blanks', prompt: 'Imagine the Pasig River flows steadily at <b>2 km/h</b>. A river cruise boat travels at <b>9 km/h</b> in still water. What is its speed going downstream? What is its speed going upstream?',
-      art: svg('0 0 420 150', panel(420, 150, riverQ({ current: '2 km/h', items: [{ kind: 'bumboat', x: 210, y: 100, dir: 1, color: '#ff6b5b', s: .85, label: 'cruise boat: 9 km/h in still water', ly: 22 }] })), 'A river cruise boat on a river with a current of 2 km/h', 'style="max-width:440px"'),
+      art: svg('0 0 420 150', panel(420, 150, riverQ({ current: '2 km/h', items: [{ kind: 'bumboat', x: 210, y: 100, dir: 1, color: '#ee4b38', s: .85, label: 'cruise boat: 9 km/h in still water', ly: 22 }] })), 'A river cruise boat on a river with a current of 2 km/h', 'style="max-width:440px"'),
       template: 'Downstream: {0} km/h &nbsp;&nbsp; Upstream: {1} km/h', blanks: [{ answer: 11 }, { answer: 7 }],
       hint: 'Downstream, the current helps the boat along. Upstream, the current slows it down.',
       solution: ['Downstream, add the current: 9 + 2 = <b>11 km/h</b>.', 'Upstream, take away the current: 9 − 2 = <b>7 km/h</b>.'] },
@@ -332,7 +332,7 @@ const t14 = {
       hint: 'Draw two bars: downstream = boat + current, upstream = boat − current. How many lots of the current make up the difference?',
       solution: ['Downstream = boat + current = 14', 'Upstream = boat − current = 8', 'The difference 14 − 8 = 6 is 2 lots of the current, so the current is 6 ÷ 2 = <b>3 km/h</b>.', 'Boat speed in still water = 8 + 3 = <b>11 km/h</b>.', 'Check: 11 + 3 = 14 ✓ and 11 − 3 = 8 ✓'] },
     { id: 'e', level: 2, type: 'mcq', prompt: 'Two ferries on a river sail <b>toward each other</b>. Ferry A goes downstream and Ferry B goes upstream. In still water, Ferry A goes <b>10 km/h</b> and Ferry B goes <b>8 km/h</b>. The current is <b>2 km/h</b>. By how much does the distance between them shrink every hour?',
-      art: svg('0 0 420 150', panel(420, 150, riverQ({ current: '2 km/h', items: [{ kind: 'ferry', x: 110, y: 108, dir: 1, color: '#4aa8ff', s: .72, label: 'Ferry A →' }, { kind: 'ferry', x: 314, y: 108, dir: -1, color: '#7b61ff', s: .72, label: '← Ferry B' }] })), 'Two ferries sailing toward each other on a river', 'style="max-width:440px"'),
+      art: svg('0 0 420 150', panel(420, 150, riverQ({ current: '2 km/h', items: [{ kind: 'ferry', x: 110, y: 108, dir: 1, color: '#3a97e8', s: .72, label: 'Ferry A →' }, { kind: 'ferry', x: 314, y: 108, dir: -1, color: '#7a4fd0', s: .72, label: '← Ferry B' }] })), 'Two ferries sailing toward each other on a river', 'style="max-width:440px"'),
       options: ['18 km', '22 km', '14 km', '20 km'], answer: 0,
       hint: 'Find each ferry\'s real speed first. How far does each one travel in 1 hour?',
       solution: ['Ferry A goes downstream: 10 + 2 = 12 km/h.', 'Ferry B goes upstream: 8 − 2 = 6 km/h.', 'In 1 hour they travel 12 + 6 = <b>18 km</b> toward each other.', 'Notice: 18 = 10 + 8. The current adds 2 to one ferry and takes 2 away from the other, so it cancels out!'] },
@@ -345,12 +345,12 @@ const t14 = {
       hint: 'Upstream speed × time gives the distance. Then use the downstream speed for the trip back.',
       solution: ['Upstream speed: 15 − 3 = 12 km/h.', 'Distance: 12 × 3 = <b>36 km</b>.', 'Downstream speed: 15 + 3 = 18 km/h.', 'Trip back: 36 ÷ 18 = <b>2 hours</b>.'] },
     { id: 'h', level: 3, type: 'blanks', prompt: 'Two jetties are <b>60 km</b> apart on a river. At 9 a.m., Boat A leaves the lower jetty and goes upstream. At the same time, Boat B leaves the upper jetty and goes downstream. They meet at 12 noon. In still water, Boat A goes <b>12 km/h</b>. The current is <b>3 km/h</b>. What is Boat B\'s speed in still water?',
-      art: svg('0 0 420 180', panel(420, 180, riverQ({ current: '3 km/h', H: 180, cx: 150, dist: '60 km', jetties: [{ x: 40, label: 'upper jetty' }, { x: 380, label: 'lower jetty' }], items: [{ kind: 'bumboat', x: 120, y: 104, dir: 1, color: '#3dbb6b', s: .6, label: 'Boat B →', ly: 20 }, { kind: 'bumboat', x: 300, y: 104, dir: -1, color: '#ffc94a', s: .6, label: '← Boat A', ly: 20 }] })), 'Boat A and Boat B start 60 km apart and travel toward each other', 'style="max-width:440px"'),
+      art: svg('0 0 420 180', panel(420, 180, riverQ({ current: '3 km/h', H: 180, cx: 150, dist: '60 km', jetties: [{ x: 40, label: 'upper jetty' }, { x: 380, label: 'lower jetty' }], items: [{ kind: 'bumboat', x: 120, y: 104, dir: 1, color: '#2ea35f', s: .6, label: 'Boat B →', ly: 20 }, { kind: 'bumboat', x: 300, y: 104, dir: -1, color: '#ffbf1f', s: .6, label: '← Boat A', ly: 20 }] })), 'Boat A and Boat B start 60 km apart and travel toward each other', 'style="max-width:440px"'),
       template: 'Boat B: {0} km/h', blanks: [{ answer: 8 }],
       hint: 'How many hours do they travel? How much closer do they get each hour? Then find Boat A\'s real speed.',
       solution: ['From 9 a.m. to 12 noon is 3 hours.', 'Each hour the boats get 60 ÷ 3 = 20 km closer.', 'Boat A goes upstream, so its real speed is 12 − 3 = 9 km/h.', 'Boat B\'s real speed (downstream) must be 20 − 9 = 11 km/h.', 'Boat B in still water: 11 − 3 = <b>8 km/h</b>.', 'Check: in 3 hours, A goes 9 × 3 = 27 km and B goes 11 × 3 = 33 km. 27 + 33 = 60 km ✓'] },
     { id: 'i', level: 3, type: 'blanks', prompt: 'Norhaya kayaks <b>upstream</b>. In still water she paddles at <b>6 km/h</b>, and the river flows at <b>3 km/h</b>. Her water bottle falls into the river and floats along with the current. She notices <b>10 minutes</b> later, turns around at once and paddles downstream to fetch it. How many minutes after turning round does she reach her bottle?',
-      art: svg('0 0 420 150', panel(420, 150, riverQ({ current: '3 km/h', items: [{ kind: 'kayak', x: 130, y: 98, dir: -1, color: '#ff6b5b', s: .8, label: '← Norhaya paddles upstream', ly: 24 }, { kind: 'bottle', x: 316, y: 92, label: 'bottle drifts →', ly: 30, lc: '#5a43d6' }] })), 'Norhaya paddling upstream while her bottle drifts downstream', 'style="max-width:440px"'),
+      art: svg('0 0 420 150', panel(420, 150, riverQ({ current: '3 km/h', items: [{ kind: 'kayak', x: 130, y: 98, dir: -1, color: '#ee4b38', s: .8, label: '← Norhaya paddles upstream', ly: 24 }, { kind: 'bottle', x: 316, y: 92, label: 'bottle drifts →', ly: 30, lc: '#5a43d6' }] })), 'Norhaya paddling upstream while her bottle drifts downstream', 'style="max-width:440px"'),
       template: '{0} minutes', blanks: [{ answer: 10 }],
       hint: 'Change the speeds into meters per minute: 6 km/h = 6000 m in 60 minutes = 100 m every minute. How far apart are Norhaya and the bottle after 10 minutes?',
       solution: ['In meters per minute: Norhaya paddles 100 m/min and the current flows 50 m/min.', 'Upstream, Norhaya moves 100 − 50 = 50 m each minute. The bottle drifts 50 m each minute the other way.', 'After 10 minutes, Norhaya is 500 m upstream and the bottle is 500 m downstream of where it fell. They are 1000 m apart.', 'Downstream, Norhaya moves 100 + 50 = 150 m each minute, and the bottle still drifts 50 m each minute.', 'She gains 150 − 50 = 100 m every minute, so she needs 1000 ÷ 100 = <b>10 minutes</b>.', 'Surprise: the same 10 minutes! The current carries Norhaya and the bottle equally, so only her paddling matters.'] },
@@ -376,7 +376,7 @@ const t15 = {
     ${track(0, 360, 122)}
     <path d="M28 96 h26 M18 106 h34 M34 114 h18" stroke="#9aa6bd" stroke-width="3" stroke-linecap="round"/>
     ${train(64, 122, 210, { cars: 4, body: '#fff4dd', stripe: '#3b6fd8' })}
-    ${bracket(64, 274, 80, 'train length counts too!', { up: true, color: '#d6453a', size: 13 })}
+    ${bracket(64, 274, 80, 'train length counts too!', { up: true, color: '#c9261c', size: 13 })}
     ${tx(180, 200, 'the river bridge', { size: 16, fill: '#fff', b: true })}`, '#e3f4ff'), 'A train crossing a long railway bridge over a river'),
   explore: {
     setup: 'Kidlat and Tala are at a park beside a river. A commuter train <b>140 m</b> long is about to cross a bridge <b>160 m</b> long. It travels at <b>20 m/s</b>, which means 20 meters every second. Kidlat has his stopwatch ready!',
@@ -392,7 +392,7 @@ const t15 = {
       <rect y="186" width="340" height="114" fill="#8edb9f"/>
       ${A.tree(300, 238, .5)}
       ${kid('arjun', { x: 90, y: 196, s: .72, pose: 'wave' })}
-      <g transform="translate(122 196)"><circle r="11" fill="#fff" ${S}/><rect x="-3" y="-17" width="6" height="6" fill="#ffc94a" ${S} stroke-width="2"/><path d="M0 0 V-7 M0 0 l5 3" stroke="#d6453a" stroke-width="2.4" stroke-linecap="round"/></g>
+      <g transform="translate(122 196)"><circle r="11" fill="#fff" ${S}/><rect x="-3" y="-17" width="6" height="6" fill="#ffbf1f" ${S} stroke-width="2"/><path d="M0 0 V-7 M0 0 l5 3" stroke="#c9261c" stroke-width="2.4" stroke-linecap="round"/></g>
       ${kid('chloe', { x: 210, y: 200, s: .72, pose: 'think', mood: 'think' })}`, '#e3f4ff'), 'Kidlat with a stopwatch and Tala watching a train on a bridge over a river'),
     steps: [
       { who: 'chloe', mood: 'think', text: 'The bridge is 160 m and the train goes 20 m every second. So it takes 160 ÷ 20 = 8 seconds to cross. Easy?' },

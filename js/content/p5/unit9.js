@@ -30,10 +30,10 @@ function routeMap(cells, { from = [0, 0], to, diag = [], cuts = [], blocked = []
   for (const [a, b] of cuts) { const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; F.line(a, b, { stroke: '#ffffff', sw: 4 }); F.line(a, b, { stroke: '#e5537a', sw: 2.5, dash: '5 4' }); F.text(m, '✖', { size: 14, fill: '#e5537a', dy: -1 }); }
   for (const p of blocked) F.text(p, '✖', { size: 18, fill: '#e5537a', dy: -1 });
   if (counts) { const f = countAll(edges, from, blocked); const pts = new Map(); edges.forEach(([a, b]) => { pts.set(key(a), a); pts.set(key(b), b); });
-    for (const p of pts.values()) F.text(p, String(f(p)), { size: 12, dx: 9, dy: -9, fill: '#0b7a73' }); }
+    for (const p of pts.values()) F.text(p, String(f(p)), { size: 12, dx: 9, dy: -9, fill: '#0a6b74' }); }
   F.dot(from, { r: 6, fill: '#ff8fb1' }).text(from, fromLab, { dx: -16, dy: 6, size: 14 });
   F.dot(to, { r: 6, fill: '#7fd4cf' }).text(to, toLab, { dx: 17, dy: 6, size: 14 });
-  for (const [k, lab] of Object.entries(marks)) { const p = k.split(',').map(Number); F.dot(p, { r: 5, fill: '#ffc94a' }).text(p, lab, { dx: 11, dy: 12, size: 13 }); }
+  for (const [k, lab] of Object.entries(marks)) { const p = k.split(',').map(Number); F.dot(p, { r: 5, fill: '#ffbf1f' }).text(p, lab, { dx: 11, dy: 12, size: 13 }); }
   return F.render();
 }
 // letters in a triangle: row i has i+1 copies of word[i]

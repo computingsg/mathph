@@ -6,12 +6,12 @@ import { svg, T, INK } from './draw.js';
 function flow(ops, result, { label = '', back = true, start = '?' } = {}) {
   const bw = 58, aw = 70, h = 34, W = (ops.length + 1) * bw + ops.length * aw + 16;
   let g = '', x = 8;
-  const box = (x, t, hl) => `<rect x="${x}" y="18" width="${bw}" height="${h}" rx="8" fill="${hl ? '#fff4d1' : '#fff'}" stroke="${INK}" stroke-width="2"/>` + T(x + bw / 2, 40, t, { size: 16, fill: hl ? '#ff6b5b' : INK, font: 'Baloo 2, sans-serif' });
+  const box = (x, t, hl) => `<rect x="${x}" y="18" width="${bw}" height="${h}" rx="8" fill="${hl ? '#fff4d1' : '#fff'}" stroke="${INK}" stroke-width="2"/>` + T(x + bw / 2, 40, t, { size: 16, fill: hl ? '#ee4b38' : INK, font: 'Lilita One, sans-serif' });
   g += box(x, start, true);
   ops.forEach(([f, b], i) => {
     const a = x + bw, c = a + aw;
-    g += `<path d="M${a + 4} 28 H${c - 6} m-7 -5 l7 5 l-7 5" fill="none" stroke="#3dbb6b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>` + T((a + c) / 2, 14, f, { size: 14, fill: '#1a9e5a' });
-    if (back) g += `<path d="M${c - 4} 44 H${a + 6} m7 -5 l-7 5 l7 5" fill="none" stroke="#ff6b5b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>` + T((a + c) / 2, 68, b, { size: 14, fill: '#ff6b5b' });
+    g += `<path d="M${a + 4} 28 H${c - 6} m-7 -5 l7 5 l-7 5" fill="none" stroke="#2ea35f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>` + T((a + c) / 2, 14, f, { size: 14, fill: '#1a9e5a' });
+    if (back) g += `<path d="M${c - 4} 44 H${a + 6} m7 -5 l-7 5 l7 5" fill="none" stroke="#ee4b38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>` + T((a + c) / 2, 68, b, { size: 14, fill: '#ee4b38' });
     x = c; g += box(x, i === ops.length - 1 ? String(result) : '', false);
   });
   return svg(`0 0 ${W} 78`, g, label || 'A flow chart from the start number to the result, with the undo steps underneath', `style="max-width:${Math.min(W, 470)}px"`);
@@ -20,7 +20,7 @@ function flow(ops, result, { label = '', back = true, start = '?' } = {}) {
 function piles(groups, extra = 0, { label = '', hide = -1 } = {}) {
   const r = 6, s = 15;
   let g = '', x = 10, H = 70;
-  if (extra) { for (let i = 0; i < extra; i++) g += `<circle cx="${x + r}" cy="${50 - i * 14}" r="${r}" fill="#ff6b5b" stroke="${INK}" stroke-width="1.2"/>`; x += 26; }
+  if (extra) { for (let i = 0; i < extra; i++) g += `<circle cx="${x + r}" cy="${50 - i * 14}" r="${r}" fill="#ee4b38" stroke="${INK}" stroke-width="1.2"/>`; x += 26; }
   groups.forEach((n, k) => {
     const cols = Math.min(n, 5), rows = Math.ceil(n / 5), w = cols * s + 10;
     g += `<rect x="${x}" y="8" width="${w}" height="56" rx="10" fill="${k === hide ? '#eef1f6' : '#fff7e8'}" stroke="${k === hide ? '#9aa6ba' : INK}" stroke-width="1.6" ${k === hide ? 'stroke-dasharray="5 4"' : ''}/>`;

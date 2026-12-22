@@ -13,7 +13,7 @@ function machine(input, ops, output = '?') {
   let g = '';
   boxes.forEach((b, i) => {
     const x = 6 + i * (w + gap), end = i === 0 || i === boxes.length - 1;
-    g += `<rect x="${x}" y="14" width="${w}" height="44" rx="10" fill="${end ? '#ffc94a' : '#cdeffd'}" stroke="${INK}" stroke-width="2.5"/>` + T(x + w / 2, 42, b, { size: 15 });
+    g += `<rect x="${x}" y="14" width="${w}" height="44" rx="10" fill="${end ? '#ffbf1f' : '#cdeffd'}" stroke="${INK}" stroke-width="2.5"/>` + T(x + w / 2, 42, b, { size: 15 });
     if (i < boxes.length - 1) g += `<path d="M${x + w + 3} 36 h${gap - 8} m-6 -6 l6 6 l-6 6" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
   });
   return svg(`0 0 ${W} 72`, g, `Number machine: start with ${input}, then ${ops.join(', then ')}`, `style="max-width:${Math.min(620, W)}px"`);
@@ -34,16 +34,16 @@ const t01 = {
     steps: [
       { who: 'chloe', mood: 'think', text: '18 is bigger than 4, so is −18 bigger than 4?' },
       { who: 'leo', mood: 'think', text: 'Which one is <b>colder</b>? The freezer! So −18 °C is the <b>lower</b> temperature. On a number line, numbers get bigger as you go <b>right</b>. Numbers below zero sit to the <b>left</b> of 0.',
-        art: () => numberLine(-20, 8, { step: 4, points: [{ v: -18, label: '−18', color: '#4aa8ff' }, { v: 4, label: '4', color: '#3dbb6b' }] }) },
+        art: () => numberLine(-20, 8, { step: 4, points: [{ v: -18, label: '−18', color: '#3a97e8' }, { v: 4, label: '4', color: '#2ea35f' }] }) },
       { who: 'aisyah', text: 'So −18 is to the left of 4, which means <b>−18 &lt; 4</b>. Every negative number is smaller than 0, and 0 is smaller than every positive number.' },
       { who: 'leo', mood: 'teach', text: 'Numbers to the right of 0 are <b>positive</b> (we can write +4 or just 4). Numbers to the left are <b>negative</b> and always carry a "−". Decimals and fractions can be negative too, like −2.5 and ' + N(1, 2) + '. And <b>0 is neither</b> positive nor negative.',
         art: () => `<table class="tbl"><thead><tr><th>Negative</th><th>Neither</th><th>Positive</th></tr></thead><tbody><tr><td>−18, −2.5, ${N(1, 2)}</td><td>0</td><td>4, +8, 3.5, ${F(3, 4)}</td></tr></tbody></table>` },
       { who: 'chloe', mood: 'think', text: 'Then which is smaller, ' + N(1, 2) + ' or ' + N(3, 4) + '?' },
       { who: 'leo', text: 'Put them on the line. ' + N(3, 4) + ' is <b>further left</b> of 0, so it is smaller: ' + N(3, 4) + ' &lt; ' + N(1, 2) + '. For negative numbers, the bigger the size, the <b>smaller</b> the number, just like −18 °C is colder than −5 °C.',
-        art: () => numberLine(-1, 1, { step: 1, minor: 0.25, points: [{ v: -0.75, label: '−¾' }, { v: -0.5, label: '−½', color: '#ffc94a' }] }) },
+        art: () => numberLine(-1, 1, { step: 1, minor: 0.25, points: [{ v: -0.75, label: '−¾' }, { v: -0.5, label: '−½', color: '#ffbf1f' }] }) },
       { who: 'arjun', text: '3 and −3 are both 3 steps from 0. They are <b>opposites</b>. And from −18 up to 4 is 18 steps to reach 0, then 4 more: the chiller is <b>22 degrees</b> warmer.' },
       { who: 'leo', mood: 'happy', text: 'One last tip: if a point moves 2 units and nobody says which way, <b>check both ways</b>. From −1 it could land on −3 or on 1.',
-        art: () => numberLine(-4, 2, { points: [{ v: -1, label: 'start', color: '#ffc94a', below: true }, { v: -3 }, { v: 1, color: '#0f9d94' }], arrows: [{ from: -1, to: -3, text: '2 left' }, { from: -1, to: 1, text: '2 right', color: '#0f9d94' }] }) },
+        art: () => numberLine(-4, 2, { points: [{ v: -1, label: 'start', color: '#ffbf1f', below: true }, { v: -3 }, { v: 1, color: '#0c8b95' }], arrows: [{ from: -1, to: -3, text: '2 left' }, { from: -1, to: 1, text: '2 right', color: '#0c8b95' }] }) },
     ],
   },
   keys: [
@@ -58,7 +58,7 @@ const t01 = {
       hint: 'A negative number is less than 0 and has a "−" sign in front. Is 0 positive or negative?',
       solution: ['−4.2, ' + N(2, 5) + ' and −15 are all less than 0, so they are negative.', '+8 and 3.5 are positive.', '0 is <b>neither</b> positive nor negative.', 'Answer: <b>−4.2, ' + N(2, 5) + ' and −15</b>'] },
     { id: 'b', level: 1, type: 'blanks', prompt: 'At a supermarket in Davao City, the frozen-food freezer is at <b>−18 °C</b> and the drinks chiller is at <b>4 °C</b>. How many degrees warmer is the chiller than the freezer?',
-      art: numberLine(-20, 8, { step: 4, points: [{ v: -18, label: '−18', color: '#4aa8ff' }, { v: 4, label: '4', color: '#3dbb6b' }] }),
+      art: numberLine(-20, 8, { step: 4, points: [{ v: -18, label: '−18', color: '#3a97e8' }, { v: 4, label: '4', color: '#2ea35f' }] }),
       template: 'The chiller is {0}°C warmer.', blanks: [{ answer: 22 }],
       hint: 'Count the steps from −18 up to 0, then from 0 up to 4.',
       solution: ['From −18 °C up to 0 °C is 18 degrees.', 'From 0 °C up to 4 °C is 4 more degrees.', '18 + 4 = <b>22 °C</b>'] },
@@ -67,13 +67,13 @@ const t01 = {
       hint: 'Picture a number line: the number further to the left is smaller. For negative numbers, the one with the bigger size is further left.',
       solution: ['−7 is further left than −3, so −7 &lt; −3.', '2.5 &gt; 2.05, so −2.5 is further left: −2.5 &lt; −2.05.', 'Every negative number is less than 0: 0 &gt; −0.1.', F(1, 2) + ' = 0.5 is bigger than ' + F(1, 3) + ' ≈ 0.33, so ' + N(1, 2) + ' &lt; ' + N(1, 3) + '.'] },
     { id: 'd', level: 2, type: 'blanks', prompt: 'Tala drew a number line with chalk on the floor of their barangay covered court. Her marker is at <b>−1.5</b>. She moves it <b>4 units</b>, but she forgot which way. Where could it end up?',
-      art: numberLine(-6, 3, { points: [{ v: -1.5, label: '−1.5', color: '#ffc94a' }] }),
+      art: numberLine(-6, 3, { points: [{ v: -1.5, label: '−1.5', color: '#ffbf1f' }] }),
       template: 'It could end at {0} or at {1}. (Write the smaller number first.)',
       blanks: [{ answer: -5.5, signed: true, label: 'smaller end point' }, { answer: 2.5, signed: true, label: 'larger end point' }],
       hint: 'Moving left means subtract 4. Moving right means add 4. Work out both.',
       solution: ['Left: −1.5 − 4 = −5.5.', 'Right: −1.5 + 4 = 2.5.', 'So the marker ends at <b>−5.5</b> or <b>2.5</b>.'] },
     { id: 'e', level: 2, type: 'mcq', prompt: 'The numbers <i>a</i> and <i>b</i> are marked on the number line. Which list puts <i>a</i>, −<i>a</i>, <i>b</i>, −<i>b</i>, 1 and −1 in order from <b>smallest to largest</b>?',
-      art: numberLine(-2, 2, { minor: 0.2, points: [{ v: -0.4, label: 'b', color: '#7b61ff' }, { v: 1.6, label: 'a' }], label: 'Number line from −2 to 2: b lies between −1 and 0, close to 0; a lies between 1 and 2' }),
+      art: numberLine(-2, 2, { minor: 0.2, points: [{ v: -0.4, label: 'b', color: '#7a4fd0' }, { v: 1.6, label: 'a' }], label: 'Number line from −2 to 2: b lies between −1 and 0, close to 0; a lies between 1 and 2' }),
       options: ['−<i>a</i> &lt; −1 &lt; <i>b</i> &lt; −<i>b</i> &lt; 1 &lt; <i>a</i>', '−1 &lt; −<i>a</i> &lt; <i>b</i> &lt; −<i>b</i> &lt; 1 &lt; <i>a</i>', '−<i>a</i> &lt; −1 &lt; −<i>b</i> &lt; <i>b</i> &lt; 1 &lt; <i>a</i>', '<i>b</i> &lt; −<i>a</i> &lt; −1 &lt; 1 &lt; −<i>b</i> &lt; <i>a</i>'],
       answer: 0,
       hint: '−<i>a</i> is the opposite of <i>a</i>: the same distance from 0 on the other side. <i>b</i> is negative, so −<i>b</i> is positive.',
@@ -115,7 +115,7 @@ const S1 = {
         art: () => board([['1', 'wrong', '−5', '−5'], ['2', 'wrong', '−5', '−10']]) },
       { who: 'leo', mood: 'teach', text: 'Adding a negative number moves you <b>left</b> on the number line. Two negatives both pull left, so add their sizes and keep the minus sign: (−5) + (−5) = −10. <b>Same signs: add the sizes, keep the sign.</b>' },
       { who: 'aisyah', mood: 'happy', text: 'Then we got Q3 and Q4 right! (−10) + (+10) = 0, back to zero. Then 0 + (+10) = <b>+10</b>.',
-        art: () => numberLine(-12, 12, { step: 4, minor: 2, points: [{ v: -10, label: '−10', color: '#4aa8ff', below: true }, { v: 10, label: '+10', color: '#3dbb6b', below: true }], arrows: [{ from: -10, to: 0, text: '+10', color: '#0f9d94' }, { from: 0, to: 10, text: '+10', color: '#0f9d94' }] }) },
+        art: () => numberLine(-12, 12, { step: 4, minor: 2, points: [{ v: -10, label: '−10', color: '#3a97e8', below: true }, { v: 10, label: '+10', color: '#2ea35f', below: true }], arrows: [{ from: -10, to: 0, text: '+10', color: '#0c8b95' }, { from: 0, to: 10, text: '+10', color: '#0c8b95' }] }) },
       { who: 'leo', mood: 'think', text: 'When the signs are <b>different</b>, they pull in opposite directions. Subtract the smaller size from the bigger size, and give the answer the sign of the bigger size. (+10) + (−25): 25 is bigger, so the answer is negative: <b>−15</b>.' },
       { who: 'chloe', mood: 'happy', text: 'Ma\'am Norhaya, the quizmaster, says Q2 had a mistake, so she <b>takes away</b> our −5 penalty. Our score goes <b>up</b> by 5!' },
       { who: 'leo', mood: 'teach', text: 'Exactly! <b>Subtracting a negative is the same as adding a positive</b>: (+10) − (−5) = (+10) + (+5) = 15. Taking away a penalty is as good as winning a bonus.',

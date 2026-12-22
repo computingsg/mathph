@@ -30,15 +30,15 @@ function tanks({ H = 25, d0 = 10, d1 = 12, W = 30, obj = 'stone', objH = 6, objW
     if (k) {
       if (obj === 'stone') g += `<path d="M${x + tw / 2 - 34} ${base} q8 -40 34 -44 q30 0 34 44 z" fill="#8a8f98" stroke="${INK}" stroke-width="2"/>`;
       else { const ow = objW * s, oh = objH * s; g += `<rect x="${x + tw / 2 - ow / 2}" y="${base - oh}" width="${ow}" height="${oh}" fill="${obj === 'rod' ? '#c97b4a' : '#b39ddb'}" stroke="${INK}" stroke-width="2" opacity=".95"/>`; }
-      if (overflow) g += `<path d="M${x + tw} ${base - H * s} q14 6 12 30" fill="none" stroke="#4aa8ff" stroke-width="4" stroke-linecap="round"/>`;
+      if (overflow) g += `<path d="M${x + tw} ${base - H * s} q14 6 12 30" fill="none" stroke="#3a97e8" stroke-width="4" stroke-linecap="round"/>`;
     }
     g += `<path d="M${x} ${base - th} V${base} H${x + tw} V${base - th}" fill="none" stroke="${INK}" stroke-width="3"/>`;
     g += `<line x1="${x - 6}" y1="${base - d * s}" x2="${x + tw + 6}" y2="${base - d * s}" stroke="#1d6fa3" stroke-width="2" stroke-dasharray="5 3"/>`;
     g += k ? T(x + tw + 10, base - d * s + 5, `${d}`, { size: 12, anchor: 'start', fill: '#1d6fa3' }) : T(x - 10, base - d * s + 5, `${d}`, { size: 12, anchor: 'end', fill: '#1d6fa3' });
     g += T(x + tw / 2, base + 18, notes[k], { size: 13 });
   });
-  g += `<path d="M${pad + tw + 12} ${base - th / 2} h${gap - 24}" stroke="#ff6b5b" stroke-width="3" marker-end="url(#ar7)"/>`;
-  g = `<defs><marker id="ar7" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#ff6b5b"/></marker></defs>` + g;
+  g += `<path d="M${pad + tw + 12} ${base - th / 2} h${gap - 24}" stroke="#ee4b38" stroke-width="3" marker-end="url(#ar7)"/>`;
+  g = `<defs><marker id="ar7" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#ee4b38"/></marker></defs>` + g;
   const Wt = 2 * pad + 2 * tw + gap;
   return svg(`0 0 ${Wt} ${base + 26}`, g, label || `Two tanks seen from the front: water ${d0} cm deep before, ${d1} cm deep after an object is put in`, `style="max-width:${Math.min(Wt, 460)}px"`);
 }

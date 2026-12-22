@@ -9,26 +9,26 @@ const { svg, kid, leo } = A;
                         ' ' empty column
    ===================================================================== */
 const CW = 36, CH = 44, PAD = 10;
-const NUM = 'font-family="Nunito, sans-serif" font-weight="800"';
-const HEAD = 'font-family="Baloo 2, sans-serif" font-weight="800"';
-const LCOL = { A: '#ff6b5b', B: '#0f9d94', C: '#7b61ff', D: '#f2a516', E: '#4aa8ff', F: '#3dbb6b' };
+const NUM = 'font-family="Andika, sans-serif" font-weight="800"';
+const HEAD = 'font-family="Lilita One, sans-serif" font-weight="800"';
+const LCOL = { A: '#ee4b38', B: '#0c8b95', C: '#7a4fd0', D: '#f09a0a', E: '#3a97e8', F: '#2ea35f' };
 const lv = s => `<i>${s}</i>`;                       // italic box label in text
 
 function cell(ch, cx, cy, o = {}) {
   const ink = o.ink || A.ink, fill = o.fill || {};
   if (ch === ' ') return '';
-  if (ch === '□') return `<rect x="${cx - 15}" y="${cy - 19}" width="30" height="38" rx="7" fill="${o.boxFill || '#fff4d1'}" stroke="#f2a516" stroke-width="2.5" stroke-dasharray="5 3"/>`;
+  if (ch === '□') return `<rect x="${cx - 15}" y="${cy - 19}" width="30" height="38" rx="7" fill="${o.boxFill || '#fff4d1'}" stroke="#f09a0a" stroke-width="2.5" stroke-dasharray="5 3"/>`;
   if ((o.plain || '').includes(ch)) return `<text x="${cx}" y="${cy + 9}" text-anchor="middle" ${NUM} font-size="24" fill="${ink}">${ch}</text>`;
   if (/[0-9]/.test(ch)) return `<text x="${cx}" y="${cy + 10}" text-anchor="middle" ${NUM} font-size="28" fill="${ink}">${ch}</text>`;
   if (/[a-z]/.test(ch)) {
     const v = fill[ch];
-    if (v != null) return `<rect x="${cx - 15}" y="${cy - 19}" width="30" height="38" rx="7" fill="#e1f7e8" stroke="#3dbb6b" stroke-width="2.5"/>
-      <text x="${cx}" y="${cy + 10}" text-anchor="middle" ${NUM} font-size="27" fill="#0b7a73">${v}</text>`;
-    return `<rect x="${cx - 15}" y="${cy - 19}" width="30" height="38" rx="7" fill="${o.boxFill || '#fff4d1'}" stroke="#f2a516" stroke-width="2.5" stroke-dasharray="5 3"/>
-      <text x="${cx}" y="${cy + 7}" text-anchor="middle" font-family="Nunito, sans-serif" font-style="italic" font-weight="800" font-size="19" fill="#7b61ff">${ch}</text>`;
+    if (v != null) return `<rect x="${cx - 15}" y="${cy - 19}" width="30" height="38" rx="7" fill="#e1f7e8" stroke="#2ea35f" stroke-width="2.5"/>
+      <text x="${cx}" y="${cy + 10}" text-anchor="middle" ${NUM} font-size="27" fill="#0a6b74">${v}</text>`;
+    return `<rect x="${cx - 15}" y="${cy - 19}" width="30" height="38" rx="7" fill="${o.boxFill || '#fff4d1'}" stroke="#f09a0a" stroke-width="2.5" stroke-dasharray="5 3"/>
+      <text x="${cx}" y="${cy + 7}" text-anchor="middle" font-family="Andika, sans-serif" font-style="italic" font-weight="800" font-size="19" fill="#7a4fd0">${ch}</text>`;
   }
   if (/[A-Z]/.test(ch)) {
-    const c = LCOL[ch] || '#7b61ff', v = fill[ch];
+    const c = LCOL[ch] || '#7a4fd0', v = fill[ch];
     const tile = `<rect x="${cx - 15}" y="${cy - 19}" width="30" height="38" rx="9" fill="${c}" stroke="${A.ink}" stroke-width="2.5"/>`;
     if (v != null) return tile + `<text x="${cx + 1}" y="${cy + 12}" text-anchor="middle" ${NUM} font-size="25" fill="#fff">${v}</text><text x="${cx - 9}" y="${cy - 7}" text-anchor="middle" ${NUM} font-size="10" fill="#fff">${ch}</text>`;
     return tile + `<text x="${cx}" y="${cy + 9}" text-anchor="middle" ${HEAD} font-size="25" fill="#fff">${ch}</text>`;
@@ -114,7 +114,7 @@ function paper(x, y, w, h, rot = 0) {
 }
 function magnifier(x, y, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M28 28 l30 30" stroke="${A.ink}" stroke-width="14" stroke-linecap="round"/><path d="M28 28 l30 30" stroke="#c98b55" stroke-width="8" stroke-linecap="round"/>
-    <circle r="34" fill="#dff1ff" fill-opacity=".55" stroke="${A.ink}" stroke-width="5"/><circle r="34" fill="none" stroke="#7b61ff" stroke-width="2"/>
+    <circle r="34" fill="#dff1ff" fill-opacity=".55" stroke="${A.ink}" stroke-width="5"/><circle r="34" fill="none" stroke="#7a4fd0" stroke-width="2"/>
     <path d="M-18 -12 q6 -12 18 -14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>`;
 }
 const splash = (x, y, s = 1, c = '#a8693d') => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -22 q12 -4 14 8 q14 -6 16 8 q-6 8 4 14 q-4 14 -18 8 q-6 12 -18 4 q-14 6 -16 -8 q-14 -4 -6 -16 q-6 -14 10 -14 q2 -6 14 -4z" fill="${c}" opacity=".55"/>`;
@@ -123,7 +123,7 @@ function rain(x0, y0, w, h, n = 18) {
   for (let i = 0; i < n; i++) { const x = x0 + (i * 37) % w, y = y0 + (i * 53) % h; g += `<path d="M${x} ${y} l-5 13" stroke="#7fb8ea" stroke-width="2.5" stroke-linecap="round"/>`; }
   return g;
 }
-function card(x, y, n, c = '#ff6b5b', s = 1) {
+function card(x, y, n, c = '#ee4b38', s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})"><rect width="52" height="72" rx="8" fill="#fff" stroke="${A.ink}" stroke-width="3"/>
     <rect x="6" y="6" width="40" height="60" rx="5" fill="${c}" opacity=".14"/>
     <text x="26" y="47" text-anchor="middle" ${HEAD} font-size="28" fill="${c}">${n}</text></g>`;
@@ -146,12 +146,12 @@ const t12 = {
     ${splash(170, 40, .9)}
     ${magnifier(150, 150, .75)}
     ${leo({ x: 284, y: 112, s: .6, pose: 'point' })}
-    <text x="286" y="30" text-anchor="middle" ${HEAD} font-size="19" fill="#d6453a">Find the</text><text x="286" y="52" text-anchor="middle" ${HEAD} font-size="19" fill="#d6453a">missing digits!</text>`, 'A multiplication with missing digits, a magnifying glass and Tarsi pointing'),
+    <text x="286" y="30" text-anchor="middle" ${HEAD} font-size="19" fill="#c9261c">Find the</text><text x="286" y="52" text-anchor="middle" ${HEAD} font-size="19" fill="#c9261c">missing digits!</text>`, 'A multiplication with missing digits, a magnifying glass and Tarsi pointing'),
   explore: {
     setup: 'Migo was doing his homework at the carinderia near his school when a cup of coffee tipped over! Aling Lorna, the carinderia owner, brings a cloth, and Migo thanks her and helps to wipe the table. He decides to rescue his work instead of giving up. Three digits in one multiplication are now hidden under the stain. Each lettered box hides one digit.',
     img: { src: 'img/p4/t12-explore.webp', alt: 'Migo looking dismayed at spilled coffee on his homework while the carinderia owner brings a cloth' },
     art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff1dc"/>
-      <rect x="0" y="0" width="340" height="56" rx="20" fill="#ffd8a8"/><path d="M0 40 h340" stroke="#0f9d94" stroke-width="10" stroke-dasharray="26 14"/>
+      <rect x="0" y="0" width="340" height="56" rx="20" fill="#ffd8a8"/><path d="M0 40 h340" stroke="#0c8b95" stroke-width="10" stroke-dasharray="26 14"/>
       ${kid('weiming', { x: 74, y: 104, s: .86, mood: 'think', pose: 'think' })}
       ${leo({ x: 272, y: 112, s: .7, pose: 'point' })}
       ${A.table(20, 214, 300)}
@@ -249,13 +249,13 @@ const t13 = {
     img: { src: 'img/p4/t13-explore.webp', alt: 'Amina, in a white hijab and school uniform, looks at her damp worksheet in a nipa-roofed waiting shed while a jeepney splashes past in the rain.' },
     svgArt: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#e2efff"/>
       ${A.cloud(20, 18, .9)}${A.cloud(230, 28, .8)}${rain(20, 60, 300, 150, 22)}
-      <rect x="150" y="84" width="176" height="16" rx="6" fill="#4aa8ff" stroke="${A.ink}" stroke-width="3"/>
+      <rect x="150" y="84" width="176" height="16" rx="6" fill="#3a97e8" stroke="${A.ink}" stroke-width="3"/>
       <rect x="160" y="100" width="10" height="150" fill="#9aa4b5" stroke="${A.ink}" stroke-width="2.5"/><rect x="306" y="100" width="10" height="150" fill="#9aa4b5" stroke="${A.ink}" stroke-width="2.5"/>
       <rect x="176" y="190" width="124" height="12" rx="4" fill="#c98b55" stroke="${A.ink}" stroke-width="2.5"/>
-      <rect x="214" y="54" width="76" height="28" rx="6" fill="#fff" stroke="${A.ink}" stroke-width="2.5"/><text x="252" y="74" text-anchor="middle" ${HEAD} font-size="16" fill="#0f9d94">BUS 12</text>
+      <rect x="214" y="54" width="76" height="28" rx="6" fill="#fff" stroke="${A.ink}" stroke-width="2.5"/><text x="252" y="74" text-anchor="middle" ${HEAD} font-size="16" fill="#0c8b95">BUS 12</text>
       <path d="M0 250 h340 v50 h-340z" fill="#b8c2d6"/>${A.puddle(80, 268, 110)}
       ${kid('aisyah', { x: 82, y: 128, s: .82, mood: 'think', pose: 'think' })}
-      ${paper(110, 140, 64, 76, 8)}${splash(146, 176, .6, '#4aa8ff')}
+      ${paper(110, 140, 64, 76, 8)}${splash(146, 176, .6, '#3a97e8')}
       ${leo({ x: 246, y: 152, s: .62, pose: 'wave' })}`, 'Amina at a rainy bus stop with a wet worksheet, and Tarsi'),
     steps: [
       { who: 'aisyah', mood: 'think', text: 'I divided by <b>5</b>, but now five digits are missing. Where do I begin?', art: () => divArt(t13ex) },
@@ -329,16 +329,16 @@ const BLU = '#2f6fd6', RED = '#e0282e', TRACK = '#e07a5f';
 // The runners. Times are each runner's best 100 m leg time in seconds (smaller = faster).
 const S1RED = [['Dodong', 15.2], ['Norhaya', 16.4], ['Bong', 17.6]];          // Red Team's posted order, legs 1 to 3
 const S1BLUE = [['Hamid', 15.6], ['Malou', 16.8], ['Jun-jun', 18.0]];    // Blue Team runners, fastest first
-const S1COL = { Hamid: '#0f9d94', 'Malou': '#7b61ff', 'Jun-jun': '#f2a516' };
+const S1COL = { Hamid: '#0c8b95', 'Malou': '#7a4fd0', 'Jun-jun': '#f09a0a' };
 const sec = t => `${t.toFixed(1)} s`;
 const RUNNER = {
   hafiz: { skin: '#c98e66', hair: 'short', hairC: '#1d1716', shirt: BLU, bottom: '#f4f6fb' },
   daniel: { skin: '#f0c9a4', hair: 'curly', hairC: '#6b4a2e', shirt: RED, bottom: '#f4f6fb' },
 };
-const baton = (x, y, c = '#ffc94a', rot = -30) => `<rect x="${x - 4}" y="${y - 14}" width="8" height="28" rx="4" transform="rotate(${rot} ${x} ${y})" fill="${c}" stroke="${A.ink}" stroke-width="2.5"/>`;
+const baton = (x, y, c = '#ffbf1f', rot = -30) => `<rect x="${x - 4}" y="${y - 14}" width="8" height="28" rx="4" transform="rotate(${rot} ${x} ${y})" fill="${c}" stroke="${A.ink}" stroke-width="2.5"/>`;
 const speedLines = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"><path d="M0 0 h-26"/><path d="M4 14 h-34"/><path d="M0 28 h-22"/></g>`;
 function bunting(y, w = 360, n = 14) {
-  const cols = [BLU, RED, '#ffc94a', '#3dbb6b'];
+  const cols = [BLU, RED, '#ffbf1f', '#2ea35f'];
   let g = `<path d="M0 ${y} Q${w / 2} ${y + 22} ${w} ${y}" fill="none" stroke="${A.ink}" stroke-width="2.5"/>`;
   for (let i = 0; i < n; i++) {
     const t = (i + .5) / n, x = t * w, yy = y + 44 * t * (1 - t);
@@ -353,9 +353,9 @@ function tent(x, y, w, c, label) {
     <text x="${x + w / 2}" y="${y + 22}" text-anchor="middle" ${HEAD} font-size="13" fill="#fff">${label}</text>`;
 }
 function trophy(x, y, s = 1) {
-  return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-16 -40 h32 v10 q0 22 -16 26 q-16 -4 -16 -26z" fill="#ffc94a" stroke="${A.ink}" stroke-width="3" stroke-linejoin="round"/>
+  return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-16 -40 h32 v10 q0 22 -16 26 q-16 -4 -16 -26z" fill="#ffbf1f" stroke="${A.ink}" stroke-width="3" stroke-linejoin="round"/>
     <path d="M-16 -34 q-14 0 -10 12 q3 7 12 6 M16 -34 q14 0 10 12 q-3 7 -12 6" fill="none" stroke="${A.ink}" stroke-width="3"/>
-    <rect x="-4" y="-5" width="8" height="10" fill="#f2a516" stroke="${A.ink}" stroke-width="2.5"/><rect x="-14" y="4" width="28" height="9" rx="3" fill="#c98b55" stroke="${A.ink}" stroke-width="2.5"/>
+    <rect x="-4" y="-5" width="8" height="10" fill="#f09a0a" stroke="${A.ink}" stroke-width="2.5"/><rect x="-14" y="4" width="28" height="9" rx="3" fill="#c98b55" stroke="${A.ink}" stroke-width="2.5"/>
     <path d="M-6 -32 q-2 10 2 18" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/></g>`;
 }
 const flipX = (cx, inner) => `<g transform="translate(${cx * 2} 0) scale(-1 1)">${inner}</g>`;
@@ -384,10 +384,10 @@ function timeLine() {
   const X = t => 30 + (t - 15) * 80;
   let g = `<path d="M18 62 H322" stroke="${A.ink}" stroke-width="3" stroke-linecap="round"/>`;
   for (let t = 15; t <= 18.5; t += .5) g += `<path d="M${X(t)} 56 v12" stroke="${A.ink}" stroke-width="2"/>`;
-  [15, 16, 17, 18].forEach(t => { g += `<text x="${X(t)}" y="${t === 15 ? 82 : 82}" text-anchor="middle" ${NUM} font-size="11" fill="#56627a">${t} s</text>`; });
+  [15, 16, 17, 18].forEach(t => { g += `<text x="${X(t)}" y="${t === 15 ? 82 : 82}" text-anchor="middle" ${NUM} font-size="11" fill="#4a5478">${t} s</text>`; });
   S1RED.forEach(([n, t]) => { g += `<circle cx="${X(t)}" cy="62" r="7" fill="${RED}" stroke="${A.ink}" stroke-width="2.5"/><text x="${X(t)}" y="22" text-anchor="middle" ${NUM} font-size="12" fill="${RED}">${n}</text><text x="${X(t)}" y="38" text-anchor="middle" ${NUM} font-size="12" fill="${RED}">${t.toFixed(1)}</text>`; });
   S1BLUE.forEach(([n, t]) => { g += `<circle cx="${X(t)}" cy="62" r="7" fill="${BLU}" stroke="${A.ink}" stroke-width="2.5"/><text x="${X(t)}" y="102" text-anchor="middle" ${NUM} font-size="12" fill="${BLU}">${t.toFixed(1)}</text><text x="${X(t)}" y="118" text-anchor="middle" ${NUM} font-size="12" fill="${BLU}">${n}</text>`; });
-  g += `<text x="18" y="140" ${NUM} font-size="12" fill="#0f7a73">◀ faster</text><text x="322" y="140" text-anchor="end" ${NUM} font-size="12" fill="#d6453a">slower ▶</text>`;
+  g += `<text x="18" y="140" ${NUM} font-size="12" fill="#0a6b74">◀ faster</text><text x="322" y="140" text-anchor="end" ${NUM} font-size="12" fill="#c9261c">slower ▶</text>`;
   return svg('0 0 340 150', g, 'Number line of 100 m times: Dodong 15.2, Hamid 15.6, Norhaya 16.4, Malou 16.8, Bong 17.6, Jun-jun 18.0 seconds', 'style="max-width:380px"');
 }
 // Tree diagram of the 6 orders.
@@ -403,11 +403,11 @@ function orderTree() {
     for (let b = 0; b < 2; b++) {
       const k = 2 * a + b, o = S1ORDERS[k], y = RY(k);
       g += line(X1, y1, X2, y) + line(X2, y, X3, y) + chip(X2, y, o[1]) + chip(X3, y, o[2]);
-      g += `<text x="298" y="${y + 5}" text-anchor="middle" ${NUM} font-size="14" fill="#56627a">${o.map(n => ini[n]).join(' ')}</text>`;
+      g += `<text x="298" y="${y + 5}" text-anchor="middle" ${NUM} font-size="14" fill="#4a5478">${o.map(n => ini[n]).join(' ')}</text>`;
     }
     g += chip(X1, y1, S1ORDERS[2 * a][0]);
   }
-  g += `<text x="170" y="${RY(5) + 36}" text-anchor="middle" ${NUM} font-size="12" fill="#56627a">H = Hamid · M = Malou · J = Jun-jun</text>`;
+  g += `<text x="170" y="${RY(5) + 36}" text-anchor="middle" ${NUM} font-size="12" fill="#4a5478">H = Hamid · M = Malou · J = Jun-jun</text>`;
   g += `<text x="170" y="${RY(5) + 54}" text-anchor="middle" ${NUM} font-size="13" fill="${A.ink}">3 choices × 2 choices × 1 choice = 6 orders</text>`;
   return svg(`0 0 340 ${RY(5) + 64}`, g, 'A tree diagram listing the 6 running orders for Hamid, Malou and Jun-jun', 'style="max-width:380px"');
 }
@@ -442,9 +442,9 @@ const S1 = {
       <rect x="104" y="140" width="8" height="70" fill="#a86f3f" stroke="${A.ink}" stroke-width="2.5"/><rect x="228" y="140" width="8" height="70" fill="#a86f3f" stroke="${A.ink}" stroke-width="2.5"/>
       <rect x="90" y="14" width="160" height="134" rx="10" fill="#c98b55" stroke="${A.ink}" stroke-width="3"/>
       <rect x="98" y="22" width="144" height="118" rx="5" fill="#fff"/>
-      <text x="170" y="40" text-anchor="middle" ${HEAD} font-size="13" fill="${A.ink}">YEAR 4 RELAY</text>
+      <text x="170" y="40" text-anchor="middle" ${HEAD} font-size="13" fill="${A.ink}">GRADE 4 RELAY</text>
       <text x="166" y="60" text-anchor="middle" ${HEAD} font-size="12" fill="${RED}">RED</text><text x="219" y="60" text-anchor="middle" ${HEAD} font-size="12" fill="${BLU}">BLUE</text>
-      ${S1RED.map(([n], i) => `<text x="104" y="${84 + i * 22}" ${NUM} font-size="11" fill="#56627a">Leg ${i + 1}</text><text x="166" y="${84 + i * 22}" text-anchor="middle" ${NUM} font-size="12" fill="${RED}">${n}</text><rect x="205" y="${71 + i * 22}" width="28" height="17" rx="4" fill="#fff4d1" stroke="#f2a516" stroke-width="2" stroke-dasharray="4 3"/><text x="219" y="${84 + i * 22}" text-anchor="middle" ${NUM} font-size="12" fill="#7b61ff">?</text>`).join('')}
+      ${S1RED.map(([n], i) => `<text x="104" y="${84 + i * 22}" ${NUM} font-size="11" fill="#4a5478">Leg ${i + 1}</text><text x="166" y="${84 + i * 22}" text-anchor="middle" ${NUM} font-size="12" fill="${RED}">${n}</text><rect x="205" y="${71 + i * 22}" width="28" height="17" rx="4" fill="#fff4d1" stroke="#f09a0a" stroke-width="2" stroke-dasharray="4 3"/><text x="219" y="${84 + i * 22}" text-anchor="middle" ${NUM} font-size="12" fill="#7a4fd0">?</text>`).join('')}
       ${trophy(170, 226, .8)}
       ${kid('weiming', { x: 52, y: 178, s: .66, mood: 'think', pose: 'think' })}
       <g transform="rotate(-8 84 236)"><rect x="70" y="214" width="30" height="38" rx="4" fill="#c98b55" stroke="${A.ink}" stroke-width="2.5"/><rect x="75" y="222" width="20" height="26" fill="#fff"/><path d="M78 230 h14 M78 236 h14 M78 242 h10" stroke="#9aa4b5" stroke-width="2"/></g>
@@ -493,8 +493,8 @@ const S1 = {
       solution: ['Whatever order Blue chooses, Andrea can put Dodong against Hamid, Norhaya against Malou and Bong against Jun-jun.', 'Each Red runner is faster than the Blue runner they meet, so Blue can be sure of only <b>0</b> legs.', 'The trick works only for the side that sees the other side\'s order first!'] },
     { id: 'f', level: 2, type: 'mcq', prompt: 'During the Sinulog festival, Kidlat visits Tala\'s family in Cebu City and they play "higher card wins". Kidlat lays down his cards in this order: <b>7</b>, then <b>4</b>, then <b>11</b>. Tala holds <b>12</b>, <b>8</b> and <b>5</b>, and plays one card against each of his. In which order should Tala play to win <b>all three</b> rounds?',
       art: svg('0 0 300 200', `<text x="0" y="44" ${NUM} font-size="16" fill="${A.ink}">Kidlat</text>${[7, 4, 11].map((n, i) => card(84 + i * 74, 4, n, BLU)).join('')}
-        ${['round 1', 'round 2', 'round 3'].map((t, i) => `<text x="${110 + i * 74}" y="98" text-anchor="middle" ${NUM} font-size="13" fill="#56627a">${t}</text>`).join('')}
-        <text x="0" y="158" ${NUM} font-size="16" fill="${A.ink}">Tala</text><text x="0" y="178" ${NUM} font-size="12" fill="#56627a">(any order)</text>${[12, 8, 5].map((n, i) => card(84 + i * 74, 116, n, RED)).join('')}`, 'Kidlat plays 7, then 4, then 11; Tala holds 12, 8 and 5', 'style="max-width:300px"'),
+        ${['round 1', 'round 2', 'round 3'].map((t, i) => `<text x="${110 + i * 74}" y="98" text-anchor="middle" ${NUM} font-size="13" fill="#4a5478">${t}</text>`).join('')}
+        <text x="0" y="158" ${NUM} font-size="16" fill="${A.ink}">Tala</text><text x="0" y="178" ${NUM} font-size="12" fill="#4a5478">(any order)</text>${[12, 8, 5].map((n, i) => card(84 + i * 74, 116, n, RED)).join('')}`, 'Kidlat plays 7, then 4, then 11; Tala holds 12, 8 and 5', 'style="max-width:300px"'),
       options: ['12, 8, 5', '8, 5, 12', '5, 8, 12', '12, 5, 8'], answer: 1,
       hint: 'Which of Kidlat\'s cards is the hardest to beat? Only one of Tala\'s cards can beat it. Then use the smallest card that still wins each other round.',
       solution: ['Only Tala\'s 12 beats Kidlat\'s 11, so save the 12 for round 3.', 'Round 1 (Kidlat 7): the 8 wins. Round 2 (Kidlat 4): the 5 wins.', 'So Tala plays <b>8, 5, 12</b> and wins all three rounds: 8 &gt; 7, 5 &gt; 4, 12 &gt; 11.', 'Playing 12 first "wastes" it on a card that the 8 could have beaten.'] },

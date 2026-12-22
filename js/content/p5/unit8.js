@@ -18,12 +18,12 @@ function road(len, la, lb, { mid = 'meet', w = 340 } = {}) {
   const g = `<line x1="20" y1="40" x2="${w - 20}" y2="40" stroke="${INK}" stroke-width="3"/>`
     + `<circle cx="20" cy="40" r="8" fill="#ff8fb1" stroke="${INK}" stroke-width="2"/><circle cx="${w - 20}" cy="40" r="8" fill="#7fd4cf" stroke="${INK}" stroke-width="2"/>`
     + T(20, 24, la, { size: 12, anchor: 'start' }) + T(w - 20, 24, lb, { size: 12, anchor: 'end' })
-    + `<path d="M40 56 L120 56" stroke="#e5537a" stroke-width="2.5" marker-end="url(#ah)"/><path d="M${w - 40} 56 L${w - 120} 56" stroke="#0f9d94" stroke-width="2.5" marker-end="url(#ah)"/>`
+    + `<path d="M40 56 L120 56" stroke="#e5537a" stroke-width="2.5" marker-end="url(#ah)"/><path d="M${w - 40} 56 L${w - 120} 56" stroke="#0c8b95" stroke-width="2.5" marker-end="url(#ah)"/>`
     + `<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="${INK}"/></marker></defs>`
     + T(w / 2, 80, len, { size: 13 }) + T(w / 2, 34, mid, { size: 11, fill: '#7a6a00' });
   return svg(`0 0 ${w} 90`, g, 'Two travellers on a straight road moving towards each other', `style="max-width:${w + 10}px"`);
 }
-const Y = '#ffc94a', P = '#ff8fb1', G = '#7fd4cf', V = '#c3b5ff';
+const Y = '#ffbf1f', P = '#ff8fb1', G = '#7fd4cf', V = '#c3b5ff';
 
 /* ===================== Topic 20: Journey Problems with Equations ===================== */
 const t20 = {

@@ -2,8 +2,8 @@
 import * as A from '../art.js';
 const { svg, kid, leo } = A;
 const INK = A.ink, S = A.stroke;
-const HEAD = 'font-family="Baloo 2, sans-serif" font-weight="800"';
-const BODY = 'font-family="Nunito, sans-serif" font-weight="800"';
+const HEAD = 'font-family="Lilita One, sans-serif" font-weight="800"';
+const BODY = 'font-family="Andika, sans-serif" font-weight="800"';
 
 const v = s => `<i>${s}</i>`;                                         // italic letter
 // a number written with letters for digits, e.g. ov('abc') -> abc with a bar on top
@@ -26,29 +26,29 @@ function area(rows, cols, { cut = null, label = '', max = 420, h = 96, total = '
   });
   if (cut) {
     const cx = x - cut.w;
-    g += `<defs><pattern id="${pid}" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#fff"/><line x1="0" y1="0" x2="0" y2="10" stroke="#ff6b5b" stroke-width="4"/></pattern></defs>
-      <rect x="${cx}" y="${y0}" width="${cut.w}" height="${h}" fill="url(#${pid})" stroke="#d6453a" stroke-width="3" stroke-dasharray="7 5"/>
-      <text x="${cx + cut.w / 2}" y="${y0 + h + 24}" text-anchor="middle" ${HEAD} font-size="17" fill="#d6453a">${cut.top}</text>
-      <text x="${cx + cut.w / 2}" y="${y0 + h + 44}" text-anchor="middle" ${BODY} font-size="14" fill="#d6453a">${cut.text}</text>`;
+    g += `<defs><pattern id="${pid}" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#fff"/><line x1="0" y1="0" x2="0" y2="10" stroke="#ee4b38" stroke-width="4"/></pattern></defs>
+      <rect x="${cx}" y="${y0}" width="${cut.w}" height="${h}" fill="url(#${pid})" stroke="#c9261c" stroke-width="3" stroke-dasharray="7 5"/>
+      <text x="${cx + cut.w / 2}" y="${y0 + h + 24}" text-anchor="middle" ${HEAD} font-size="17" fill="#c9261c">${cut.top}</text>
+      <text x="${cx + cut.w / 2}" y="${y0 + h + 44}" text-anchor="middle" ${BODY} font-size="14" fill="#c9261c">${cut.text}</text>`;
   }
   g += `<text x="${x0 - 12}" y="${y0 + h / 2 + 7}" text-anchor="end" ${HEAD} font-size="20" fill="${INK}">${rows}</text>`;
-  if (total) g += `<text x="${(x0 + x) / 2}" y="${y0 + h + (cut ? 72 : 30)}" text-anchor="middle" ${HEAD} font-size="18" fill="#0f7a73">${total}</text>`;
+  if (total) g += `<text x="${(x0 + x) / 2}" y="${y0 + h + (cut ? 72 : 30)}" text-anchor="middle" ${HEAD} font-size="18" fill="#0a6b74">${total}</text>`;
   const W = x + 16, H = y0 + h + (cut ? (total ? 84 : 54) : (total ? 42 : 14));
   return svg(`0 0 ${W} ${H}`, g, label, `style="max-width:${max}px"`);
 }
 
 // T-shirt prop
-function tee(x, y, s = 1, c = '#4aa8ff') {
+function tee(x, y, s = 1, c = '#3a97e8') {
   return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-14 -30 l-26 12 l9 20 l11 -5 v38 h40 v-38 l11 5 l9 -20 l-26 -12 q-14 12 -28 0z" fill="${c}" ${S}/>
     <path d="M-14 -30 q14 12 28 0" fill="none" stroke="#fff" stroke-width="3"/></g>`;
 }
 // price tag prop
-function tag(x, y, text, c = '#ffc94a') {
+function tag(x, y, text, c = '#ffbf1f') {
   return `<g transform="translate(${x} ${y}) rotate(-8)"><path d="M0 0 h70 l16 18 l-16 18 h-70z" fill="${c}" ${S}/><circle cx="72" cy="18" r="4" fill="#fff" ${S} stroke-width="2"/>
     <text x="34" y="25" text-anchor="middle" ${HEAD} font-size="18" fill="${INK}">${text}</text></g>`;
 }
 // a row of digit cards; returns raw group markup
-function cards(digits, x, y, { w = 46, gap = 12, colors = ['#ffc94a', '#4aa8ff', '#ff8fb1', '#3dbb6b', '#b7a8ff'], tilt = true } = {}) {
+function cards(digits, x, y, { w = 46, gap = 12, colors = ['#ffbf1f', '#3a97e8', '#ff8fb1', '#2ea35f', '#b7a8ff'], tilt = true } = {}) {
   return digits.map((d, i) => `<g transform="translate(${x + i * (w + gap)} ${y}) rotate(${tilt ? [-5, 4, -3, 6, -4][i % 5] : 0} ${w / 2} ${w * .65})">
     <rect width="${w}" height="${w * 1.3}" rx="9" fill="#fff" ${S}/><rect x="5" y="5" width="${w - 10}" height="${w * 1.3 - 10}" rx="6" fill="${colors[i % colors.length]}" opacity=".35"/>
     <text x="${w / 2}" y="${w * .9}" text-anchor="middle" ${HEAD} font-size="${w * .62}" fill="${INK}">${d}</text></g>`).join('');
@@ -60,7 +60,7 @@ const cardSvg = (digits, label) => {
 // place-value chart: heads e.g. ['Th','H','T','O'], rows of digits; hi = [row, col] cells to highlight
 function pvChart(heads, rows, { hi = [], label = 'Place-value chart', max = 360 } = {}) {
   const cw = 64, rh = 46, x0 = 10, y0 = 10;
-  const colours = ['#7b61ff', '#0f9d94', '#ff6b5b', '#f2a516', '#4aa8ff', '#3dbb6b'];
+  const colours = ['#7a4fd0', '#0c8b95', '#ee4b38', '#f09a0a', '#3a97e8', '#2ea35f'];
   let g = '';
   heads.forEach((hd, i) => {
     const c = colours[(heads.length - 1 - i) % colours.length];
@@ -80,13 +80,13 @@ function pvChart(heads, rows, { hi = [], label = 'Place-value chart', max = 360 
 const t05art = () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#e8f4ff"/>
   <rect x="18" y="18" width="250" height="150" rx="14" fill="#2f5d50" ${S}/><rect x="26" y="26" width="234" height="134" rx="9" fill="#356b5c"/>
   <text x="143" y="52" text-anchor="middle" ${HEAD} font-size="20" fill="#fff">16 × 102</text>
-  <rect x="44" y="66" width="150" height="62" fill="#0f9d94" stroke="#fff" stroke-width="3"/><rect x="194" y="66" width="34" height="62" fill="#ff6b5b" stroke="#fff" stroke-width="3"/>
+  <rect x="44" y="66" width="150" height="62" fill="#0c8b95" stroke="#fff" stroke-width="3"/><rect x="194" y="66" width="34" height="62" fill="#ee4b38" stroke="#fff" stroke-width="3"/>
   <text x="119" y="104" text-anchor="middle" ${BODY} font-size="16" fill="#fff">16 × 100</text>
   <text x="211" y="96" text-anchor="middle" ${BODY} font-size="12" fill="#fff">16</text><text x="211" y="111" text-anchor="middle" ${BODY} font-size="12" fill="#fff">× 2</text>
   <text x="143" y="150" text-anchor="middle" ${HEAD} font-size="19" fill="#ffe27a">1600 + 32 = 1632</text>
   <rect x="60" y="168" width="166" height="10" rx="4" fill="#c98b55" ${S}/>
   ${leo({ x: 312, y: 96, s: .58, pose: 'point' })}
-  <text x="300" y="206" text-anchor="middle" ${HEAD} font-size="15" fill="#0f7a73">No calculator!</text>`, 'A chalkboard shows 16 × 102 split into 16 × 100 and 16 × 2');
+  <text x="300" y="206" text-anchor="middle" ${HEAD} font-size="15" fill="#0a6b74">No calculator!</text>`, 'A chalkboard shows 16 × 102 split into 16 × 100 and 16 × 2');
 
 const t05 = {
   id: 't05',
@@ -99,10 +99,10 @@ const t05 = {
     setup: 'For the school intramurals, every Grade 4 learner gets a team T-shirt, and the print shop charges <b>₱15</b> to print the team logo on each one. Migo is helping Teacher Joy check the bills, but nobody has a calculator!',
     img: { src: 'img/p4/t05-explore.webp', alt: 'Migo helping Teacher Joy sort piles of new team T-shirts in the school office' },
     art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff6e4"/>
-      <path d="M0 0 h340 v52 h-340z" fill="#ffe0a3"/><path d="M14 52 h312" stroke="#ff6b5b" stroke-width="8" stroke-dasharray="22 12"/>
+      <path d="M0 0 h340 v52 h-340z" fill="#ffe0a3"/><path d="M14 52 h312" stroke="#ee4b38" stroke-width="8" stroke-dasharray="22 12"/>
       <text x="170" y="36" text-anchor="middle" ${HEAD} font-size="22" fill="${INK}">INTRAMURALS</text>
       ${A.table(108, 224, 220)}
-      ${tee(150, 199, .8, '#ff6b5b')}${tee(218, 199, .8, '#4aa8ff')}${tee(286, 199, .8, '#3dbb6b')}
+      ${tee(150, 199, .8, '#ee4b38')}${tee(218, 199, .8, '#3a97e8')}${tee(286, 199, .8, '#2ea35f')}
       ${tag(222, 96, '₱15')}
       <path d="M22 70 h130 q10 0 10 10 v22 q0 10 -10 10 h-96 l-14 12 l2 -12 h-22 q-10 0 -10 -10 v-22 q0 -10 10 -10z" fill="#fff" ${S}/>
       <text x="87" y="98" text-anchor="middle" ${HEAD} font-size="16" fill="${INK}">104 × ₱15 = ?</text>
@@ -170,11 +170,11 @@ const t05 = {
 /* ===================== Topic 6 ===================== */
 const t06art = () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#f1edff"/>
   <text x="180" y="34" text-anchor="middle" ${HEAD} font-size="19" fill="${INK}">Same digit, different value!</text>
-  ${['Th', 'H', 'T', 'O'].map((h, i) => `<rect x="${36 + i * 74}" y="46" width="66" height="30" rx="8" fill="${['#ff6b5b', '#f2a516', '#0f9d94', '#4aa8ff'][i]}" ${S} stroke-width="2.5"/>
+  ${['Th', 'H', 'T', 'O'].map((h, i) => `<rect x="${36 + i * 74}" y="46" width="66" height="30" rx="8" fill="${['#ee4b38', '#f09a0a', '#0c8b95', '#3a97e8'][i]}" ${S} stroke-width="2.5"/>
     <text x="${69 + i * 74}" y="67" text-anchor="middle" ${HEAD} font-size="16" fill="#fff">${h}</text>`).join('')}
   ${cards([7, 7, 7, 7], 45, 84, { w: 48, gap: 26, tilt: false })}
   ${['7000', '700', '70', '7'].map((t, i) => `<path d="M${69 + i * 74} 152 v16" stroke="${INK}" stroke-width="3" stroke-linecap="round"/><path d="M${63 + i * 74} 163 l6 7 l6 -7" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="${38 + i * 74}" y="174" width="62" height="30" rx="15" fill="#fff" ${S} stroke-width="2.5"/><text x="${69 + i * 74}" y="195" text-anchor="middle" ${HEAD} font-size="17" fill="${['#d6453a', '#b9780b', '#0f7a73', '#2a7fd4'][i]}">${t}</text>`).join('')}`,
+    <rect x="${38 + i * 74}" y="174" width="62" height="30" rx="15" fill="#fff" ${S} stroke-width="2.5"/><text x="${69 + i * 74}" y="195" text-anchor="middle" ${HEAD} font-size="17" fill="${['#c9261c', '#b9780b', '#0a6b74', '#2a7fd4'][i]}">${t}</text>`).join('')}`,
   'Four digit cards all showing 7, in the thousands, hundreds, tens and ones places, worth 7000, 700, 70 and 7');
 
 const rotTable = () => `<table class="tbl"><thead><tr><th>Number</th><th>H</th><th>T</th><th>O</th></tr></thead><tbody>
@@ -194,7 +194,7 @@ const t06 = {
     setup: 'At the barangay Family Day in their subdivision, Kidlat runs a "Math Magic" booth. He asks Tala to choose <b>three different digit cards</b>.',
     img: { src: 'img/p4/t06-explore.webp', alt: 'Kidlat showing cards at his Math Magic booth while Tala watches, amazed' },
     art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#eafaf0"/>
-      <rect x="70" y="14" width="200" height="40" rx="10" fill="#7b61ff" ${S}/><text x="170" y="41" text-anchor="middle" ${HEAD} font-size="20" fill="#fff">MATH MAGIC ✨</text>
+      <rect x="70" y="14" width="200" height="40" rx="10" fill="#7a4fd0" ${S}/><text x="170" y="41" text-anchor="middle" ${HEAD} font-size="20" fill="#fff">MATH MAGIC ✨</text>
       <rect x="78" y="76" width="184" height="36" rx="18" fill="#fff" ${S}/>
       <text x="170" y="100" text-anchor="middle" ${HEAD} font-size="17" fill="${INK}">472 + 724 + 247 = ?</text>
       <path d="M0 262 h340 v18 q0 20 -20 20 h-300 q-20 0 -20 -20z" fill="#cdebd6"/>

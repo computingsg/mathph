@@ -2,9 +2,9 @@
 import * as A from '../art.js';
 const { svg, kid, leo } = A;
 const INK = A.ink, S = A.stroke;
-const HEAD = 'font-family="Baloo 2, sans-serif" font-weight="800"';
-const BODY = 'font-family="Nunito, sans-serif" font-weight="800"';
-const TEAL = '#0f9d94', CORAL = '#ff6b5b', SUN = '#ffc94a', GRAPE = '#7b61ff', LEAF = '#3dbb6b', SKY = '#4aa8ff';
+const HEAD = 'font-family="Lilita One, sans-serif" font-weight="800"';
+const BODY = 'font-family="Andika, sans-serif" font-weight="800"';
+const TEAL = '#0c8b95', CORAL = '#ee4b38', SUN = '#ffbf1f', GRAPE = '#7a4fd0', LEAF = '#2ea35f', SKY = '#3a97e8';
 const GROUP_C = [SUN, SKY, GRAPE];          // 1-digit, 2-digit, 3-digit groups
 const GROUP_L = ['#fff1c7', '#d9ecff', '#e6e0ff'];
 
@@ -87,7 +87,7 @@ function seat(x, y, n, hi = false) {
 }
 // a single page (for rows of pages)
 function page(x, y, n, { w = 34, h = 44, stain = false, missing = false } = {}) {
-  if (missing) return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="none" stroke="${CORAL}" stroke-width="2.5" stroke-dasharray="5 4"/><text x="${x + w / 2}" y="${y + h - 10}" text-anchor="middle" ${HEAD} font-size="16" fill="#d6453a">?</text>`;
+  if (missing) return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="none" stroke="${CORAL}" stroke-width="2.5" stroke-dasharray="5 4"/><text x="${x + w / 2}" y="${y + h - 10}" text-anchor="middle" ${HEAD} font-size="16" fill="#c9261c">?</text>`;
   let g = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#fff" ${S} stroke-width="2.2"/>
     <path d="M${x + 6} ${y + 10} h${w - 12} M${x + 6} ${y + 18} h${w - 12}" stroke="#cfd7e4" stroke-width="3" stroke-linecap="round"/>
     <text x="${x + w / 2}" y="${y + h - 8}" text-anchor="middle" ${HEAD} font-size="14" fill="${INK}">${n}</text>`;
@@ -99,8 +99,8 @@ function page(x, y, n, { w = 34, h = 44, stain = false, missing = false } = {}) 
 const t23art = () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#eaf6ff"/>
   <text x="180" y="30" text-anchor="middle" ${HEAD} font-size="20" fill="${INK}">How many digits on the pages?</text>
   ${openBook(180, 52, '99', '100', { w: 118, h: 118, fs: 26 })}
-  <text x="98" y="204" text-anchor="middle" ${BODY} font-size="15" fill="#d6453a">2 digits</text>
-  <text x="262" y="204" text-anchor="middle" ${BODY} font-size="15" fill="#0f7a73">3 digits</text>
+  <text x="98" y="204" text-anchor="middle" ${BODY} font-size="15" fill="#c9261c">2 digits</text>
+  <text x="262" y="204" text-anchor="middle" ${BODY} font-size="15" fill="#0a6b74">3 digits</text>
   ${sticker(26, 66, 1, { c: SUN, s: 24, rot: -14 })}${sticker(30, 124, 0, { c: SKY, s: 24, rot: 10 })}
   ${sticker(334, 70, 9, { c: CORAL, s: 24, rot: 12, fg: '#fff' })}${sticker(330, 128, 7, { c: LEAF, s: 24, rot: -8, fg: '#fff' })}`,
 'An open book at pages 99 and 100: page 99 uses 2 digits and page 100 uses 3 digits, with loose digit stickers around it');
@@ -205,7 +205,7 @@ const t23 = {
       art: svg('0 0 400 92', `${[1, 2, 3].map((n, i) => page(8 + i * 42, 14, n, { w: 36, h: 48 })).join('')}<text x="137" y="46" ${HEAD} font-size="22" fill="${INK}">…</text>
         ${page(170, 14, 0, { missing: true, w: 36, h: 48 })}${page(210, 14, 0, { missing: true, w: 36, h: 48 })}<text x="255" y="46" ${HEAD} font-size="22" fill="${INK}">…</text>
         ${[58, 59, 60].map((n, i) => page(286 + i * 36, 14, n, { w: 32, h: 48 })).join('')}
-        <path d="M170 72 h76" stroke="${CORAL}" stroke-width="2.5"/><text x="208" y="88" text-anchor="middle" ${BODY} font-size="13" fill="#d6453a">one sheet torn out</text>`, 'Pages 1 to 60 of a book with one sheet, two neighbouring pages, missing somewhere in the middle', 'style="max-width:400px"'),
+        <path d="M170 72 h76" stroke="${CORAL}" stroke-width="2.5"/><text x="208" y="88" text-anchor="middle" ${BODY} font-size="13" fill="#c9261c">one sheet torn out</text>`, 'Pages 1 to 60 of a book with one sheet, two neighbouring pages, missing somewhere in the middle', 'style="max-width:400px"'),
       template: 'Smaller page: {0} &nbsp; Bigger page: {1}', blanks: [{ answer: 23, size: 'sm' }, { answer: 24, size: 'sm' }],
       hint: 'First add up all the page numbers from 1 to 60. Pair them: 1 + 60, 2 + 59, … What is missing from that total?',
       solution: ['Pair the pages: 1 + 60 = 61, 2 + 59 = 61, … There are 60 ÷ 2 = 30 pairs, so 1 + 2 + … + 60 = 30 × 61 = 1830.', 'The two torn-out pages add up to 1830 − 1783 = 47.', 'The two pages on one sheet are next to each other, so they are two numbers that differ by 1: (47 − 1) ÷ 2 = 23, and 23 + 1 = 24.', 'The sheet had pages <b>23 and 24</b>. (In a book the front of a sheet has an odd page and the back has the next even page, so 23 and 24 fit.)'] },

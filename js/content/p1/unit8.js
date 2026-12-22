@@ -63,7 +63,7 @@ const t23 = {
   explore: {
     setup: 'Kidlat has <b>12</b> candies. His sister Bugan has <b>6</b> candies. How many candies should Kidlat give her so that they have the <b>same</b>?',
     img: { src: 'img/p1/t23-explore.webp', alt: 'Kidlat sits on the floor sharing candies with his little sister, with a tin of candies between them.' },
-    art: () => bars([{ name: 'Sister', segs: [U(6, '#4aa8ff', '6')] }, { name: 'Kidlat', segs: [U(6, '#4aa8ff', '6'), U(3, '#ff6b5b', '3'), U(3, '#ffd27a', '3')] }], { u: 20, braces: [{ row: 1, from: 6, to: 12, text: '6 more' }], label: 'Bar model: sister 6; Kidlat 12, with his extra 6 split into 3 and 3' }),
+    art: () => bars([{ name: 'Sister', segs: [U(6, '#3a97e8', '6')] }, { name: 'Kidlat', segs: [U(6, '#3a97e8', '6'), U(3, '#ee4b38', '3'), U(3, '#ffd27a', '3')] }], { u: 20, braces: [{ row: 1, from: 6, to: 12, text: '6 more' }], label: 'Bar model: sister 6; Kidlat 12, with his extra 6 split into 3 and 3' }),
     steps: [
       { who: 'arjun', mood: 'think', text: 'I have 6 more than her. Do I give her all 6?' },
       { who: 'leo', mood: 'teach', text: 'Then you would have 6 and she would have 12. Now <b>she</b> has more! Look at the bars.' },
@@ -80,7 +80,7 @@ const t23 = {
   ],
   practice: [
     { id: 'a', level: 1, type: 'blanks', prompt: 'Migo has <b>8</b> stickers. Tala has <b>4</b>. How many should Migo give Tala so that they have the same?',
-      art: bars([{ name: 'Tala', segs: [U(4, '#4aa8ff', '4')] }, { name: 'Migo', segs: [U(4, '#4aa8ff', '4'), U(2, '#ff6b5b'), U(2, '#ffd27a')] }], { u: 24, braces: [{ row: 1, from: 4, to: 8, text: '4 more' }], label: 'Bar model: Tala 4, Migo 8 with an extra 4 split in two' }),
+      art: bars([{ name: 'Tala', segs: [U(4, '#3a97e8', '4')] }, { name: 'Migo', segs: [U(4, '#3a97e8', '4'), U(2, '#ee4b38'), U(2, '#ffd27a')] }], { u: 24, braces: [{ row: 1, from: 4, to: 8, text: '4 more' }], label: 'Bar model: Tala 4, Migo 8 with an extra 4 split in two' }),
       template: '{0} stickers', blanks: [{ answer: 2 }], hint: 'The difference is 4. Give half.', solution: ['8 − 4 = 4. Half of 4 is 2.', 'He gives <b>2</b>: then both have 6.'] },
     { id: 'b', level: 1, type: 'blanks', prompt: 'For the town fiesta, Kidlat\'s Nanay fills two plates with puto for the neighbors. One plate has <b>10</b> and the other has <b>6</b>. After moving some so that both plates are the same, how many puto are on each plate?',
       template: '{0} puto', blanks: [{ answer: 8 }], hint: 'Altogether 16. Half each.', solution: ['10 + 6 = 16 puto altogether.', 'Half of 16 is <b>8</b> on each plate (move 2).'] },
@@ -93,7 +93,7 @@ const t23 = {
     { id: 'f', level: 2, type: 'blanks', prompt: 'Three friends have <b>5</b>, <b>7</b> and <b>9</b> stickers. The friend with 9 gives some to the friend with 5 so that <b>all three</b> have the same. How many does she give?',
       template: '{0} stickers', blanks: [{ answer: 2 }], hint: 'Everyone should end up with the middle number.', solution: ['5 + 7 + 9 = 21, and 21 shared by 3 is 7 each.', 'The friend with 9 gives <b>2</b> to the friend with 5.'] },
     { id: 'g', level: 3, type: 'blanks', prompt: 'Migo gives Amina <b>4</b> cards. Now they have the <b>same</b>. How many <b>more</b> cards did Migo have than Amina at first?',
-      art: bars([{ name: 'Amina', segs: [U(5, '#4aa8ff')] }, { name: 'Migo', segs: [U(5, '#4aa8ff'), U(4, '#ff6b5b', '4'), U(4, '#ffd27a', '4')] }], { u: 20, label: 'Bar model: Migo had two parts of 4 more than Amina' }),
+      art: bars([{ name: 'Amina', segs: [U(5, '#3a97e8')] }, { name: 'Migo', segs: [U(5, '#3a97e8'), U(4, '#ee4b38', '4'), U(4, '#ffd27a', '4')] }], { u: 20, label: 'Bar model: Migo had two parts of 4 more than Amina' }),
       template: '{0} more', blanks: [{ answer: 8 }], hint: 'The 4 he gave is only half of the difference.', solution: ['Giving 4 makes them equal, so 4 is half of the difference.', 'The difference was 4 + 4 = <b>8</b>.'] },
     { id: 'h', level: 3, type: 'blanks', prompt: 'For Eid\'l Fitr, three jars hold <b>12</b>, <b>8</b> and <b>4</b> cookies. Amina\'s Lola moves cookies so all three jars are the same. What is the <b>fewest</b> number of cookies she must move?',
       template: '{0} cookies', blanks: [{ answer: 4 }], hint: 'Each jar should have 8.', solution: ['12 + 8 + 4 = 24, so each jar needs 8.', 'Move 4 cookies from the first jar to the third: <b>4</b> cookies.'] },
@@ -111,7 +111,7 @@ const t24 = {
   explore: {
     setup: 'Tala and Kidlat have <b>10</b> marbles altogether. Tala has <b>2 more</b> than Kidlat. How many marbles does each of them have?',
     img: { src: 'img/p1/t24-explore.webp', alt: 'Tala and Kidlat squat on the ground outside a nipa hut and play holen (marbles) around a ring drawn in the soil.' },
-    art: () => bars([{ name: 'Kidlat', segs: [U(4, '#4aa8ff', '?')] }, { name: 'Tala', segs: [U(4, '#4aa8ff', '?'), U(2, '#ff6b5b', '2')] }], { u: 26, braces: [{ row: 1, from: 4, to: 6, text: '2 more', top: true }], label: 'Bar model: Kidlat one part; Tala one part and 2 more; 10 altogether' }),
+    art: () => bars([{ name: 'Kidlat', segs: [U(4, '#3a97e8', '?')] }, { name: 'Tala', segs: [U(4, '#3a97e8', '?'), U(2, '#ee4b38', '2')] }], { u: 26, braces: [{ row: 1, from: 4, to: 6, text: '2 more', top: true }], label: 'Bar model: Kidlat one part; Tala one part and 2 more; 10 altogether' }),
     steps: [
       { who: 'chloe', mood: 'think', text: '10 altogether… 5 and 5? But then I wouldn\'t have 2 more.' },
       { who: 'leo', mood: 'teach', text: 'Look at the bars. Take away Tala\'s <b>extra 2</b>: 10 − 2 = 8.' },
@@ -130,7 +130,7 @@ const t24 = {
     { id: 'a', level: 1, type: 'blanks', prompt: 'Two numbers add up to <b>8</b>. One is <b>2 more</b> than the other. What are they?',
       template: 'bigger {0}, smaller {1}', blanks: [{ answer: 5 }, { answer: 3 }], hint: '8 − 2 = 6. Half of 6?', solution: ['8 − 2 = 6, and half of 6 is 3.', 'Smaller <b>3</b>, bigger 3 + 2 = <b>5</b>.'] },
     { id: 'b', level: 1, type: 'blanks', prompt: 'Migo and Amina have <b>12</b> stickers altogether. Migo has <b>4 more</b> than Amina. How many does each have?',
-      art: bars([{ name: 'Amina', segs: [U(4, '#4aa8ff', '?')] }, { name: 'Migo', segs: [U(4, '#4aa8ff', '?'), U(4, '#ff6b5b', '4')] }], { u: 22, label: 'Bar model: Amina one part; Migo one part and 4 more; 12 altogether' }),
+      art: bars([{ name: 'Amina', segs: [U(4, '#3a97e8', '?')] }, { name: 'Migo', segs: [U(4, '#3a97e8', '?'), U(4, '#ee4b38', '4')] }], { u: 22, label: 'Bar model: Amina one part; Migo one part and 4 more; 12 altogether' }),
       template: 'Migo {0}, Amina {1}', blanks: [{ answer: 8 }, { answer: 4 }], hint: '12 − 4 = 8. Half of 8?', solution: ['12 − 4 = 8. Half of 8 is 4: Amina has 4.', 'Migo has 4 + 4 = <b>8</b>.'] },
     { id: 'c', level: 1, type: 'blanks', prompt: 'Two boxes hold <b>15</b> pencils altogether. The red box has <b>3 more</b> than the blue box. How many in each?',
       template: 'red {0}, blue {1}', blanks: [{ answer: 9 }, { answer: 6 }], hint: '15 − 3 = 12.', solution: ['15 − 3 = 12, half is 6: blue has 6.', 'Red has 6 + 3 = <b>9</b>.'] },

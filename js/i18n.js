@@ -87,6 +87,18 @@ export async function translateTopic(id, topic, level) {
 
 // ---------- the Filipino dictionary for the site shell ----------
 export const FIL = {
+  "Hop on, math thinkers!": "Sakay na, math thinkers!",
+  "Free math-thinking practice from Grade 1 to Grade 6, set around the Philippines and built on DepEd's MATATAG curriculum.": "Libreng pagsasanay sa pag-iisip sa matematika mula Baitang 1 hanggang Baitang 6, sa mga tagpo sa iba't ibang dako ng Pilipinas at batay sa kurikulum na MATATAG ng DepEd.",
+  "Pick your route": "Piliin ang iyong ruta",
+  "Math in Philippine life": "Matematika sa buhay-Pilipino",
+  "{0} stars collected here": "{0} bituin ang naipon dito",
+  "The sari-sari store": "Ang sari-sari store",
+  "Banaue rice terraces": "Hagdan-hagdang palayan ng Banaue",
+  "Sinulog, Cebu City": "Sinulog, Lungsod ng Cebu",
+  "A beach in Palawan": "Isang dalampasigan sa Palawan",
+  "Chocolate Hills, Bohol": "Chocolate Hills, Bohol",
+  "Intramuros, Manila": "Intramuros, Maynila",
+  "Amina, Migo, Kidlat and Tala wave from the windows of a jeepney painted with stars and flowers": "Kumakaway sina Amina, Migo, Kidlat at Tala mula sa mga bintana ng dyip na may pintang mga bituin at bulaklak",
   // top bar, footer, levels
   'Skip to content': 'Lumaktaw sa nilalaman',
   'PH Math Thinkers home': 'Pangunahing pahina ng PH Math Thinkers',
@@ -158,16 +170,16 @@ export const FIL = {
     "Narito na ang Baitang 6! Hatid ni Tarsi ang tarsier ang mga bilang na mas mababa sa sero, matatalinong shortcut sa bilog, mga pagkakaayos, mga kamay ng orasan, mga problema sa pagtutulungan at marami pang iba, sa iba't ibang lugar sa Pilipinas.",
   'Amina, Migo, Kidlat and Tala sorting pebbles, seeds and leaves into groups on a woven mat in front of the Chocolate Hills in Bohol':
     'Sina Amina, Migo, Kidlat at Tala na nagpapangkat-pangkat ng mga bato, buto at dahon sa isang banig sa harap ng Chocolate Hills sa Bohol',
-  'Amina, Migo, Kidlat and Tala packing candies and pandesal into paper bags at a sari-sari store while a jeepney waits nearby':
-    'Sina Amina, Migo, Kidlat at Tala na naglalagay ng kendi at pandesal sa mga supot na papel sa isang sari-sari store habang may jeep na nakaparada sa malapit',
-  'Amina, Migo, Kidlat and Tala measuring and sketching the Banaue rice terraces from a stone path':
-    'Sina Amina, Migo, Kidlat at Tala na sumusukat at gumuguhit ng Banaue Rice Terraces mula sa isang daang bato',
-  'Amina, Migo, Kidlat and Tala solving a pattern-tile puzzle at a table while Sinulog dancers parade past in Cebu City':
-    'Sina Amina, Migo, Kidlat at Tala na lumulutas ng palaisipan ng may-padron na tisa sa isang mesa habang dumaraan ang mga mananayaw ng Sinulog sa Cebu City',
-  'Amina, Migo, Kidlat and Tala planning a route on a hand-drawn map on the old stone walls of Intramuros, with a kalesa nearby':
-    'Sina Amina, Migo, Kidlat at Tala na nagpaplano ng ruta sa isang mapang iginuhit-kamay sa ibabaw ng lumang pader na bato ng Intramuros, may kalesa sa malapit',
-  'Amina, Migo, Kidlat and Tala marking out a circle with sticks, string and shells on a white-sand beach in Palawan':
-    'Sina Amina, Migo, Kidlat at Tala na bumubuo ng bilog gamit ang mga patpat, tali at kabibe sa isang dalampasigang may puting buhangin sa Palawan',
+  'Migo and Amina pack pandesal into paper bags at the counter of a sari-sari store, under strips of colorful sachets':
+    'Naglalagay sina Migo at Amina ng pandesal sa mga supot na papel sa sari-sari store, sa ilalim ng nakasabit na makukulay na sachet',
+  'Kidlat sketches the Banaue rice terraces while Tala stretches a measuring rope along a stone wall':
+    'Iginuguhit ni Kidlat ang hagdan-hagdang palayan ng Banaue habang inilalatag ni Tala ang panukat na lubid sa pader na bato',
+  'Tala and Migo build a pattern from colorful tiles while Sinulog dancers with candles and drums pass an old church in Cebu City':
+    'Bumubuo sina Tala at Migo ng padron mula sa makukulay na tisa habang dumaraan sa lumang simbahan sa Lungsod ng Cebu ang mga mananayaw ng Sinulog na may mga kandila at tambol',
+  'Amina and Kidlat trace a route on a hand-drawn map on a stone wall in Intramuros while a kalesa passes by':
+    'Tinutunton nina Amina at Kidlat ang ruta sa mapang iginuhit-kamay sa ibabaw ng pader na bato sa Intramuros habang may dumaraang kalesa',
+  'Migo and Tala pull strings tied to a stick at the center of a big circle of seashells on a beach in Palawan':
+    'Hinihila nina Migo at Tala ang mga taling nakatali sa patpat sa gitna ng malaking bilog ng mga kabibe sa dalampasigan sa Palawan',
   // topic page
   "That page isn't ready yet": 'Hindi pa handa ang pahinang iyan',
   'Back to all grades': 'Bumalik sa lahat ng baitang',

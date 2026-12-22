@@ -3,20 +3,20 @@ import * as A from '../../art.js';
 import { frac } from '../../format.js';
 const { svg, kid, leo } = A;
 const INK = A.ink;
-const T = (x, y, s, txt, { size = 16, fill = INK, anchor = 'middle', font = 'Nunito, sans-serif', weight = 800 } = {}) =>
+const T = (x, y, s, txt, { size = 16, fill = INK, anchor = 'middle', font = 'Andika, sans-serif', weight = 800 } = {}) =>
   `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="${font}" font-weight="${weight}" font-size="${size}" fill="${fill}">${txt}</text>`;
 
 /* ---------- shared drawing helpers for this unit ---------- */
 // a little potted plant
-const pot = (x, y, c = '#3dbb6b') => `<g transform="translate(${x} ${y})"><path d="M-9 0 h18 l-3 14 h-12z" fill="#e0794a" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/><path d="M0 0 q-12 -6 -10 -16 q8 2 10 12 q2 -12 10 -14 q2 10 -10 18z" fill="${c}" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/></g>`;
+const pot = (x, y, c = '#2ea35f') => `<g transform="translate(${x} ${y})"><path d="M-9 0 h18 l-3 14 h-12z" fill="#e0794a" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/><path d="M0 0 q-12 -6 -10 -16 q8 2 10 12 q2 -12 10 -14 q2 10 -10 18z" fill="${c}" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/></g>`;
 // a chair seen from the front
-const chair = (x, y, c = '#4aa8ff') => `<g transform="translate(${x} ${y})"><rect x="-8" y="-14" width="16" height="12" rx="3" fill="${c}" stroke="${INK}" stroke-width="2"/><rect x="-9" y="-2" width="18" height="5" rx="2" fill="${c}" stroke="${INK}" stroke-width="2"/><path d="M-7 3 v8 M7 3 v8" stroke="${INK}" stroke-width="2"/></g>`;
+const chair = (x, y, c = '#3a97e8') => `<g transform="translate(${x} ${y})"><rect x="-8" y="-14" width="16" height="12" rx="3" fill="${c}" stroke="${INK}" stroke-width="2"/><rect x="-9" y="-2" width="18" height="5" rx="2" fill="${c}" stroke="${INK}" stroke-width="2"/><path d="M-7 3 v8 M7 3 v8" stroke="${INK}" stroke-width="2"/></g>`;
 
 // factor-pair "rainbow": numbers in a row with arcs joining each pair that multiplies to n
 function factorRainbow(n, { w = 340 } = {}) {
   const fs = []; for (let d = 1; d <= n; d++) if (n % d === 0) fs.push(d);
   const gap = (w - 40) / (fs.length - 1), x = i => 20 + i * gap, base = 120;
-  const cols = ['#ff6b5b', '#f2a516', '#3dbb6b', '#4aa8ff', '#7b61ff', '#0f9d94'];
+  const cols = ['#ee4b38', '#f09a0a', '#2ea35f', '#3a97e8', '#7a4fd0', '#0c8b95'];
   let arcs = '';
   for (let i = 0; i < Math.floor(fs.length / 2); i++) {
     const j = fs.length - 1 - i, r = (x(j) - x(i)) / 2;
@@ -24,7 +24,7 @@ function factorRainbow(n, { w = 340 } = {}) {
   }
   const mid = fs.length % 2 ? `<circle cx="${x((fs.length - 1) / 2)}" cy="${base - 6}" r="17" fill="none" stroke="${cols[Math.floor(fs.length / 2) % 6]}" stroke-width="4" stroke-dasharray="5 4"/>` : '';
   const nums = fs.map((f, i) => T(x(i), base, 0, f, { size: 18 })).join('');
-  return svg(`0 0 ${w} 150`, arcs + mid + nums + T(w / 2, 145, 0, `Factors of ${n} joined in pairs that multiply to ${n}`, { size: 13, fill: '#56627a', weight: 700 }), `Factor pairs of ${n}`, `style="max-width:${w + 40}px"`);
+  return svg(`0 0 ${w} 150`, arcs + mid + nums + T(w / 2, 145, 0, `Factors of ${n} joined in pairs that multiply to ${n}`, { size: 13, fill: '#4a5478', weight: 700 }), `Factor pairs of ${n}`, `style="max-width:${w + 40}px"`);
 }
 
 /* ===================== Topic 2: Factors and Multiples ===================== */
@@ -37,15 +37,15 @@ const t02 = {
     ${A.cloud(250, 18, .6)}${A.hdb(14, 30, 70, 130, '#ffe3b3', 6)}
     <path d="M0 150 h360 v50 a20 20 0 0 1 -20 20 h-320 a20 20 0 0 1 -20 -20z" fill="#bfe8c9"/>
     <rect x="132" y="66" width="214" height="146" rx="14" fill="#fff8ea" stroke="${INK}" stroke-width="2.5"/>
-    ${[0, 1, 2].map(r => [0, 1, 2, 3].map(c => pot(166 + c * 48, 98 + r * 40, ['#3dbb6b', '#2fa35b', '#58c97c'][r])).join('')).join('')}
-    <rect x="150" y="16" width="190" height="36" rx="18" fill="#0f9d94"/>
-    ${T(245, 40, 0, '3 rows of 4 = 12', { size: 18, fill: '#fff', font: 'Baloo 2, sans-serif' })}
+    ${[0, 1, 2].map(r => [0, 1, 2, 3].map(c => pot(166 + c * 48, 98 + r * 40, ['#2ea35f', '#2fa35b', '#58c97c'][r])).join('')).join('')}
+    <rect x="150" y="16" width="190" height="36" rx="18" fill="#0c8b95"/>
+    ${T(245, 40, 0, '3 rows of 4 = 12', { size: 18, fill: '#fff', font: 'Lilita One, sans-serif' })}
     ${kid('arjun', { x: 70, y: 96, s: .8, pose: 'wave' })}`, 'Kidlat beside 12 potted plants arranged in 3 rows of 4 at a rooftop garden'),
   explore: {
     setup: 'It\'s the school\'s Buwan ng Wika program! Teacher Joy needs <b>36 chairs</b> in the school hall for the parents watching the folk dances. She wants <b>equal rows</b>, with no chair left over.',
     img: { src: 'img/p5/t02-explore.webp', alt: 'Learners helping a teacher arrange chairs into equal rows in a school hall, with children in traditional costumes in the background' },
     art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff6e4"/>
-      ${[0, 1, 2, 3].map(r => [0, 1, 2, 3, 4, 5, 6, 7, 8].map(c => chair(60 + c * 30, 40 + r * 34, ['#ff6b5b', '#4aa8ff', '#ffc94a', '#3dbb6b'][r])).join('')).join('')}
+      ${[0, 1, 2, 3].map(r => [0, 1, 2, 3, 4, 5, 6, 7, 8].map(c => chair(60 + c * 30, 40 + r * 34, ['#ee4b38', '#3a97e8', '#ffbf1f', '#2ea35f'][r])).join('')).join('')}
       ${kid('chloe', { x: 90, y: 190, s: .7, pose: 'think', mood: 'think' })}${leo({ x: 240, y: 196, s: .66, pose: 'point' })}`, 'Tala and Tarsi with 36 chairs in 4 rows of 9'),
     steps: [
       { who: 'chloe', mood: 'think', text: 'Can we do rows of 4? 36 ÷ 4 = 9 exactly, so yes: <b>4 rows of 9</b>.' },
@@ -114,13 +114,13 @@ function ladder(rows, last, { hl = true } = {}) {
   let g = '';
   rows.forEach(([d, a, b], i) => {
     const y = 10 + i * h;
-    g += T(36, y + 24, 0, d, { size: 20, fill: hl ? '#d6453a' : INK });
+    g += T(36, y + 24, 0, d, { size: 20, fill: hl ? '#c9261c' : INK });
     g += `<path d="M50 ${y + 2} v${h - 2} h140" fill="none" stroke="${INK}" stroke-width="2.5"/>`;
     g += T(95, y + 24, 0, a, { size: 20 }) + T(155, y + 24, 0, b, { size: 20 });
   });
   const y = 10 + rows.length * h;
-  g += `<rect x="70" y="${y + 2}" width="110" height="30" rx="8" fill="#fff4d1" stroke="#f2a516" stroke-width="2"/>`;
-  g += T(95, y + 24, 0, last[0], { size: 20, fill: '#0b7a73' }) + T(155, y + 24, 0, last[1], { size: 20, fill: '#0b7a73' });
+  g += `<rect x="70" y="${y + 2}" width="110" height="30" rx="8" fill="#fff4d1" stroke="#f09a0a" stroke-width="2"/>`;
+  g += T(95, y + 24, 0, last[0], { size: 20, fill: '#0a6b74' }) + T(155, y + 24, 0, last[1], { size: 20, fill: '#0a6b74' });
   return svg(`0 0 ${W} ${H}`, g, 'Ladder (short division) method', 'style="max-width:240px"');
 }
 // a w × h rectangle (in cm) cut into s × s squares, drawn to scale
@@ -129,7 +129,7 @@ function squareGrid(w, h, s, k = 5) {
   let g = `<rect x="10" y="10" width="${W}" height="${H}" fill="#ffe3b3" stroke="${INK}" stroke-width="3"/>`;
   for (let x = s; x < w; x += s) g += `<path d="M${10 + x * k} 10 v${H}" stroke="#e0794a" stroke-width="1.6"/>`;
   for (let y = s; y < h; y += s) g += `<path d="M10 ${10 + y * k} h${W}" stroke="#e0794a" stroke-width="1.6"/>`;
-  g += `<rect x="10" y="10" width="${s * k}" height="${s * k}" fill="#ff6b5b" opacity=".55"/>`;
+  g += `<rect x="10" y="10" width="${s * k}" height="${s * k}" fill="#ee4b38" opacity=".55"/>`;
   g += T(10 + W / 2, H + 34, 0, `${w} cm`, { size: 15 }) + T(W + 18, 14 + H / 2, 0, `${h} cm`, { size: 15, anchor: 'start' });
   return svg(`0 0 ${W + 76} ${H + 44}`, g, `${w} cm by ${h} cm cut into ${s} cm squares`, `style="max-width:${W + 80}px"`);
 }
@@ -142,17 +142,17 @@ const t03 = {
   skills: ['GCF', 'LCM', 'Ladder method'],
   art: () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#e6f3ff"/>
     <rect x="18" y="150" width="324" height="48" rx="10" fill="#c9cfdc" stroke="${INK}" stroke-width="2.5"/>
-    <rect x="16" y="16" width="328" height="44" rx="10" fill="#23304a"/>
-    ${T(180, 35, 0, 'Route 10 · every 12 min', { size: 13, fill: '#ffc94a' })}${T(180, 53, 0, 'Route 63 · every 15 min', { size: 13, fill: '#c9b8ff' })}
-    <g transform="translate(40 78)"><rect width="128" height="62" rx="12" fill="#3dbb6b" stroke="${INK}" stroke-width="2.5"/><rect x="10" y="10" width="26" height="20" rx="4" fill="#cfefff"/><rect x="42" y="10" width="26" height="20" rx="4" fill="#cfefff"/><rect x="74" y="10" width="26" height="20" rx="4" fill="#cfefff"/><rect x="104" y="10" width="18" height="34" rx="4" fill="#cfefff"/><circle cx="28" cy="64" r="10" fill="${INK}"/><circle cx="100" cy="64" r="10" fill="${INK}"/>${T(56, 52, 0, '10', { size: 16, fill: '#fff' })}</g>
-    <g transform="translate(196 78)"><rect width="128" height="62" rx="12" fill="#7b61ff" stroke="${INK}" stroke-width="2.5"/><rect x="10" y="10" width="26" height="20" rx="4" fill="#cfefff"/><rect x="42" y="10" width="26" height="20" rx="4" fill="#cfefff"/><rect x="74" y="10" width="26" height="20" rx="4" fill="#cfefff"/><rect x="104" y="10" width="18" height="34" rx="4" fill="#cfefff"/><circle cx="28" cy="64" r="10" fill="${INK}"/><circle cx="100" cy="64" r="10" fill="${INK}"/>${T(56, 52, 0, '63', { size: 16, fill: '#fff' })}</g>
-    ${T(180, 188, 0, 'Together again in … minutes?', { size: 16, font: 'Baloo 2, sans-serif' })}`, 'Two buses at a bus terminal with different departure intervals'),
+    <rect x="16" y="16" width="328" height="44" rx="10" fill="#17224d"/>
+    ${T(180, 35, 0, 'Route 10 · every 12 min', { size: 13, fill: '#ffbf1f' })}${T(180, 53, 0, 'Route 63 · every 15 min', { size: 13, fill: '#c9b8ff' })}
+    <g transform="translate(40 78)"><rect width="128" height="62" rx="12" fill="#2ea35f" stroke="${INK}" stroke-width="2.5"/><rect x="10" y="10" width="26" height="20" rx="4" fill="#cfefff"/><rect x="42" y="10" width="26" height="20" rx="4" fill="#cfefff"/><rect x="74" y="10" width="26" height="20" rx="4" fill="#cfefff"/><rect x="104" y="10" width="18" height="34" rx="4" fill="#cfefff"/><circle cx="28" cy="64" r="10" fill="${INK}"/><circle cx="100" cy="64" r="10" fill="${INK}"/>${T(56, 52, 0, '10', { size: 16, fill: '#fff' })}</g>
+    <g transform="translate(196 78)"><rect width="128" height="62" rx="12" fill="#7a4fd0" stroke="${INK}" stroke-width="2.5"/><rect x="10" y="10" width="26" height="20" rx="4" fill="#cfefff"/><rect x="42" y="10" width="26" height="20" rx="4" fill="#cfefff"/><rect x="74" y="10" width="26" height="20" rx="4" fill="#cfefff"/><rect x="104" y="10" width="18" height="34" rx="4" fill="#cfefff"/><circle cx="28" cy="64" r="10" fill="${INK}"/><circle cx="100" cy="64" r="10" fill="${INK}"/>${T(56, 52, 0, '63', { size: 16, fill: '#fff' })}</g>
+    ${T(180, 188, 0, 'Together again in … minutes?', { size: 16, font: 'Lilita One, sans-serif' })}`, 'Two buses at a bus terminal with different departure intervals'),
   explore: {
     img: { src: 'img/p5/t03-explore.webp', alt: 'Tita Lorna holds up a cloth painted with diamond patterns while two children paint leaves on fabric in an open barangay hall.' },
     setup: 'At the barangay hall\'s fabric-painting class, Tita Lorna has a piece of cloth <b>42 cm</b> long and <b>30 cm</b> wide. She wants to cut it into <b>squares that are as big as possible</b>, all the same size, with no cloth wasted.',
     art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff0f5"/>
-      <g transform="translate(44 44)">${(() => { let g = ''; const k = 6; g += `<rect width="${42 * k}" height="${30 * k}" fill="#ffc94a" stroke="${INK}" stroke-width="3"/>`; for (let i = 0; i < 7; i++) for (let j = 0; j < 5; j++) if ((i + j) % 2 === 0) g += `<rect x="${i * 36}" y="${j * 36}" width="36" height="36" fill="#ff8a7a" opacity=".55"/>`; for (let i = 0; i < 7; i++) for (let j = 0; j < 5; j++) g += `<circle cx="${i * 36 + 18}" cy="${j * 36 + 18}" r="7" fill="none" stroke="#7b61ff" stroke-width="2"/>`; return g; })()}</g>
-      ${T(170, 32, 0, '42 cm × 30 cm cloth', { size: 16, font: 'Baloo 2, sans-serif' })}
+      <g transform="translate(44 44)">${(() => { let g = ''; const k = 6; g += `<rect width="${42 * k}" height="${30 * k}" fill="#ffbf1f" stroke="${INK}" stroke-width="3"/>`; for (let i = 0; i < 7; i++) for (let j = 0; j < 5; j++) if ((i + j) % 2 === 0) g += `<rect x="${i * 36}" y="${j * 36}" width="36" height="36" fill="#ff8a7a" opacity=".55"/>`; for (let i = 0; i < 7; i++) for (let j = 0; j < 5; j++) g += `<circle cx="${i * 36 + 18}" cy="${j * 36 + 18}" r="7" fill="none" stroke="#7a4fd0" stroke-width="2"/>`; return g; })()}</g>
+      ${T(170, 32, 0, '42 cm × 30 cm cloth', { size: 16, font: 'Lilita One, sans-serif' })}
       ${kid('aisyah', { x: 110, y: 238, s: .44, pose: 'wave' })}${kid('weiming', { x: 230, y: 238, s: .44, pose: 'think', mood: 'think' })}`, 'A 42 cm by 30 cm piece of batik cloth with a pattern of squares'),
     steps: [
       { who: 'aisyah', mood: 'think', text: 'The side of each square must fit <b>exactly</b> into 42 cm <b>and</b> into 30 cm. So it must be a factor of both numbers: a <b>common factor</b>.' },
@@ -217,14 +217,14 @@ function sieve(n = 50) {
   let g = '';
   for (let k = 1; k <= n; k++) {
     const x = 6 + ((k - 1) % cols) * c, y = 6 + Math.floor((k - 1) / cols) * c, p = isPrime(k);
-    g += `<rect x="${x}" y="${y}" width="${c - 4}" height="${c - 4}" rx="7" fill="${p ? '#ffc94a' : k === 1 ? '#e0f0ff' : '#f1f3f7'}" stroke="${p ? INK : '#c9d0dc'}" stroke-width="${p ? 2.2 : 1.4}"/>`;
+    g += `<rect x="${x}" y="${y}" width="${c - 4}" height="${c - 4}" rx="7" fill="${p ? '#ffbf1f' : k === 1 ? '#e0f0ff' : '#f1f3f7'}" stroke="${p ? INK : '#c9d0dc'}" stroke-width="${p ? 2.2 : 1.4}"/>`;
     g += T(x + (c - 4) / 2, y + 21, 0, k, { size: 14, fill: p ? INK : '#9aa3b5' });
-    if (!p && k > 1) g += `<path d="M${x + 6} ${y + c - 10} L${x + c - 10} ${y + 6}" stroke="#ff6b5b" stroke-width="2" opacity=".7"/>`;
+    if (!p && k > 1) g += `<path d="M${x + 6} ${y + c - 10} L${x + c - 10} ${y + 6}" stroke="#ee4b38" stroke-width="2" opacity=".7"/>`;
   }
   return svg(`0 0 ${cols * c + 8} ${rows * c + 8}`, g, `Sieve of numbers 1 to ${n} with the primes highlighted`, 'style="max-width:380px"');
 }
 // kakanin arranged as an a × b rectangle
-function kuehArray(a, b, label, col = '#3dbb6b') {
+function kuehArray(a, b, label, col = '#2ea35f') {
   const r = 9, gap = 22;
   let g = '';
   for (let i = 0; i < a; i++) for (let j = 0; j < b; j++) g += `<circle cx="${16 + j * gap}" cy="${16 + i * gap}" r="${r}" fill="${col}" stroke="${INK}" stroke-width="2"/>`;
@@ -240,18 +240,18 @@ const t04 = {
   img: { src: 'img/p5/t04-banner.webp', alt: 'Learners racing to the finish line at the school intramurals while classmates cheer' },
   art: () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#fff6e4"/>
     <g transform="translate(22 30)">${kuehArray(3, 4, '12 = 3 × 4 ✓ rectangle', '#ff8fb1')}</g>
-    <g transform="translate(22 140)">${kuehArray(1, 7, '7: only 1 row!', '#3dbb6b')}</g>
+    <g transform="translate(22 140)">${kuehArray(1, 7, '7: only 1 row!', '#2ea35f')}</g>
     ${leo({ x: 286, y: 92, s: .72, pose: 'point', mood: 'happy' })}`, 'Twelve kakanin in a 3 by 4 rectangle and seven kakanin that only fit in one row'),
   explore: {
     img: { src: 'img/p5/t04-explore.webp', alt: 'A grandmother and her granddaughter at a night-market stall with trays of kakanin arranged in rectangles' },
     setup: 'Tala is helping at her Lola\'s kakanin stall at the night market in Cebu City. Lola likes every tray to be a <b>rectangle with at least 2 rows</b>, and every row the same length.',
     art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#eef8ff"/>
       <rect x="20" y="22" width="300" height="118" rx="12" fill="#fff" stroke="${INK}" stroke-width="2.5"/>
-      <g transform="translate(34 34)">${kuehArray(2, 6, '2 × 6', '#ff8fb1')}</g><g transform="translate(200 34)">${kuehArray(3, 4, '3 × 4', '#ffc94a')}</g>
+      <g transform="translate(34 34)">${kuehArray(2, 6, '2 × 6', '#ff8fb1')}</g><g transform="translate(200 34)">${kuehArray(3, 4, '3 × 4', '#ffbf1f')}</g>
       ${T(170, 160, 0, '12 kakanin: many rectangles', { size: 15 })}
       <rect x="20" y="176" width="300" height="56" rx="12" fill="#fff" stroke="${INK}" stroke-width="2.5"/>
-      <g transform="translate(26 186)">${kuehArray(1, 13, '', '#3dbb6b')}</g>
-      ${T(170, 258, 0, '13 kakanin: only one long row!', { size: 15, fill: '#d6453a' })}
+      <g transform="translate(26 186)">${kuehArray(1, 13, '', '#2ea35f')}</g>
+      ${T(170, 258, 0, '13 kakanin: only one long row!', { size: 15, fill: '#c9261c' })}
       ${kid('chloe', { x: 300, y: 254, s: .3, pose: 'think', mood: 'think' })}`, '12 kakanin arranged as 2 by 6 and 3 by 4, and 13 kakanin in a single row'),
     steps: [
       { who: 'chloe', text: '12 kakanin are easy: 2 rows of 6, or 3 rows of 4. But 13 kakanin? 13 ÷ 2, 13 ÷ 3, 13 ÷ 4 … nothing works. They only fit in <b>one long row</b>!' },
@@ -326,7 +326,7 @@ function factorTree(tree, { col = 46, dy = 58 } = {}) {
   }
   function node(v, x, y, prime) {
     const r = String(v).length > 3 ? 22 : 18;
-    g += `<circle cx="${x}" cy="${y}" r="${r}" fill="${prime ? '#ffc94a' : '#e0f0ff'}" stroke="${INK}" stroke-width="2.5"/>` + T(x, y + 5, 0, v, { size: String(v).length > 2 ? 13 : 16 });
+    g += `<circle cx="${x}" cy="${y}" r="${r}" fill="${prime ? '#ffbf1f' : '#e0f0ff'}" stroke="${INK}" stroke-width="2.5"/>` + T(x, y + 5, 0, v, { size: String(v).length > 2 ? 13 : 16 });
   }
   draw(tree, 10, 26);
   return svg(`0 0 ${W} ${H}`, g, 'Factor tree (prime factors in yellow)', `style="max-width:${W + 20}px"`);
@@ -405,8 +405,8 @@ const t06 = {
   intro: 'Can you tell whether a big number divides exactly by 3, 4, 8, 9 or 11 <b>without</b> doing the division? Learn the detective rules, then use them to recover smudged digits!',
   skills: ['Divisibility rules', 'Digit sums', 'Missing digits'],
   art: () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#eef8ff"/>
-    ${[['3672', '#ffc94a'], ['7392', '#ff8fb1'], ['4851', '#cdeee0']].map(([n, c], i) => `<rect x="${22 + i * 82}" y="36" width="70" height="44" rx="10" fill="${c}" stroke="${INK}" stroke-width="2.5"/>${T(57 + i * 82, 66, 0, n, { size: 18 })}`).join('')}
-    <circle cx="110" cy="150" r="34" fill="#dff3ff" stroke="${INK}" stroke-width="5"/><path d="M134 174 l30 30" stroke="${INK}" stroke-width="9" stroke-linecap="round"/>${T(110, 158, 0, '÷ 9 ?', { size: 18, fill: '#d6453a' })}
+    ${[['3672', '#ffbf1f'], ['7392', '#ff8fb1'], ['4851', '#cdeee0']].map(([n, c], i) => `<rect x="${22 + i * 82}" y="36" width="70" height="44" rx="10" fill="${c}" stroke="${INK}" stroke-width="2.5"/>${T(57 + i * 82, 66, 0, n, { size: 18 })}`).join('')}
+    <circle cx="110" cy="150" r="34" fill="#dff3ff" stroke="${INK}" stroke-width="5"/><path d="M134 174 l30 30" stroke="${INK}" stroke-width="9" stroke-linecap="round"/>${T(110, 158, 0, '÷ 9 ?', { size: 18, fill: '#c9261c' })}
     ${leo({ x: 290, y: 120, s: .72, pose: 'point', mood: 'think' })}`, 'Number cards and a magnifying glass, with Tarsi the tarsier'),
   explore: {
     img: { src: 'img/p5/t06-explore.webp', alt: 'Two children examining a smudged receipt at a neighborhood sari-sari store' },
@@ -538,15 +538,15 @@ const t07 = {
 };
 
 const OP = (c, sym) => `<span style="color:${c};font-weight:900">${sym}</span>`;
-const STAR = OP('#7b61ff', '☆'), DIA = OP('#ff6b5b', '◇'), HASH = OP('#0f9d94', '⊕'), TRI = OP('#f2a516', '△');
+const STAR = OP('#7a4fd0', '☆'), DIA = OP('#ee4b38', '◇'), HASH = OP('#0c8b95', '⊕'), TRI = OP('#f09a0a', '△');
 // code machine picture: a, b in → rule → out
 function machine(a, b, rule, out) {
-  return svg('0 0 340 120', `<rect x="96" y="18" width="150" height="84" rx="16" fill="#7b61ff" stroke="${INK}" stroke-width="3"/>
+  return svg('0 0 340 120', `<rect x="96" y="18" width="150" height="84" rx="16" fill="#7a4fd0" stroke="${INK}" stroke-width="3"/>
     <rect x="110" y="40" width="122" height="40" rx="8" fill="#fff"/>${T(171, 66, 0, rule, { size: 15 })}
     <rect x="14" y="26" width="60" height="30" rx="8" fill="#fff4d1" stroke="${INK}" stroke-width="2.5"/>${T(44, 47, 0, a, { size: 16 })}
     <rect x="14" y="66" width="60" height="30" rx="8" fill="#fff4d1" stroke="${INK}" stroke-width="2.5"/>${T(44, 87, 0, b, { size: 16 })}
     <path d="M76 41 h18 M76 81 h18 M248 60 h20" stroke="${INK}" stroke-width="3" marker-end=""/>
-    <rect x="270" y="42" width="60" height="36" rx="10" fill="#3dbb6b" stroke="${INK}" stroke-width="2.5"/>${T(300, 66, 0, out, { size: 17, fill: '#fff' })}`, 'Code machine', 'style="max-width:380px"');
+    <rect x="270" y="42" width="60" height="36" rx="10" fill="#2ea35f" stroke="${INK}" stroke-width="2.5"/>${T(300, 66, 0, out, { size: 17, fill: '#fff' })}`, 'Code machine', 'style="max-width:380px"');
 }
 
 /* ===================== Topic 8: Make-Your-Own Operations ===================== */
@@ -618,7 +618,7 @@ const t08 = {
 const stairs = n => { const f = [1, 1]; for (let i = 2; i <= n; i++) f[i] = f[i - 1] + f[i - 2]; return f[n]; };
 function _unusedStairsPic(paths) {
   // up to 4 steps, each path drawn as hops
-  const col = ['#ff6b5b', '#0f9d94', '#7b61ff', '#f2a516', '#4aa8ff'];
+  const col = ['#ee4b38', '#0c8b95', '#7a4fd0', '#f09a0a', '#3a97e8'];
   let g = '';
   for (let k = 0; k < 4; k++) g += `<rect x="${20 + k * 60}" y="${150 - (k + 1) * 30}" width="${300 - k * 60 - 20}" height="${(k + 1) * 30}" fill="${k % 2 ? '#e3e9f2' : '#f1f4f9'}" stroke="${INK}" stroke-width="2"/>`;
   paths.forEach((p, i) => {
@@ -697,7 +697,7 @@ const S1 = {
 /* ===================== Math in Life: Tingi or Big Bottle? ===================== */
 // 20 small pouches beside one 1 L bottle (the same amount of oil)
 function pouches(n, unit, bottle) {
-  const word = (x, y, s, size = 14) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="${size}" fill="${INK}">${s}</text>`;
+  const word = (x, y, s, size = 14) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Lilita One, sans-serif" font-weight="800" font-size="${size}" fill="${INK}">${s}</text>`;
   let g = '';
   for (let i = 0; i < n; i++) {
     const x = 12 + (i % 5) * 32, y = 12 + Math.floor(i / 5) * 36;
@@ -705,7 +705,7 @@ function pouches(n, unit, bottle) {
   }
   g += word(88, 178, `${n} × ₱${unit} = ₱${n * unit}`);
   g += word(196, 88, '=', 24);
-  g += `<path d="M242 14 h20 v22 q16 8 16 24 v84 q0 8 -8 8 h-36 q-8 0 -8 -8 v-84 q0 -16 16 -24z" fill="#ffd96b" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><rect x="239" y="8" width="26" height="12" rx="3" fill="#ff6b5b" stroke="${INK}" stroke-width="2.5"/>` + word(252, 110, '1 L', 18) + word(252, 178, `₱${bottle}`);
+  g += `<path d="M242 14 h20 v22 q16 8 16 24 v84 q0 8 -8 8 h-36 q-8 0 -8 -8 v-84 q0 -16 16 -24z" fill="#ffd96b" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><rect x="239" y="8" width="26" height="12" rx="3" fill="#ee4b38" stroke="${INK}" stroke-width="2.5"/>` + word(252, 110, '1 L', 18) + word(252, 178, `₱${bottle}`);
   return svg('0 0 310 190', g, `${n} small pouches cost ₱${n * unit}. One 1 L bottle holds the same amount and costs ₱${bottle}.`, 'style="max-width:310px"');
 }
 // sizes above, prices below; no words, so it needs no translation
@@ -715,7 +715,7 @@ const L4 = {
   title: 'Math in Life: Tingi or Big Bottle?',
   intro: 'At a sari-sari store you can buy <b>tingi</b>: one egg, one sachet of shampoo, one small pouch of oil. Is the small pack really cheaper? A <b>unit price</b> gives you a fair way to compare.',
   skills: ['Unit price', 'Dividing money', 'Choosing wisely'],
-  img: { src: 'img/p5/l4-banner.webp', alt: 'Tala holds out coins at the window of a sari-sari store in Cebu, where strips of colorful sachets hang above jars of candy.' },
+  img: { src: 'img/p5/l4-banner.webp', alt: 'At a sari-sari store in Cebu, Tala holds a small sachet in one hand and a big bottle of cooking oil in the other while the storekeeper smiles.' },
   explore: {
     img: { src: 'img/p5/l4-explore.webp', alt: 'At the kitchen table, Tala holds up a tiny pouch of cooking oil beside a tall bottle of oil while Migo takes notes.' },
     setup: 'Nanay needs cooking oil. Aling Nena\'s sari-sari store sells a small <b>50 mL</b> pouch for <b>₱16</b>. A <b>1 L</b> bottle costs <b>₱170</b>. Which one is the better buy?',

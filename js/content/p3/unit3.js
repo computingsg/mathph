@@ -8,8 +8,8 @@ function sudoku(rows, { box = [2, 2], mark = [], s = 44, label = '' } = {}) {
   let g = `<rect x="6" y="6" width="${n * s}" height="${n * s}" fill="#fff"/>`;
   rows.forEach((row, r) => [...row].forEach((ch, c) => {
     const m = mark.find(q => q.r === r && q.c === c), x = 6 + c * s, y = 6 + r * s;
-    if (m) g += `<rect x="${x + 2}" y="${y + 2}" width="${s - 4}" height="${s - 4}" rx="6" fill="#fff4d1"/>` + T(x + s / 2, y + s / 2 + 7, m.label, { size: 20, fill: '#ff6b5b', font: 'Baloo 2, sans-serif' });
-    else if (ch !== '.') g += T(x + s / 2, y + s / 2 + 8, ch, { size: 22, font: 'Baloo 2, sans-serif' });
+    if (m) g += `<rect x="${x + 2}" y="${y + 2}" width="${s - 4}" height="${s - 4}" rx="6" fill="#fff4d1"/>` + T(x + s / 2, y + s / 2 + 7, m.label, { size: 20, fill: '#ee4b38', font: 'Lilita One, sans-serif' });
+    else if (ch !== '.') g += T(x + s / 2, y + s / 2 + 8, ch, { size: 22, font: 'Lilita One, sans-serif' });
   }));
   for (let i = 0; i <= n; i++) {
     const thickR = i % box[0] === 0, thickC = i % box[1] === 0;
@@ -24,9 +24,9 @@ function pairArcs(nums, pairs, { label = '', ops = null } = {}) {
   let g = '';
   pairs.forEach(([i, j], k) => {
     const x1 = 10 + i * w + w / 2, x2 = 10 + j * w + w / 2, h = 16 + 10 * k;
-    g += `<path d="M${x1} 52 V${52 - 8} Q${(x1 + x2) / 2} ${52 - 8 - h} ${x2} ${52 - 8} V52" fill="none" stroke="${['#ff6b5b', '#4aa8ff', '#3dbb6b', '#7b61ff'][k % 4]}" stroke-width="3"/>`;
+    g += `<path d="M${x1} 52 V${52 - 8} Q${(x1 + x2) / 2} ${52 - 8 - h} ${x2} ${52 - 8} V52" fill="none" stroke="${['#ee4b38', '#3a97e8', '#2ea35f', '#7a4fd0'][k % 4]}" stroke-width="3"/>`;
   });
-  nums.forEach((t, i) => { g += T(10 + i * w + w / 2, 76, String(t), { size: 18, font: 'Baloo 2, sans-serif' }); if (ops && i < nums.length - 1) g += T(10 + (i + 1) * w, 76, ops[i], { size: 18, fill: '#4a5670' }); });
+  nums.forEach((t, i) => { g += T(10 + i * w + w / 2, 76, String(t), { size: 18, font: 'Lilita One, sans-serif' }); if (ops && i < nums.length - 1) g += T(10 + (i + 1) * w, 76, ops[i], { size: 18, fill: '#4a5670' }); });
   return svg(`0 0 ${W} 88`, g, label || `The numbers ${nums.join(', ')} with arcs joining friendly pairs`, `style="max-width:${Math.min(W, 440)}px"`);
 }
 
@@ -305,7 +305,7 @@ const BILL = { 50: '#ffc2b8', 100: '#cdbdf5', 200: '#c4ecc9' };
 function money(list, { label = '' } = {}) {
   let x = 8, g = '';
   for (const v of list) {
-    if (v >= 50) { g += `<rect x="${x}" y="10" width="76" height="40" rx="5" fill="${BILL[v]}" stroke="${INK}" stroke-width="2.5"/>` + T(x + 38, 36, '₱' + v, { size: 17, font: 'Baloo 2, sans-serif' }); x += 84; }
+    if (v >= 50) { g += `<rect x="${x}" y="10" width="76" height="40" rx="5" fill="${BILL[v]}" stroke="${INK}" stroke-width="2.5"/>` + T(x + 38, 36, '₱' + v, { size: 17, font: 'Lilita One, sans-serif' }); x += 84; }
     else { const r = v >= 10 ? 22 : v === 5 ? 20 : 17; g += `<circle cx="${x + r}" cy="30" r="${r}" fill="${v === 20 || v === 10 ? '#ffe3a1' : '#e3e8f0'}" stroke="${INK}" stroke-width="2.5"/>` + T(x + r, 35, '₱' + v, { size: 13 }); x += 2 * r + 8; }
   }
   return svg(`0 0 ${x} 60`, g, label || 'Money: ' + list.map(v => '₱' + v).join(', '), `style="max-width:${x}px"`);
@@ -313,7 +313,7 @@ function money(list, { label = '' } = {}) {
 // the road: the first 4 km as one block, then one block for each extra km
 function road(km, { label = '' } = {}) {
   const u = 34, extra = km - 4, W = km * u + 20;
-  let g = `<rect x="10" y="24" width="${4 * u}" height="34" fill="#ffd27a" stroke="${INK}" stroke-width="2.5"/>` + T(10 + 2 * u, 46, '₱14', { size: 16, font: 'Baloo 2, sans-serif' }) + T(10 + 2 * u, 16, '4 km', { size: 13 });
+  let g = `<rect x="10" y="24" width="${4 * u}" height="34" fill="#ffd27a" stroke="${INK}" stroke-width="2.5"/>` + T(10 + 2 * u, 46, '₱14', { size: 16, font: 'Lilita One, sans-serif' }) + T(10 + 2 * u, 16, '4 km', { size: 13 });
   for (let i = 0; i < extra; i++) { const x = 10 + (4 + i) * u; g += `<rect x="${x}" y="24" width="${u}" height="34" fill="#b8e6ff" stroke="${INK}" stroke-width="2.5"/>` + T(x + u / 2, 46, '₱2', { size: 13 }) + T(x + u / 2, 16, '1 km', { size: 11 }); }
   return svg(`0 0 ${W} 66`, g, label || `A ${km} km ride: ₱14 for the first 4 km, then ₱2 for each of ${extra} more km`, `style="max-width:${W}px"`);
 }

@@ -3,19 +3,19 @@
 import * as A from '../art.js';
 const { svg, kid, leo } = A;
 const INK = A.ink, S = A.stroke;
-const F = 'font-family="Nunito, sans-serif" font-weight="800"';
-const FB = 'font-family="Baloo 2, sans-serif" font-weight="800"';
+const F = 'font-family="Andika, sans-serif" font-weight="800"';
+const FB = 'font-family="Lilita One, sans-serif" font-weight="800"';
 const r1 = v => Math.round(v * 10) / 10;
 const tx = (x, y, t, { size = 14, fill = INK, anchor = 'middle', b = false } = {}) =>
   `<text x="${r1(x)}" y="${r1(y)}" text-anchor="${anchor}" ${b ? FB : F} font-size="${size}" fill="${fill}">${t}</text>`;
 let uid = 0;
 const nid = p => `u13${p}${++uid}`;
 
-const TEAL = '#0f9d94', TEAL_D = '#0f7a73', TEAL_L = '#dff6f3';
-const CORAL = '#ff6b5b', CORAL_D = '#d6453a', CORAL_L = '#ffe4e0';
-const GRAPE = '#7b61ff', GRAPE_D = '#5a43d6', GRAPE_L = '#ece8ff';
-const SUN = '#ffc94a', SUN_D = '#b07800', SUN_L = '#fff4d1';
-const LEAF = '#3dbb6b', SKY = '#4aa8ff', SOFT = '#56627a';
+const TEAL = '#0c8b95', TEAL_D = '#0a6b74', TEAL_L = '#dff6f3';
+const CORAL = '#ee4b38', CORAL_D = '#c9261c', CORAL_L = '#ffe4e0';
+const GRAPE = '#7a4fd0', GRAPE_D = '#5a43d6', GRAPE_L = '#ece8ff';
+const SUN = '#ffbf1f', SUN_D = '#b07800', SUN_L = '#fff4d1';
+const LEAF = '#2ea35f', SKY = '#3a97e8', SOFT = '#4a5478';
 
 // rounded panel with clipped contents
 function panel(W, H, inner, bg = '#f3faff') {
@@ -64,7 +64,7 @@ const onTrail = (seg, t) => {
 };
 const banner = () => {
   const path = 'M30 212 ' + TRAIL.map(([, a, b, c]) => `C${a.join(' ')} ${b.join(' ')} ${c.join(' ')}`).join(' ');
-  const cp = [[onTrail(0, .4), '1', TEAL], [onTrail(1, .1), '2', CORAL], [onTrail(2, .05), '3', GRAPE], [onTrail(2, .95), '4', '#f2a516']];
+  const cp = [[onTrail(0, .4), '1', TEAL], [onTrail(1, .1), '2', CORAL], [onTrail(2, .05), '3', GRAPE], [onTrail(2, .95), '4', '#f09a0a']];
   const [cx, cy] = onTrail(0, .8);
   return svg('0 0 360 220', panel(360, 220, `
     <circle cx="326" cy="70" r="18" fill="#ffd45c"/>
@@ -85,7 +85,7 @@ const banner = () => {
 
 /* ---------- explore pictures ---------- */
 const exploreScene = () => svg('0 0 340 300', panel(340, 300, `
-  <defs><linearGradient id="u13sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2f6b"/><stop offset="1" stop-color="#7b61ff"/></linearGradient></defs>
+  <defs><linearGradient id="u13sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2f6b"/><stop offset="1" stop-color="#7a4fd0"/></linearGradient></defs>
   <rect width="340" height="300" fill="url(#u13sky)"/>
   ${firework(70, 50, 30, SUN)}${firework(250, 40, 26, CORAL)}${firework(160, 74, 20, '#8fe3ff')}
   <g fill="#3a3f78" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round">
@@ -102,7 +102,7 @@ const exploreScene = () => svg('0 0 340 300', panel(340, 300, `
 // the four steps of problem solving, as a 2 x 2 card
 const fourSteps = () => {
   const items = [['1', 'Understand', 'Facts and goal', TEAL, TEAL_L], ['2', 'Make a plan', 'Which unit helps?', CORAL, CORAL_L],
-    ['3', 'Carry it out', 'Work step by step', GRAPE, GRAPE_L], ['4', 'Check', 'Does it fit?', '#f2a516', SUN_L]];
+    ['3', 'Carry it out', 'Work step by step', GRAPE, GRAPE_L], ['4', 'Check', 'Does it fit?', '#f09a0a', SUN_L]];
   const g = items.map(([n, t, s, c, l], i) => {
     const x = 6 + (i % 2) * 166, y = 6 + Math.floor(i / 2) * 70;
     return `<rect x="${x}" y="${y}" width="160" height="62" rx="12" fill="${l}" stroke="${c}" stroke-width="3"/>
@@ -142,7 +142,7 @@ const tickets = svg('0 0 320 96', `
 
 const scoreboard = () => {
   const rows = [['Tamaraw', '?'], ['Eagle', '?  (3 marks fewer)'], ['Tarsier', '13 → 21'], ['Pangolin', '?'], ['Kingfisher', '?']];
-  let g = `<rect x="4" y="4" width="292" height="214" rx="14" fill="#23304a"/>` + tx(150, 32, 'MATH WEEK QUIZ', { size: 18, b: true, fill: SUN });
+  let g = `<rect x="4" y="4" width="292" height="214" rx="14" fill="#17224d"/>` + tx(150, 32, 'MATH WEEK QUIZ', { size: 18, b: true, fill: SUN });
   rows.forEach(([t, s], i) => {
     const y = 46 + i * 30;
     g += `<rect x="18" y="${y}" width="264" height="24" rx="6" fill="#36456a"/>` + tx(30, y + 18, 'Team ' + t, { size: 14, anchor: 'start', fill: '#fff' }) +
@@ -188,7 +188,7 @@ const pentagram = ({ ans = false } = {}) => {
     'style="max-width:300px"');
 };
 
-const STRIPE = { R: '#e1282e', W: '#ffffff', B: '#2f6fd6', Y: '#ffc94a' };
+const STRIPE = { R: '#e1282e', W: '#ffffff', B: '#2f6fd6', Y: '#ffbf1f' };
 const bannerQ = svg('0 0 320 150', `
   <path d="M20 14 v120" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>
   ${[0, 1, 2].map(i => `<rect x="24" y="${16 + i * 34}" width="160" height="34" fill="#f4f6fb" ${S} stroke-width="2.4"/>${tx(104, 39 + i * 34, i === 0 ? 'top' : i === 1 ? 'middle' : 'bottom', { size: 14, fill: '#9aa6bd' })}`).join('')}
@@ -198,7 +198,7 @@ const bannerQ = svg('0 0 320 150', `
   'A banner with three blank stripes and four pots of paint: red, white, blue and yellow', 'style="max-width:340px"');
 const bannerSol = svg('0 0 370 120', `
   ${[['4 choices', 'any color'], ['3 choices', 'not the top color'], ['3 choices', 'not the middle color']].map(([a, b], i) => `<rect x="10" y="${8 + i * 34}" width="110" height="34" fill="${[STRIPE.R, STRIPE.W, STRIPE.R][i]}" ${S} stroke-width="2.4"/>
-    ${tx(134, 30 + i * 34, `<tspan fill="${CORAL_D}" font-family="Baloo 2, sans-serif">${a}</tspan>  ${b}`, { size: 14, anchor: 'start' })}`).join('')}`,
+    ${tx(134, 30 + i * 34, `<tspan fill="${CORAL_D}" font-family="Lilita One, sans-serif">${a}</tspan>  ${b}`, { size: 14, anchor: 'start' })}`).join('')}`,
   'Top stripe 4 choices, middle stripe 3 choices, bottom stripe 3 choices. Example banner: red, white, red', 'style="max-width:400px"');
 
 // bar model for the polvoron question

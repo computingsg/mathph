@@ -2,16 +2,16 @@
 import * as A from '../art.js';
 const { svg, kid, leo } = A;
 const INK = A.ink, S = A.stroke;
-const F = 'font-family="Nunito, sans-serif" font-weight="800"';
-const FB = 'font-family="Baloo 2, sans-serif" font-weight="800"';
+const F = 'font-family="Andika, sans-serif" font-weight="800"';
+const FB = 'font-family="Lilita One, sans-serif" font-weight="800"';
 const tx = (x, y, t, { size = 14, fill = INK, anchor = 'middle', b = false } = {}) =>
   `<text x="${x}" y="${y}" text-anchor="${anchor}" ${b ? FB : F} font-size="${size}" fill="${fill}">${t}</text>`;
 const r1 = v => Math.round(v * 10) / 10;
 let uid = 0;
 const nid = p => `u7${p}${++uid}`;
 
-const TEAL = '#0f9d94', TEAL_D = '#0f7a73', TEAL_L = '#dff6f3';
-const CORAL = '#ff6b5b', CORAL_D = '#d6453a', CORAL_L = '#ffe4e0';
+const TEAL = '#0c8b95', TEAL_D = '#0a6b74', TEAL_L = '#dff6f3';
+const CORAL = '#ee4b38', CORAL_D = '#c9261c', CORAL_L = '#ffe4e0';
 
 // rounded panel with clipped contents
 function panel(W, H, inner, bg = '#f3faff') {
@@ -70,7 +70,7 @@ function flowTwoRows(r1n, r2n, caps, label) {
 
 /* ---------- transfer pictures ---------- */
 // a person: a cast kid (key) or a coloured circle with an initial
-function person(x, y, { key, name, color = '#7b61ff', above = false }) {
+function person(x, y, { key, name, color = '#7a4fd0', above = false }) {
   if (key) return kid(key, { x, y: y - 6, s: .42 }) + tx(x, above ? y - 32 : y + 60, name, { size: 15, b: true });
   return `<circle cx="${x}" cy="${y}" r="25" fill="${color}" ${S}/>` + tx(x, y + 8, name[0], { size: 22, fill: '#fff', b: true }) + tx(x, y + 46, name, { size: 15, b: true });
 }
@@ -95,7 +95,7 @@ function curveArrow(P, Q, bend, { col = CORAL, label = '', r = 34, lsize = 13, l
 function revTable(names, rows, { hi = -1 } = {}) {
   const td = 'style="padding:4px 7px;line-height:1.2"';
   const body = rows.map((r, i) => r.step
-    ? `<tr><td colspan="${names.length + 1}" style="padding:2px 8px;text-align:left;font-size:13px;color:#56627a;background:#fafcff">↓ ${r.step}</td></tr>`
+    ? `<tr><td colspan="${names.length + 1}" style="padding:2px 8px;text-align:left;font-size:13px;color:#4a5478;background:#fafcff">↓ ${r.step}</td></tr>`
     : `<tr><th ${td}>${r.label}</th>${r.cells.map(c => `<td ${td} class="${i === hi ? 'hl' : ''}">${c == null ? '<span style="color:#9aa6bd">?</span>' : c}</td>`).join('')}</tr>`).join('');
   return `<table class="tbl" style="font-size:15px"><thead><tr><th ${td}></th>${names.map(n => `<th ${td}>${n}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table>`;
 }
@@ -104,27 +104,27 @@ const cv = (v, how) => `<b>${v}</b>${how ? `<br><small style="white-space:nowrap
 /* ---------- props ---------- */
 function purse(x, y, s = 1, color = CORAL) {
   return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-30 -8 q0 -14 14 -14 h32 q14 0 14 14 v26 q0 10 -10 10 h-40 q-10 0 -10 -10z" fill="${color}" ${S}/>
-    <path d="M-30 -2 h60" stroke="#fff" stroke-width="2.5" opacity=".6"/><circle cx="-5" cy="-23" r="4" fill="#ffc94a" ${S} stroke-width="2"/><circle cx="5" cy="-23" r="4" fill="#ffc94a" ${S} stroke-width="2"/></g>`;
+    <path d="M-30 -2 h60" stroke="#fff" stroke-width="2.5" opacity=".6"/><circle cx="-5" cy="-23" r="4" fill="#ffbf1f" ${S} stroke-width="2"/><circle cx="5" cy="-23" r="4" fill="#ffbf1f" ${S} stroke-width="2"/></g>`;
 }
 function coin(x, y, r = 9) {
-  return `<circle cx="${x}" cy="${y}" r="${r}" fill="#ffc94a" ${S} stroke-width="2.2"/><text x="${x}" y="${y + r * .42}" text-anchor="middle" ${FB} font-size="${r * .75}" fill="#b07800">₱</text>`;
+  return `<circle cx="${x}" cy="${y}" r="${r}" fill="#ffbf1f" ${S} stroke-width="2.2"/><text x="${x}" y="${y + r * .42}" text-anchor="middle" ${FB} font-size="${r * .75}" fill="#b07800">₱</text>`;
 }
 function basket(x, y) {
   return `<g transform="translate(${x} ${y})">
     <path d="M-20 -14 q-4 -22 8 -28 M-6 -14 q2 -26 12 -26 M8 -14 q8 -20 18 -18" fill="none" stroke="#2c9654" stroke-width="5" stroke-linecap="round"/>
-    <path d="M-12 -40 q-10 -4 -6 -10 q8 2 6 10z M6 -40 q-2 -10 6 -10 q4 6 -6 10z" fill="#3dbb6b" ${S} stroke-width="2"/>
+    <path d="M-12 -40 q-10 -4 -6 -10 q8 2 6 10z M6 -40 q-2 -10 6 -10 q4 6 -6 10z" fill="#2ea35f" ${S} stroke-width="2"/>
     <path d="M14 -18 q12 -14 18 -8" fill="none" stroke="#e1484b" stroke-width="6" stroke-linecap="round"/>
-    <ellipse cx="-14" cy="-16" rx="9" ry="6" fill="#7b61ff" ${S} stroke-width="2"/>
+    <ellipse cx="-14" cy="-16" rx="9" ry="6" fill="#7a4fd0" ${S} stroke-width="2"/>
     <path d="M-30 -14 h60 l-8 30 h-44z" fill="#e0a060" ${S}/><path d="M-26 -2 h52 M-24 8 h48" stroke="${INK}" stroke-width="2" opacity=".5"/>
     <path d="M-22 -14 q22 -34 44 0" fill="none" ${S}/></g>`;
 }
 function plateRice(x, y, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="6" rx="34" ry="9" fill="#fff" ${S}/>
     <path d="M-20 4 q0 -18 20 -18 q20 0 20 18z" fill="#fffdf4" ${S} stroke-width="2.4"/>
-    <path d="M2 -2 l20 -6 q6 4 2 10 l-20 4z" fill="#f6d28b" ${S} stroke-width="2"/><path d="M-26 0 l8 -6 l4 6z" fill="#3dbb6b" ${S} stroke-width="1.6"/></g>`;
+    <path d="M2 -2 l20 -6 q6 4 2 10 l-20 4z" fill="#f6d28b" ${S} stroke-width="2"/><path d="M-26 0 l8 -6 l4 6z" fill="#2ea35f" ${S} stroke-width="1.6"/></g>`;
 }
 function stickerSheet(x, y, rot = 0) {
-  const st = [['#ff6b5b', '★'], ['#4aa8ff', '♥'], ['#3dbb6b', '★'], ['#ffc94a', '●']];
+  const st = [['#ee4b38', '★'], ['#3a97e8', '♥'], ['#2ea35f', '★'], ['#ffbf1f', '●']];
   return `<g transform="translate(${x} ${y}) rotate(${rot})"><rect x="-22" y="-16" width="44" height="32" rx="5" fill="#fff" ${S} stroke-width="2.4"/>
     ${st.map(([c, t], i) => `<circle cx="${-11 + (i % 2) * 22}" cy="${-7 + Math.floor(i / 2) * 14}" r="6" fill="${c}"/>`).join('')}</g>`;
 }
@@ -142,12 +142,12 @@ function dispenser(x, y, label, level = .6, color = '#e8c77a') {
 function tank(x, y, label, fish = 3) {
   let f = '';
   for (let i = 0; i < fish; i++) {
-    const fx = r1(-24 + i * 48 / Math.max(1, fish - 1)), fy = 4 + (i % 2) * 12, c = ['#ff6b5b', '#ffc94a', '#7b61ff', '#4aa8ff'][i % 4];
+    const fx = r1(-24 + i * 48 / Math.max(1, fish - 1)), fy = 4 + (i % 2) * 12, c = ['#ee4b38', '#ffbf1f', '#7a4fd0', '#3a97e8'][i % 4];
     f += `<g transform="translate(${fx} ${fy})"><path d="M-8 0 q8 -8 16 0 q-8 8 -16 0z" fill="${c}" stroke="${INK}" stroke-width="1.6"/><path d="M8 0 l7 -5 v10z" fill="${c}" stroke="${INK}" stroke-width="1.6"/></g>`;
   }
   return `<g transform="translate(${x} ${y})"><rect x="-42" y="-28" width="84" height="58" rx="6" fill="#bfe6ff" ${S}/>
     <rect x="-42" y="-28" width="84" height="10" fill="#fff" opacity=".7"/>
-    <path d="M-36 30 q6 -14 2 -22 M32 30 q-6 -12 0 -20" fill="none" stroke="#3dbb6b" stroke-width="4" stroke-linecap="round"/>${f}
+    <path d="M-36 30 q6 -14 2 -22 M32 30 q-6 -12 0 -20" fill="none" stroke="#2ea35f" stroke-width="4" stroke-linecap="round"/>${f}
     <rect x="-46" y="30" width="92" height="9" rx="3" fill="#c98b55" ${S} stroke-width="2.4"/>
     ${tx(0, 58, label, { size: 16, b: true })}</g>`;
 }
@@ -157,8 +157,8 @@ const stickerSwap = () => {
   const W = 340, H = 192;
   const g = person(56, 92, { key: 'weiming', name: 'Migo', above: true }) + person(284, 92, { key: 'chloe', name: 'Tala', above: true }) +
     curveArrow({ x: 100, y: 82 }, { x: 240, y: 82 }, 34, { label: '① doubles Tala\'s', col: TEAL, r: 4, lout: 13 }) +
-    curveArrow({ x: 240, y: 122 }, { x: 100, y: 122 }, 30, { label: '② doubles Migo\'s', col: '#7b61ff', r: 4, lout: 13 }) +
-    tx(W / 2, 184, '40 stickers altogether · end: the same number each', { size: 13, fill: '#56627a' });
+    curveArrow({ x: 240, y: 122 }, { x: 100, y: 122 }, 30, { label: '② doubles Migo\'s', col: '#7a4fd0', r: 4, lout: 13 }) +
+    tx(W / 2, 184, '40 stickers altogether · end: the same number each', { size: 13, fill: '#4a5478' });
   return svg(`0 0 ${W} ${H}`, panel(W, H, g, '#fffaf0'), 'Migo gives Tala stickers, then Tala gives Migo stickers', 'style="max-width:400px"');
 };
 const swapRows = (s, m) => [
@@ -178,10 +178,10 @@ const t20 = {
   img: { src: 'img/p4/t20-banner.webp', alt: 'A family shares rice, chicken and soup at a round table in a busy food court.' },
   art: () => svg('0 0 360 220', panel(360, 220, `
     ${A.cloud(250, 4, .55)}
-    ${[[12, 'start'], [134, 'at the market'], [256, 'end']].map(([x, c]) => `<rect x="${x}" y="14" width="92" height="110" rx="14" fill="#fff" ${S}/>` + tx(x + 46, 116, c, { size: 13, fill: '#56627a' })).join('')}
+    ${[[12, 'start'], [134, 'at the market'], [256, 'end']].map(([x, c]) => `<rect x="${x}" y="14" width="92" height="110" rx="14" fill="#fff" ${S}/>` + tx(x + 46, 116, c, { size: 13, fill: '#4a5478' })).join('')}
     ${purse(58, 76, 1)}${tx(58, 44, '?', { size: 34, fill: CORAL_D, b: true })}
     ${basket(180, 88)}
-    ${purse(290, 78, .8, '#7b61ff')}${coin(324, 62)}${coin(326, 84)}${tx(296, 50, '₱90', { size: 24, b: true })}
+    ${purse(290, 78, .8, '#7a4fd0')}${coin(324, 62)}${coin(326, 84)}${tx(296, 50, '₱90', { size: 24, b: true })}
     ${arrowH(108, 130, 69, TEAL, 4)}${arrowH(230, 252, 69, TEAL, 4)}
     ${pill(122, 140, 'spend half', { fill: TEAL_L, color: TEAL_D, stroke: TEAL, size: 13 })}${pill(238, 140, 'spend ₱50', { fill: TEAL_L, color: TEAL_D, stroke: TEAL, size: 13 })}
     <path d="M302 160 q0 36 -40 36 H98 q-40 0 -40 -36" fill="none" stroke="${INK}" stroke-width="9" stroke-linecap="round"/>
@@ -196,7 +196,7 @@ const t20 = {
       <rect width="340" height="22" fill="#cfd8e6"/>${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path d="M${i * 44 + 10} 0 v22" stroke="#b3bfd2" stroke-width="3"/>`).join('')}
       <g transform="translate(110 30)"><path d="M0 0 v8" ${S} stroke-width="2"/><circle cy="10" r="4" fill="${INK}"/><path d="M-22 10 h44" stroke="${INK}" stroke-width="3" stroke-linecap="round"/></g>
       <rect x="12" y="48" width="152" height="30" rx="6" fill="#e1484b" ${S}/>${tx(88, 69, 'TAPSILOG', { size: 15, fill: '#fff', b: true })}
-      <rect x="176" y="48" width="152" height="30" rx="6" fill="#3dbb6b" ${S}/>${tx(252, 69, 'BUKO JUICE', { size: 15, fill: '#fff', b: true })}
+      <rect x="176" y="48" width="152" height="30" rx="6" fill="#2ea35f" ${S}/>${tx(252, 69, 'BUKO JUICE', { size: 15, fill: '#fff', b: true })}
       <rect x="12" y="78" width="152" height="62" fill="#fff6e4" ${S}/><rect x="176" y="78" width="152" height="62" fill="#effbf2" ${S}/>
       <rect x="24" y="88" width="84" height="30" rx="4" fill="#dff1ff" ${S} stroke-width="2.4"/>
       <g transform="translate(40 88)"><path d="M0 0 v8" stroke="${INK}" stroke-width="2"/><path d="M-8 8 q8 22 16 0z" fill="#f6c779" ${S} stroke-width="2"/></g>
@@ -257,9 +257,9 @@ const t20 = {
       solution: ['Undo "read 5 more": 20 + 5 = 25 pages.', 'Undo "read half": 25 is half of what was left on Tuesday morning, so 25 × 2 = 50 pages.', 'Undo Monday\'s "10 more": 50 + 10 = 60 pages.', 'Undo Monday\'s "half": 60 × 2 = 120 pages.', 'Check forwards: Monday she reads 60 + 10 = 70, leaving 50. Tuesday she reads 25 + 5 = 30, leaving 20 ✓', 'The book has <b>120</b> pages.'] },
     { id: 'e', level: 2, type: 'blanks', prompt: 'At the playground of their subdivision in Bacolod, Toto, Farhana and Mei have <b>75</b> scented erasers altogether. First, Toto gives Farhana <b>6</b> erasers. Next, Farhana gives Mei <b>9</b> erasers. Then Mei gives Toto <b>4</b> erasers. Now all three have the <b>same</b> number of erasers. How many did each of them have at first?',
       art: svg('0 0 340 240', panel(340, 240,
-        person(170, 44, { name: 'Toto', color: '#4aa8ff' }) + person(276, 168, { name: 'Farhana', color: '#ff6b5b' }) + person(64, 168, { name: 'Mei', color: '#3dbb6b' }) +
+        person(170, 44, { name: 'Toto', color: '#3a97e8' }) + person(276, 168, { name: 'Farhana', color: '#ee4b38' }) + person(64, 168, { name: 'Mei', color: '#2ea35f' }) +
         curveArrow({ x: 170, y: 44 }, { x: 276, y: 168 }, 22, { label: '① 6', lsize: 14 }) +
-        curveArrow({ x: 276, y: 168 }, { x: 64, y: 168 }, -18, { label: '② 9', lsize: 14, col: '#7b61ff' }) +
+        curveArrow({ x: 276, y: 168 }, { x: 64, y: 168 }, -18, { label: '② 9', lsize: 14, col: '#7a4fd0' }) +
         curveArrow({ x: 64, y: 168 }, { x: 170, y: 44 }, 22, { label: '③ 4', lsize: 14, col: TEAL }), '#fffaf0'),
         'Toto gives Farhana 6, Farhana gives Mei 9, Mei gives Toto 4', 'style="max-width:380px"'),
       template: 'Toto: {0} &nbsp;&nbsp; Farhana: {1} &nbsp;&nbsp; Mei: {2}', blanks: [{ answer: 27 }, { answer: 28 }, { answer: 20 }],
@@ -270,9 +270,9 @@ const t20 = {
     { id: 'f', level: 2, type: 'blanks', prompt: 'Aling Malou\'s drinks stall at the night market has two dispensers of calamansi juice, A and B, with <b>30 L</b> altogether. She pours <b>half</b> of the calamansi juice in A into B. Then she pours <b>4 L</b> from B back into A. Now both dispensers hold the same amount. How much calamansi juice was in each dispenser at first?',
       art: svg('0 0 340 214', panel(340, 214,
         dispenser(84, 132, 'A', .5) + dispenser(256, 132, 'B', .5) +
-        curveArrow({ x: 100, y: 66 }, { x: 240, y: 66 }, 30, { label: '① half of A', r: 2, col: '#7b61ff', lout: 13 }) +
+        curveArrow({ x: 100, y: 66 }, { x: 240, y: 66 }, 30, { label: '① half of A', r: 2, col: '#7a4fd0', lout: 13 }) +
         curveArrow({ x: 222, y: 112 }, { x: 118, y: 112 }, -0.01, { label: '② 4 L', r: 2, col: TEAL }) +
-        tx(170, 204, '30 L altogether · end: the same amount in each', { size: 13, fill: '#56627a' }), '#f6fbff'),
+        tx(170, 204, '30 L altogether · end: the same amount in each', { size: 13, fill: '#4a5478' }), '#f6fbff'),
         'Two calamansi juice dispensers: half of A is poured into B, then 4 liters from B back into A', 'style="max-width:380px"'),
       template: 'A: {0} L &nbsp;&nbsp; B: {1} L', blanks: [{ answer: 22 }, { answer: 8 }],
       hint: 'At the end each dispenser has 15 L. Undo the 4 L pour first. Then remember: after pouring out half, A kept the <b>other half</b>.',
@@ -281,10 +281,10 @@ const t20 = {
         'Check forwards: half of 22 L is 11 L, so A has 11 L and B has 8 + 11 = 19 L. Then A has 11 + 4 = 15 L and B has 19 − 4 = 15 L ✓', 'At first: A had <b>22 L</b> and B had <b>8 L</b>.'] },
     { id: 'g', level: 2, type: 'blanks', prompt: 'For Buwan ng Wika, Bea and Paolo have <b>48</b> ice-cream sticks altogether to build a model bahay kubo. First, Bea gives Paolo as many sticks as Paolo has. Then Paolo gives Bea as many sticks as Bea has. Now Paolo has <b>8 more</b> sticks than Bea. How many sticks did each of them have at first?',
       art: svg('0 0 340 176', panel(340, 176,
-        person(56, 84, { name: 'Bea', color: '#ff6b5b' }) + person(284, 84, { name: 'Paolo', color: '#4aa8ff' }) +
+        person(56, 84, { name: 'Bea', color: '#ee4b38' }) + person(284, 84, { name: 'Paolo', color: '#3a97e8' }) +
         curveArrow({ x: 90, y: 72 }, { x: 250, y: 72 }, 30, { label: '① doubles Paolo\'s', col: TEAL, r: 4, lout: 13 }) +
-        curveArrow({ x: 250, y: 98 }, { x: 90, y: 98 }, 30, { label: '② doubles Bea\'s', col: '#7b61ff', r: 4, lout: 13 }) +
-        tx(170, 166, '48 sticks · end: Paolo has 8 more', { size: 13, fill: '#56627a' }), '#fffaf0'),
+        curveArrow({ x: 250, y: 98 }, { x: 90, y: 98 }, 30, { label: '② doubles Bea\'s', col: '#7a4fd0', r: 4, lout: 13 }) +
+        tx(170, 166, '48 sticks · end: Paolo has 8 more', { size: 13, fill: '#4a5478' }), '#fffaf0'),
         'Bea doubles Paolo\'s sticks, then Paolo doubles Bea\'s sticks', 'style="max-width:380px"'),
       template: 'Bea: {0} &nbsp;&nbsp; Paolo: {1}', blanks: [{ answer: 29 }, { answer: 19 }],
       hint: 'First find the end amounts: two numbers that add up to 48 and differ by 8. Then undo ② first. A number that was doubled was half as big before.',
@@ -293,10 +293,10 @@ const t20 = {
         'Check forwards: Bea gives 19, leaving 10, and Paolo has 38. Paolo gives 10, leaving 28, and Bea has 20. 28 − 20 = 8 ✓', 'At first: Bea <b>29</b>, Paolo <b>19</b>.'] },
     { id: 'h', level: 3, type: 'blanks', prompt: 'At the barangay hall\'s games day, Nonoy, Jun Wei and Abdul play a game with <b>72</b> tokens altogether. In each round, the loser must give each of the other two players <b>as many tokens as that player already has</b>. Nonoy loses Round 1, Jun Wei loses Round 2 and Abdul loses Round 3. After the three rounds, all three boys have the <b>same</b> number of tokens. How many tokens did each boy have at the start?',
       art: svg('0 0 340 226', panel(340, 226,
-        person(170, 40, { name: 'Nonoy', color: '#7b61ff' }) + person(56, 146, { name: 'Jun Wei', color: '#ffc94a' }) + person(284, 146, { name: 'Abdul', color: '#3dbb6b' }) +
+        person(170, 40, { name: 'Nonoy', color: '#7a4fd0' }) + person(56, 146, { name: 'Jun Wei', color: '#ffbf1f' }) + person(284, 146, { name: 'Abdul', color: '#2ea35f' }) +
         curveArrow({ x: 170, y: 40 }, { x: 56, y: 146 }, -18, { label: 'doubles', lsize: 13, col: CORAL, lout: 16 }) +
         curveArrow({ x: 170, y: 40 }, { x: 284, y: 146 }, 18, { label: 'doubles', lsize: 13, col: CORAL, lout: 16 }) +
-        tx(170, 216, 'Round 1: Nonoy loses. Then Jun Wei, then Abdul.', { size: 13, fill: '#56627a' }), '#fffaf0'),
+        tx(170, 216, 'Round 1: Nonoy loses. Then Jun Wei, then Abdul.', { size: 13, fill: '#4a5478' }), '#fffaf0'),
         'In Round 1 Nonoy loses and doubles the tokens of Jun Wei and Abdul', 'style="max-width:380px"'),
       template: 'Nonoy: {0} &nbsp;&nbsp; Jun Wei: {1} &nbsp;&nbsp; Abdul: {2}', blanks: [{ answer: 39 }, { answer: 21 }, { answer: 12 }],
       hint: 'At the end each boy has 72 ÷ 3 = 24. In Round 3, Abdul doubled Nonoy\'s and Jun Wei\'s tokens, so before Round 3 they had half as many. Abdul had all the rest.',
@@ -307,9 +307,9 @@ const t20 = {
       art: svg('0 0 420 256', panel(420, 256,
         tank(70, 100, 'Tank A', 2) + tank(210, 100, 'Tank B', 3) + tank(350, 100, 'Tank C', 4) +
         curveArrow({ x: 96, y: 66 }, { x: 184, y: 66 }, 26, { label: '① 12', r: 2, lout: 14, lsize: 15 }) +
-        curveArrow({ x: 236, y: 66 }, { x: 324, y: 66 }, 26, { label: '② half of B', r: 2, col: '#7b61ff', lout: 14, lsize: 15 }) +
+        curveArrow({ x: 236, y: 66 }, { x: 324, y: 66 }, 26, { label: '② half of B', r: 2, col: '#7a4fd0', lout: 14, lsize: 15 }) +
         curveArrow({ x: 336, y: 176 }, { x: 84, y: 176 }, 34, { label: '③ a third of C', r: 2, col: TEAL, lsize: 15 }) +
-        tx(210, 246, '180 guppies · end: A = 2 × B, C = 3 × B', { size: 15, fill: '#56627a' }), '#f3faff'),
+        tx(210, 246, '180 guppies · end: A = 2 × B, C = 3 × B', { size: 15, fill: '#4a5478' }), '#f3faff'),
         'Three fish tanks: 12 guppies from A to B, half of B to C, a third of C to A', 'style="max-width:460px"'),
       template: 'Tank A: {0} &nbsp;&nbsp; Tank B: {1} &nbsp;&nbsp; Tank C: {2}', blanks: [{ answer: 27 }, { answer: 48 }, { answer: 105 }],
       hint: 'At the end, let Tank B be 1 unit. Then A is 2 units and C is 3 units, so 6 units = 180. Then undo the <b>last</b> move first: after giving away a third, Tank C kept two thirds.',

@@ -10,7 +10,7 @@ const PEACH = '#ffe3c7', MINT = '#d6f5e3', SKY = '#dcefff', ROSE = '#ffd9df';
 // dash: extra dashed segments [[a, b], …] (e.g. sides shifted out, or a filled-in corner).
 function shape(pts, { lab = [], dash = [], fill = PEACH, scale = 22, maxw = 320, label = 'a shape' } = {}) {
   const F = fig({ scale, pad: 48, maxw, label });
-  dash.forEach(([a, b]) => F.line(a, b, { stroke: '#ff6b5b', sw: 2.2, dash: '6 5' }));
+  dash.forEach(([a, b]) => F.line(a, b, { stroke: '#ee4b38', sw: 2.2, dash: '6 5' }));
   F.poly(pts, { fill });
   lab.forEach(l => l.length === 4 ? LEN(F, ...l) : LEN(F, pts[l[0]], pts[(l[0] + 1) % pts.length], l[1], -1));
   return F.render();

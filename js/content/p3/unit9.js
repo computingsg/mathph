@@ -17,7 +17,7 @@ function graph(nodes, edges, { s = 60, hl = [], start = null, label = 'a map of 
   let g = '';
   edges.forEach(([a, b, w], i) => {
     const [x1, y1] = P(a), [x2, y2] = P(b), twice = hl.includes(i);
-    g += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${twice ? '#ff6b5b' : INK}" stroke-width="${twice ? 5 : 3}" stroke-linecap="round" ${twice ? 'stroke-dasharray="9 5"' : ''}/>`;
+    g += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${twice ? '#ee4b38' : INK}" stroke-width="${twice ? 5 : 3}" stroke-linecap="round" ${twice ? 'stroke-dasharray="9 5"' : ''}/>`;
     if (w !== undefined) {
       const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, L = Math.hypot(x2 - x1, y2 - y1) || 1, nx = -(y2 - y1) / L, ny = (x2 - x1) / L;
       g += `<circle cx="${(mx + nx * 14).toFixed(1)}" cy="${(my + ny * 14).toFixed(1)}" r="11" fill="#fff"/>` + T(mx + nx * 14, my + ny * 14 + 5, String(w), { size: 14, fill: '#1a6fd1' });
@@ -25,7 +25,7 @@ function graph(nodes, edges, { s = 60, hl = [], start = null, label = 'a map of 
   });
   ks.forEach(k => {
     const [x, y] = P(k), isOdd = odd && deg[k] % 2 === 1, isStart = k === start;
-    g += `<circle cx="${x}" cy="${y}" r="${isStart ? 9 : 7}" fill="${isStart ? '#ff6b5b' : isOdd ? '#ffd27a' : INK}" stroke="${INK}" stroke-width="2"/>`;
+    g += `<circle cx="${x}" cy="${y}" r="${isStart ? 9 : 7}" fill="${isStart ? '#ee4b38' : isOdd ? '#ffd27a' : INK}" stroke="${INK}" stroke-width="2"/>`;
     if (nodes[k][2]) g += T(x + (nodes[k][3] || 0), y + (nodes[k][4] ?? -14), nodes[k][2], { size: 13 });
   });
   const W = (Math.max(...xs) - x0) * s + 2 * pad, H = (Math.max(...ys) - y0) * s + 2 * pad;

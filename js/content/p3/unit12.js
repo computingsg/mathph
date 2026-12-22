@@ -4,7 +4,7 @@ import * as A from '../../art.js';
 // banner (SVG): Tarsi and friends under a big clock, shown since the AI banner had the old lion mascot
 const czBanner = () => {
   let clock = `<circle cx="180" cy="62" r="46" fill="#fff" stroke="${A.ink}" stroke-width="4"/><circle cx="180" cy="62" r="3.5" fill="${A.ink}"/>`;
-  for (let h = 1; h <= 12; h++) { const a = h * Math.PI / 6; clock += `<text x="${(180 + 35 * Math.sin(a)).toFixed(1)}" y="${(67 - 35 * Math.cos(a)).toFixed(1)}" font-size="12" font-weight="800" text-anchor="middle" font-family="Nunito, sans-serif" fill="${A.ink}">${h}</text>`; }
+  for (let h = 1; h <= 12; h++) { const a = h * Math.PI / 6; clock += `<text x="${(180 + 35 * Math.sin(a)).toFixed(1)}" y="${(67 - 35 * Math.cos(a)).toFixed(1)}" font-size="12" font-weight="800" text-anchor="middle" font-family="Andika, sans-serif" fill="${A.ink}">${h}</text>`; }
   clock += `<path d="M180 62 V34 M180 62 L198 70" stroke="${A.ink}" stroke-width="4" stroke-linecap="round"/>`;
   return A.svg('0 0 360 220', `<rect width="360" height="220" rx="16" fill="#eaf6ff"/><rect y="168" width="360" height="52" fill="#cdeccf"/>${clock}${A.leo({ x: 60, y: 126, s: 0.62, pose: 'point' })}${A.kid('aisyah', { x: 150, y: 140, s: 0.5, mood: 'think' })}${A.kid('weiming', { x: 225, y: 140, s: 0.5 })}${A.kid('chloe', { x: 300, y: 138, s: 0.52, pose: 'cheer' })}`, 'Tarsi the tarsier, Amina, Migo and Tala under a big clock');
 };

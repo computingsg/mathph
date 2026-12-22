@@ -10,20 +10,20 @@ export function colAdd(rows, { ans = null, label = '', heads = null } = {}) {
   const H = heads || ['hundreds', 'tens', 'ones'].slice(3 - digits).map(h => h[0].toUpperCase());
   const cw = 34, W = 40 + digits * cw + 10;
   let g = '';
-  H.forEach((h, i) => { g += T(40 + i * cw + cw / 2, 18, h, { size: 12, fill: '#0b7a73' }); });
+  H.forEach((h, i) => { g += T(40 + i * cw + cw / 2, 18, h, { size: 12, fill: '#0a6b74' }); });
   rows.forEach((r, k) => {
     const s = String(r).padStart(digits, ' ');
-    [...s].forEach((d, i) => { if (d !== ' ') g += T(40 + i * cw + cw / 2, 46 + k * 30, d, { size: 22, font: 'Baloo 2, sans-serif' }); });
+    [...s].forEach((d, i) => { if (d !== ' ') g += T(40 + i * cw + cw / 2, 46 + k * 30, d, { size: 22, font: 'Lilita One, sans-serif' }); });
   });
   const ly = 30 + rows.length * 30 + 4;
-  g += T(20, 46 + (rows.length - 1) * 30, '+', { size: 22, font: 'Baloo 2, sans-serif' });
+  g += T(20, 46 + (rows.length - 1) * 30, '+', { size: 22, font: 'Lilita One, sans-serif' });
   g += `<line x1="12" y1="${ly}" x2="${W - 6}" y2="${ly}" stroke="${INK}" stroke-width="2.5"/>`;
-  if (ans !== null) [...String(ans).padStart(digits, ' ')].forEach((d, i) => { if (d !== ' ') g += T(40 + i * cw + cw / 2, ly + 28, d, { size: 22, font: 'Baloo 2, sans-serif', fill: '#ff6b5b' }); });
-  else for (let i = 0; i < digits; i++) g += `<rect x="${40 + i * cw + 5}" y="${ly + 8}" width="${cw - 10}" height="26" rx="5" fill="#fff4d1" stroke="#ff6b5b" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+  if (ans !== null) [...String(ans).padStart(digits, ' ')].forEach((d, i) => { if (d !== ' ') g += T(40 + i * cw + cw / 2, ly + 28, d, { size: 22, font: 'Lilita One, sans-serif', fill: '#ee4b38' }); });
+  else for (let i = 0; i < digits; i++) g += `<rect x="${40 + i * cw + 5}" y="${ly + 8}" width="${cw - 10}" height="26" rx="5" fill="#fff4d1" stroke="#ee4b38" stroke-width="1.5" stroke-dasharray="4 3"/>`;
   return svg(`0 0 ${W} ${ly + 40}`, g, label || `Column addition of ${rows.join(' and ')}`, `style="max-width:${Math.min(W * 1.4, 220)}px"`);
 }
 // ten-frames: each array entry is a count up to 10 for one frame; colors per frame
-export function tenFrames(counts, { label = '', colors = ['#ff6b5b', '#4aa8ff', '#3dbb6b'] } = {}) {
+export function tenFrames(counts, { label = '', colors = ['#ee4b38', '#3a97e8', '#2ea35f'] } = {}) {
   const fw = 5 * 22 + 4, W = counts.length * (fw + 12) + 8;
   let g = '';
   counts.forEach((c, f) => {

@@ -16,12 +16,12 @@ function pvTable(rows, { label = '' } = {}) {
     const [whole, dec = ''] = r.split('.'), y = 40 + k * rh;
     g += `<rect x="${x0}" y="${y}" width="${W - 16}" height="${rh}" fill="${k % 2 ? '#fff' : '#fffaf0'}" stroke="${INK}" stroke-width="1"/>`;
     const w = whole.padStart(2, ' ');
-    [w[0], w[1], '.', dec[0] || '', dec[1] || ''].forEach((d, i) => { if (d.trim()) g += T(xs[i] + cw[i] / 2, y + 23, d, { size: 18, font: 'Baloo 2, sans-serif' }); });
+    [w[0], w[1], '.', dec[0] || '', dec[1] || ''].forEach((d, i) => { if (d.trim()) g += T(xs[i] + cw[i] / 2, y + 23, d, { size: 18, font: 'Lilita One, sans-serif' }); });
   });
   return svg(`0 0 ${W} ${H}`, g, label || `A place-value table showing ${rows.join(', ')}`, `style="max-width:${W}px"`);
 }
 // fraction bar: n equal parts, k shaded
-function fbar(n, k, { w = 300, h = 34, color = '#ffc94a', label = '', name = '' } = {}) {
+function fbar(n, k, { w = 300, h = 34, color = '#ffbf1f', label = '', name = '' } = {}) {
   let g = '';
   for (let i = 0; i < n; i++) g += `<rect x="${(8 + i * w / n).toFixed(1)}" y="6" width="${(w / n).toFixed(1)}" height="${h}" fill="${i < k ? color : '#fff'}" stroke="${INK}" stroke-width="2"/>`;
   if (name) g += T(w + 20, 6 + h / 2 + 6, name, { size: 15, anchor: 'start' });
@@ -35,9 +35,9 @@ function bulbs(bits, { label = '', places = true } = {}) {
   [...bits].forEach((b, i) => {
     const cx = 8 + i * s + s / 2, on = b === '1';
     g += `<circle cx="${cx}" cy="32" r="20" fill="${on ? '#ffd84a' : '#e5e7eb'}" stroke="${INK}" stroke-width="2.5"/>`;
-    if (on) g += `<circle cx="${cx}" cy="32" r="27" fill="none" stroke="#ffc94a" stroke-width="3" stroke-dasharray="4 5"/>`;
+    if (on) g += `<circle cx="${cx}" cy="32" r="27" fill="none" stroke="#ffbf1f" stroke-width="3" stroke-dasharray="4 5"/>`;
     g += `<rect x="${cx - 9}" y="52" width="18" height="10" rx="2" fill="#9aa3b2" stroke="${INK}" stroke-width="2"/>`;
-    g += T(cx, 84, b, { size: 18, font: 'Baloo 2, sans-serif' });
+    g += T(cx, 84, b, { size: 18, font: 'Lilita One, sans-serif' });
     if (places) g += T(cx, 104, String(2 ** (n - 1 - i)), { size: 12, fill: '#4a5670' });
   });
   return svg(`0 0 ${W} ${places ? 112 : 92}`, g, label || `${n} light bulbs: ${[...bits].map(b => (b === '1' ? 'on' : 'off')).join(', ')}`, `style="max-width:${Math.min(W, 360)}px"`);

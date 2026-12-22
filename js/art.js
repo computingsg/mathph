@@ -1,6 +1,6 @@
 // Original SVG illustration kit for PH Math Thinkers.
 // Flat, rounded, outlined style. All functions return SVG markup strings.
-const INK = '#23304a';
+const INK = '#17224d';
 const S = `stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
 let uid = 0;
 const limb = (d, c, w = 10) => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w + 5}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
@@ -71,10 +71,10 @@ export function leo({ x = 0, y = 0, s = 1, mood = 'happy', pose = 'wave' } = {})
 /* ---------------- Kids ---------------- */
 export const KIDS = {
   // keys kept from the earlier editions: weiming = Migo, aisyah = Amina, arjun = Kidlat, chloe = Tala
-  weiming: { name: 'Migo', skin: '#e3b48c', hair: 'short', hairC: '#1f1a18', shirt: '#4aa8ff', bottom: '#2f4a7a' },
-  aisyah: { name: 'Amina', skin: '#d29e74', hair: 'hijab', hairC: '#ff8fa3', shirt: '#ffc94a', bottom: '#7b61ff' },
-  arjun: { name: 'Kidlat', skin: '#b07a52', hair: 'curly', hairC: '#1b1513', shirt: '#3dbb6b', bottom: '#3b3f58' },
-  chloe: { name: 'Tala', skin: '#c99068', hair: 'ponytail', hairC: '#1d1512', shirt: '#ff6b5b', bottom: '#0f9d94' },
+  weiming: { name: 'Migo', skin: '#e3b48c', hair: 'short', hairC: '#1f1a18', shirt: '#3a97e8', bottom: '#2f4a7a' },
+  aisyah: { name: 'Amina', skin: '#d29e74', hair: 'hijab', hairC: '#ff8fa3', shirt: '#ffbf1f', bottom: '#7a4fd0' },
+  arjun: { name: 'Kidlat', skin: '#b07a52', hair: 'curly', hairC: '#1b1513', shirt: '#2ea35f', bottom: '#3b3f58' },
+  chloe: { name: 'Tala', skin: '#c99068', hair: 'ponytail', hairC: '#1d1512', shirt: '#ee4b38', bottom: '#0c8b95' },
 };
 function kidHead(k, mood = 'happy') {
   const { skin, hair, hairC } = k;
@@ -83,7 +83,7 @@ function kidHead(k, mood = 'happy') {
   if (hair === 'curly') front = `<path d="M-31 -2 q-10 -14 0 -24 q2 -16 18 -16 q10 -10 24 -2 q16 -2 20 12 q12 8 0 30 q-6 -14 -16 -16 q-14 6 -30 0 q-10 4 -16 16z" fill="${hairC}" ${S}/>`;
   if (hair === 'ponytail') {
     back = `<path d="M24 -24 q30 -6 26 30 q-4 16 -14 18 q8 -20 -10 -32z" fill="${hairC}" ${S}/>`;
-    front = `<path d="M-31 2 q-4 -40 31 -40 q34 0 31 38 q-10 -24 -30 -26 q-18 6 -32 28z" fill="${hairC}" ${S}/><circle cx="25" cy="-24" r="5" fill="#ffc94a" ${S}/>`;
+    front = `<path d="M-31 2 q-4 -40 31 -40 q34 0 31 38 q-10 -24 -30 -26 q-18 6 -32 28z" fill="${hairC}" ${S}/><circle cx="25" cy="-24" r="5" fill="#ffbf1f" ${S}/>`;
   }
   if (hair === 'hijab') {
     back = `<path d="M-38 6 q-6 -52 38 -52 q44 0 38 52 q4 30 -8 44 h-60 q-12 -14 -8 -44z" fill="${hairC}" ${S}/>`;
@@ -127,7 +127,7 @@ export function cloud(x, y, s = 1) {
 }
 export function tree(x, y, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-5 0 q2 -30 -2 -50 h14 q-4 20 -2 50z" fill="#8a5a3c" ${S}/>
-   <path d="M-52 -46 q-6 -26 22 -30 q8 -22 34 -16 q24 -12 40 8 q26 2 18 30 q-4 10 -20 10 h-80 q-14 0 -14 -2z" fill="#3dbb6b" ${S}/>
+   <path d="M-52 -46 q-6 -26 22 -30 q8 -22 34 -16 q24 -12 40 8 q26 2 18 30 q-4 10 -20 10 h-80 q-14 0 -14 -2z" fill="#2ea35f" ${S}/>
    <path d="M-30 -60 q10 -8 20 -4 M14 -66 q12 -4 22 6" fill="none" stroke="#2c9654" stroke-width="3" stroke-linecap="round"/></g>`;
 }
 export function hdb(x, y, w, h, c, floors) {
@@ -147,54 +147,47 @@ export function mrt(x, y, s = 1) {
     <path d="M296 0 q20 0 22 30 v6 h-24z" fill="#f4f6fb" ${S}/></g>`;
 }
 
-/* ---------------- Hero (home) ---------------- */
-export function heroScene() {
-  const g = id('sky');
-  return svg('0 0 520 400', `
-  <defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fdcff"/><stop offset="1" stop-color="#e9f9ff"/></linearGradient></defs>
-  <rect width="520" height="400" rx="28" fill="url(#${g})"/>
-  <circle cx="440" cy="70" r="34" fill="#ffd45c"/><circle cx="440" cy="70" r="46" fill="#ffd45c" opacity=".25"/>
-  ${cloud(40, 50, 1.1)}${cloud(250, 30, .8)}${cloud(330, 100, .7)}
-  ${hdb(30, 120, 90, 170, '#ffe3b3', 8)}${hdb(132, 90, 80, 200, '#cdeee0', 9)}${hdb(380, 130, 100, 160, '#ffd2cc', 7)}
-  <rect x="0" y="246" width="520" height="16" fill="#c9cfdc" ${S}/>
-  <rect x="80" y="262" width="16" height="40" fill="#c9cfdc" ${S}/><rect x="300" y="262" width="16" height="40" fill="#c9cfdc" ${S}/>
-  ${mrt(150, 212, .72)}
-  <path d="M0 300 q130 -20 260 0 t260 0 v100 h-520z" fill="#8edb9f"/>
-  <path d="M0 330 q130 -14 260 0 t260 0 v70 h-520z" fill="#6fcf87"/>
-  ${tree(470, 330, .8)}${tree(46, 335, .7)}
-  ${kid('aisyah', { x: 72, y: 250, s: .95, pose: 'wave' })}
-  ${kid('weiming', { x: 166, y: 258, s: .9, pose: 'cheer' })}
-  ${kid('arjun', { x: 362, y: 254, s: .92, pose: 'think', mood: 'think' })}
-  ${kid('chloe', { x: 452, y: 260, s: .88, pose: 'wave', flip: true })}
-  <g class="float">${leo({ x: 264, y: 246, s: .98, pose: 'wave' })}</g>
-  <g font-family="Baloo 2, sans-serif" font-weight="800">
-    <text x="230" y="150" font-size="34" fill="#ff6b5b">+</text><text x="330" y="150" font-size="30" fill="#7b61ff">×</text>
-    <text x="20" y="110" font-size="30" fill="#0f9d94">½</text><text x="292" y="120" font-size="34" fill="#ffb000">?</text>
-    <text x="455" y="150" font-size="26" fill="#4aa8ff">0.5</text>
-  </g>`, 'Learners and Tarsi the tarsier in a Philippine neighborhood');
+/* ---------------- Fiesta trimmings and signboard icons ---------------- */
+// a string of banderitas (fiesta bunting) across the top of a picture
+export function bunting() {
+  const cols = ['#ffbf1f', '#fff', '#c9261c', '#2ea35f', '#fff', '#b81e6e', '#3a97e8'], n = 28, w = 50, y = x => 6 + 22 * Math.sin(Math.PI * ((x % 350) / 350));
+  let g = '';
+  for (let i = 0; i < n; i++) { const a = i * w + 5, b = a + w - 10; g += `<path d="M${a} ${y(a).toFixed(1)} L${b} ${y(b).toFixed(1)} L${(a + b) / 2} ${(y((a + b) / 2) + 38).toFixed(1)}z" fill="${cols[i % 7]}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`; }
+  const line = [...Array(n * 5 + 1)].map((_, i) => `${i ? 'L' : 'M'}${i * 10} ${y(i * 10).toFixed(1)}`).join('');
+  return `<svg class="bunting" viewBox="0 0 ${n * w} 70" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="${line}" fill="none" stroke="${INK}" stroke-width="3"/>${g}</svg>`;
 }
+const icon = (inner, vb = '0 0 48 48') => `<svg class="icon" viewBox="${vb}" aria-hidden="true">${inner}</svg>`;
+const star5 = (cx, cy, R, r) => [...Array(10)].map((_, i) => { const q = i % 2 ? r : R, a = -Math.PI / 2 + i * Math.PI / 5; return `${(cx + q * Math.cos(a)).toFixed(1)},${(cy + q * Math.sin(a)).toFixed(1)}`; }).join(' ');
+export const ICONS = {
+  // a parol: a five-pointed star lantern in a ring, with two paper tails; lit or unlit
+  parol: lit => icon(`<path d="M14 40 l-4 14 l5 -2 l3 4 l2 -15z M34 40 l4 14 l-5 -2 l-3 4 l-2 -15z" fill="${lit ? '#ee4b38' : '#e3e2d8'}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="24" r="20.5" fill="${lit ? '#fff1c4' : '#fffdf6'}" stroke="${INK}" stroke-width="2.5"/><polygon points="${star5(24, 24, 20, 8.5)}" fill="${lit ? '#ffbf1f' : '#e3e2d8'}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="24" r="5" fill="${lit ? '#ee4b38' : '#fffdf6'}" stroke="${INK}" stroke-width="2"/>`, '0 0 48 58'),
+  jeepney: icon(`<path d="M3 14 h29 q3 0 4 3 l2 6 l6 2 q2 1 2 3 v7 h-43z" fill="currentColor"/><path d="M8 18 h6 v7 h-6z M17 18 h6 v7 h-6z M26 18 h5 l2 7 h-7z" fill="var(--uc)"/><circle cx="12" cy="36" r="5" fill="currentColor" stroke="var(--uc)" stroke-width="2"/><circle cx="36" cy="36" r="5" fill="currentColor" stroke="var(--uc)" stroke-width="2"/><path d="M2 11 h33" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>`),
+  book: icon(`<path d="M24 13 q-8 -6 -19 -3 v26 q11 -3 19 3 q8 -6 19 -3 v-26 q-11 -3 -19 3z" fill="currentColor"/><path d="M24 14 v24" stroke="var(--uc)" stroke-width="2.5"/>`),
+  glass: icon(`<path d="M30 30 l13 13" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><path d="M31 31 l11 11" stroke="#c9261c" stroke-width="4.5" stroke-linecap="round"/><circle cx="20" cy="20" r="14.5" fill="#cdeafb" stroke="${INK}" stroke-width="3.5"/><path d="M12 19 q1 -7 8 -8" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>`),
+  pencil: icon(`<path d="M8 40 l3 -12 l22 -22 q3 -2 6 1 l3 3 q3 3 1 6 l-23 21z" fill="#ffbf1f" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M29 10 l9 9 l5 -4 q2 -3 -1 -6 l-3 -3 q-3 -2 -6 1z" fill="#ee4b38" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M11 28 l9 9 l-12 3z" fill="#fff1d8" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`),
+};
 
 /* ---------------- Unit icons ---------------- */
 export const UNIT_ICONS = {
-  number: () => svg('0 0 64 64', `<rect x="6" y="10" width="52" height="44" rx="10" fill="#fff"/><text x="32" y="42" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="22" fill="#0f9d94">1.5</text><circle cx="46" cy="20" r="3" fill="#ff6b5b"/>`, ''),
-  calc: () => svg('0 0 64 64', `<rect x="10" y="6" width="44" height="52" rx="8" fill="#fff"/><rect x="16" y="12" width="32" height="12" rx="3" fill="#bfe9e6"/><g fill="#ff6b5b"><circle cx="22" cy="34" r="4"/><circle cx="32" cy="34" r="4"/><circle cx="42" cy="34" r="4"/><circle cx="22" cy="46" r="4"/><circle cx="32" cy="46" r="4"/></g><rect x="38" y="42" width="8" height="8" rx="2" fill="#ffc94a"/>`, ''),
-  geometry: () => svg('0 0 64 64', `<polygon points="14,48 30,14 46,48" fill="#ffc94a" ${S} stroke-width="2.5"/><rect x="34" y="30" width="22" height="22" rx="3" fill="#4aa8ff" ${S} stroke-width="2.5"/><circle cx="16" cy="18" r="8" fill="#ff6b5b" ${S} stroke-width="2.5"/>`, ''),
+  number: () => svg('0 0 64 64', `<rect x="6" y="10" width="52" height="44" rx="10" fill="#fff"/><text x="32" y="42" text-anchor="middle" font-family="Lilita One" font-weight="800" font-size="22" fill="#0c8b95">1.5</text><circle cx="46" cy="20" r="3" fill="#ee4b38"/>`, ''),
+  calc: () => svg('0 0 64 64', `<rect x="10" y="6" width="44" height="52" rx="8" fill="#fff"/><rect x="16" y="12" width="32" height="12" rx="3" fill="#bfe9e6"/><g fill="#ee4b38"><circle cx="22" cy="34" r="4"/><circle cx="32" cy="34" r="4"/><circle cx="42" cy="34" r="4"/><circle cx="22" cy="46" r="4"/><circle cx="32" cy="46" r="4"/></g><rect x="38" y="42" width="8" height="8" rx="2" fill="#ffbf1f"/>`, ''),
+  geometry: () => svg('0 0 64 64', `<polygon points="14,48 30,14 46,48" fill="#ffbf1f" ${S} stroke-width="2.5"/><rect x="34" y="30" width="22" height="22" rx="3" fill="#3a97e8" ${S} stroke-width="2.5"/><circle cx="16" cy="18" r="8" fill="#ee4b38" ${S} stroke-width="2.5"/>`, ''),
   logic: () => svg('0 0 64 64', `<path d="M32 8 a18 18 0 0 1 10 33 v7 h-20 v-7 a18 18 0 0 1 10 -33z" fill="#ffe27a" ${S} stroke-width="2.5"/><rect x="24" y="50" width="16" height="6" rx="2" fill="#fff" ${S} stroke-width="2.5"/><path d="M28 30 l4 4 l4 -4" fill="none" ${S} stroke-width="2.5"/>`, ''),
-  model: () => svg('0 0 64 64', `<path d="M8 42 h48 l-8 12 h-32z" fill="#ff6b5b" ${S} stroke-width="2.5"/><path d="M32 8 v34" ${S} stroke-width="2.5"/><path d="M33 10 l18 26 h-18z" fill="#fff" ${S} stroke-width="2.5"/><path d="M4 58 q8 -4 14 0 t14 0 t14 0 t14 0" fill="none" stroke="#fff" stroke-width="3"/>`, ''),
-  bar: () => svg('0 0 64 64', `<rect x="6" y="14" width="40" height="14" rx="3" fill="#ffc94a" ${S} stroke-width="2.5"/><rect x="6" y="36" width="52" height="14" rx="3" fill="#4aa8ff" ${S} stroke-width="2.5"/><path d="M46 36 v14" ${S} stroke-width="2.5"/>`, ''),
+  model: () => svg('0 0 64 64', `<path d="M8 42 h48 l-8 12 h-32z" fill="#ee4b38" ${S} stroke-width="2.5"/><path d="M32 8 v34" ${S} stroke-width="2.5"/><path d="M33 10 l18 26 h-18z" fill="#fff" ${S} stroke-width="2.5"/><path d="M4 58 q8 -4 14 0 t14 0 t14 0 t14 0" fill="none" stroke="#fff" stroke-width="3"/>`, ''),
+  bar: () => svg('0 0 64 64', `<rect x="6" y="14" width="40" height="14" rx="3" fill="#ffbf1f" ${S} stroke-width="2.5"/><rect x="6" y="36" width="52" height="14" rx="3" fill="#3a97e8" ${S} stroke-width="2.5"/><path d="M46 36 v14" ${S} stroke-width="2.5"/>`, ''),
   back: () => svg('0 0 64 64', `<path d="M50 34 a18 18 0 1 1 -6 -16" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M46 8 l0 12 l-12 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`, ''),
-  suppose: () => svg('0 0 64 64', `<rect x="8" y="10" width="48" height="36" rx="12" fill="#fff"/><path d="M20 46 l-4 10 l14 -10" fill="#fff"/><text x="32" y="38" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="24" fill="#7b61ff">if…</text>`, ''),
-  add: () => svg('0 0 64 64', `<circle cx="32" cy="32" r="24" fill="#fff"/><path d="M32 18 v28 M18 32 h28" stroke="#3dbb6b" stroke-width="8" stroke-linecap="round"/>`, ''),
+  suppose: () => svg('0 0 64 64', `<rect x="8" y="10" width="48" height="36" rx="12" fill="#fff"/><path d="M20 46 l-4 10 l14 -10" fill="#fff"/><text x="32" y="38" text-anchor="middle" font-family="Lilita One" font-weight="800" font-size="24" fill="#7a4fd0">if…</text>`, ''),
+  add: () => svg('0 0 64 64', `<circle cx="32" cy="32" r="24" fill="#fff"/><path d="M32 18 v28 M18 32 h28" stroke="#2ea35f" stroke-width="8" stroke-linecap="round"/>`, ''),
   mult: () => svg('0 0 64 64', `<g fill="#fff">${[0, 1, 2].map(r => [0, 1, 2, 3].map(c => `<circle cx="${14 + c * 12}" cy="${18 + r * 14}" r="5"/>`).join('')).join('')}</g>`, ''),
-  venn: () => svg('0 0 64 64', `<circle cx="24" cy="26" r="15" fill="#ffc94a" opacity=".85"/><circle cx="40" cy="26" r="15" fill="#ff6b5b" opacity=".75"/><circle cx="32" cy="40" r="15" fill="#4aa8ff" opacity=".75"/>`, ''),
-  pigeon: () => svg('0 0 64 64', `<rect x="6" y="30" width="16" height="22" rx="3" fill="#fff"/><rect x="24" y="30" width="16" height="22" rx="3" fill="#fff"/><rect x="42" y="30" width="16" height="22" rx="3" fill="#fff"/><circle cx="14" cy="22" r="6" fill="#ffc94a"/><circle cx="32" cy="22" r="6" fill="#ffc94a"/><circle cx="50" cy="22" r="6" fill="#ffc94a"/><circle cx="50" cy="10" r="6" fill="#ff6b5b"/>`, ''),
-  data: () => svg('0 0 64 64', `<rect x="6" y="8" width="52" height="48" rx="8" fill="#fff"/><rect x="14" y="32" width="9" height="16" fill="#ff6b5b"/><rect x="27" y="22" width="9" height="26" fill="#ffc94a"/><rect x="40" y="15" width="9" height="33" fill="#0f9d94"/>`, ''),
+  venn: () => svg('0 0 64 64', `<circle cx="24" cy="26" r="15" fill="#ffbf1f" opacity=".85"/><circle cx="40" cy="26" r="15" fill="#ee4b38" opacity=".75"/><circle cx="32" cy="40" r="15" fill="#3a97e8" opacity=".75"/>`, ''),
+  pigeon: () => svg('0 0 64 64', `<rect x="6" y="30" width="16" height="22" rx="3" fill="#fff"/><rect x="24" y="30" width="16" height="22" rx="3" fill="#fff"/><rect x="42" y="30" width="16" height="22" rx="3" fill="#fff"/><circle cx="14" cy="22" r="6" fill="#ffbf1f"/><circle cx="32" cy="22" r="6" fill="#ffbf1f"/><circle cx="50" cy="22" r="6" fill="#ffbf1f"/><circle cx="50" cy="10" r="6" fill="#ee4b38"/>`, ''),
+  data: () => svg('0 0 64 64', `<rect x="6" y="8" width="52" height="48" rx="8" fill="#fff"/><rect x="14" y="32" width="9" height="16" fill="#ee4b38"/><rect x="27" y="22" width="9" height="26" fill="#ffbf1f"/><rect x="40" y="15" width="9" height="33" fill="#0c8b95"/>`, ''),
   star: () => svg('0 0 64 64', `<path d="M32 6 l8 17 l18 2 l-14 12 l4 19 l-16 -9 l-16 9 l4 -19 l-14 -12 l18 -2z" fill="#ffe27a" ${S} stroke-width="2.5"/>`, ''),
 };
 
 /* ---------------- Math visuals ---------------- */
 // circle cut into `parts`, first `shaded` parts filled
-export function fractionCircle(parts, shaded, { r = 40, color = '#ffc94a', x = 0, y = 0 } = {}) {
+export function fractionCircle(parts, shaded, { r = 40, color = '#ffbf1f', x = 0, y = 0 } = {}) {
   let p = '';
   for (let i = 0; i < parts; i++) {
     const a0 = -Math.PI / 2 + i * 2 * Math.PI / parts, a1 = a0 + 2 * Math.PI / parts;
@@ -206,7 +199,7 @@ export function fractionCircle(parts, shaded, { r = 40, color = '#ffc94a', x = 0
   return p;
 }
 // several circles each cut into `parts`, total shaded `num` parts
-export function fractionCircles(parts, num, count, { color = '#ffc94a', label = '' } = {}) {
+export function fractionCircles(parts, num, count, { color = '#ffbf1f', label = '' } = {}) {
   const r = 38, gap = 96;
   let g = '';
   for (let i = 0; i < count; i++) g += fractionCircle(parts, Math.max(0, Math.min(parts, num - i * parts)), { r, color, x: 50 + i * gap, y: 50 });
@@ -233,8 +226,8 @@ export function cup(x, y, level, { w = 40, h = 56, color = '#ff8fb1' } = {}) {
 export function bottle(x, y, { color = '#ff8fb1', label = '1 L' } = {}) {
   return `<g transform="translate(${x} ${y})"><path d="M14 0 h20 v14 q14 8 14 26 v66 q0 10 -10 10 h-32 q-10 0 -10 -10 v-66 q0 -18 14 -26z" fill="#fff" ${S}/>
     <path d="M3 50 h42 v56 q0 7 -7 7 h-28 q-7 0 -7 -7z" fill="${color}"/><path d="M14 0 h20 v14 q14 8 14 26 v66 q0 10 -10 10 h-32 q-10 0 -10 -10 v-66 q0 -18 14 -26z" fill="none" ${S}/>
-    <rect x="12" y="-8" width="24" height="10" rx="3" fill="#0f9d94" ${S}/>
-    <rect x="6" y="62" width="36" height="22" rx="5" fill="#fff"/><text x="24" y="78" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="14" fill="${INK}">${label}</text></g>`;
+    <rect x="12" y="-8" width="24" height="10" rx="3" fill="#0c8b95" ${S}/>
+    <rect x="6" y="62" width="36" height="22" rx="5" fill="#fff"/><text x="24" y="78" text-anchor="middle" font-family="Lilita One" font-weight="800" font-size="14" fill="${INK}">${label}</text></g>`;
 }
 // matchstick squares in a row
 export function matchSquares(n, { unit = 46, x0 = 14, y0 = 14 } = {}) {
@@ -248,7 +241,7 @@ export function matchPattern(ns = [1, 2, 3]) {
   let x = 0, g = '';
   const u = 40;
   for (const n of ns) {
-    g += `<g transform="translate(${x} 0)">${matchSquares(n, { unit: u })}<text x="${14 + n * u / 2}" y="${u + 48}" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="16" fill="${INK}">${n} square${n > 1 ? 's' : ''}</text></g>`;
+    g += `<g transform="translate(${x} 0)">${matchSquares(n, { unit: u })}<text x="${14 + n * u / 2}" y="${u + 48}" text-anchor="middle" font-family="Andika, sans-serif" font-weight="800" font-size="16" fill="${INK}">${n} square${n > 1 ? 's' : ''}</text></g>`;
     x += n * u + 50;
   }
   return svg(`0 0 ${x} ${u + 60}`, g, 'Squares made with ice-cream sticks', `style="max-width:${x * 1.15}px"`);
@@ -260,10 +253,10 @@ export function bars(rows, { unitW = 26, label = '' } = {}) {
   let g = '';
   rows.forEach((r, i) => {
     const y = 10 + i * (h + gap);
-    g += `<text x="${x0 - 10}" y="${y + 21}" text-anchor="end" font-family="Nunito" font-weight="800" font-size="15" fill="${INK}">${r.name}</text>`;
+    g += `<text x="${x0 - 10}" y="${y + 21}" text-anchor="end" font-family="Andika" font-weight="800" font-size="15" fill="${INK}">${r.name}</text>`;
     for (let u = 0; u < r.units; u++) g += `<rect x="${x0 + u * unitW}" y="${y}" width="${unitW}" height="${h}" fill="${r.color}" ${S} stroke-width="2.2"/>`;
     if (r.tail) g += `<rect x="${x0 + r.units * unitW}" y="${y}" width="${r.tail.w}" height="${h}" fill="${r.tail.color || '#fff'}" ${S} stroke-width="2.2" stroke-dasharray="${r.tail.dash ? '5 4' : ''}"/>`;
-    if (r.extra) g += `<text x="${x0 + r.units * unitW + (r.tail ? r.tail.w : 0) + 10}" y="${y + 21}" font-family="Nunito" font-weight="800" font-size="15" fill="${INK}">${r.extra}</text>`;
+    if (r.extra) g += `<text x="${x0 + r.units * unitW + (r.tail ? r.tail.w : 0) + 10}" y="${y + 21}" font-family="Andika" font-weight="800" font-size="15" fill="${INK}">${r.extra}</text>`;
   });
   const W = x0 + Math.max(...rows.map(r => r.units * unitW + (r.tail ? r.tail.w : 0))) + 120;
   return svg(`0 0 ${W} ${rows.length * (h + gap) + 10}`, g, label);
@@ -279,8 +272,8 @@ export function balance(left, right, tilt = -8) {
   const pan = (x, y, t) => `<path d="M${x} ${y} l-34 50 M${x} ${y} l34 50" stroke="${INK}" stroke-width="2.5"/>
     <path d="M${x - 46} ${y + 50} h92 q-6 22 -46 22 q-40 0 -46 -22z" fill="#ffd45c" ${S}/>
     <rect x="${x - 40}" y="${y + 6}" width="80" height="38" rx="10" fill="#fff" ${S}/>
-    <text x="${x}" y="${y + 33}" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="${String(t).length > 4 ? 17 : 22}" fill="${INK}">${t}</text>`;
-  return `<path d="M130 230 h60 l-12 -150 h-36z" fill="#7b61ff" ${S}/><rect x="110" y="226" width="100" height="14" rx="6" fill="#5a43d6" ${S}/>
+    <text x="${x}" y="${y + 33}" text-anchor="middle" font-family="Lilita One, sans-serif" font-weight="800" font-size="${String(t).length > 4 ? 17 : 22}" fill="${INK}">${t}</text>`;
+  return `<path d="M130 230 h60 l-12 -150 h-36z" fill="#7a4fd0" ${S}/><rect x="110" y="226" width="100" height="14" rx="6" fill="#5a43d6" ${S}/>
     <line x1="${lx}" y1="${ly}" x2="${rx}" y2="${ry}" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><line x1="${lx}" y1="${ly}" x2="${rx}" y2="${ry}" stroke="#b7a8ff" stroke-width="4" stroke-linecap="round"/>
     <circle cx="160" cy="70" r="10" fill="#ffd45c" ${S}/>${pan(lx, ly, left)}${pan(rx, ry, right)}`;
 }
@@ -296,11 +289,11 @@ export function kayaToast(x, y, s = 1) {
 export function eggs(x, y, s = 1) {
   return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="24" ry="9" fill="#fff" ${S}/><ellipse cx="-8" cy="-6" rx="9" ry="7" fill="#fff8e6" ${S} stroke-width="2"/><ellipse cx="9" cy="-6" rx="9" ry="7" fill="#fff8e6" ${S} stroke-width="2"/><circle cx="-8" cy="-6" r="3" fill="#f2b632"/><circle cx="9" cy="-6" r="3" fill="#f2b632"/></g>`;
 }
-export function mysteryBox(x, y, label = 'n', s = 1, color = '#7b61ff') {
+export function mysteryBox(x, y, label = 'n', s = 1, color = '#7a4fd0') {
   return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 14 l40 -14 l40 14 v52 l-40 14 l-40 -14z" fill="${color}" ${S}/><path d="M0 14 l40 14 l40 -14 M40 28 v52" fill="none" ${S}/>
     <path d="M0 14 l40 14 v52 l-40 -14z" fill="#fff" opacity=".18"/>
-    <text x="20" y="62" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="30" fill="#fff" font-style="italic">${label}</text>
-    <text x="60" y="62" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="26" fill="#fff">?</text></g>`;
+    <text x="20" y="62" text-anchor="middle" font-family="Lilita One, sans-serif" font-weight="800" font-size="30" fill="#fff" font-style="italic">${label}</text>
+    <text x="60" y="62" text-anchor="middle" font-family="Lilita One, sans-serif" font-weight="800" font-size="26" fill="#fff">?</text></g>`;
 }
 // kueh pieces
 export const KUEH = {
@@ -317,7 +310,7 @@ export function kuehBox(x, y, counts, { w = 120, h = 74, title = '' } = {}) {
   const r = Math.min(9, sx * .42, sy * .42 || 9);
   let g = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#fff6e4" ${S}/>`;
   items.forEach((k, i) => { const cx = x + 8 + sx * (i % cols) + sx / 2, cy = y + 8 + sy * Math.floor(i / cols) + sy / 2; g += KUEH[k](cx, cy, r); });
-  if (title) g += `<text x="${x + w / 2}" y="${y + h + 20}" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="15" fill="${INK}">${title}</text>`;
+  if (title) g += `<text x="${x + w / 2}" y="${y + h + 20}" text-anchor="middle" font-family="Andika, sans-serif" font-weight="800" font-size="15" fill="${INK}">${title}</text>`;
   return g;
 }
 

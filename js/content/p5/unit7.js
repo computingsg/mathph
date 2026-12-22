@@ -16,7 +16,7 @@ function grassBars(rows, { unit = 1.6 } = {}) {
   rows.forEach(([lab, orig, grow]) => {
     g += T(10, y - 6, lab, { size: 12, anchor: 'start' });
     g += `<rect x="10" y="${y}" width="${orig * unit}" height="22" fill="#8edb9f" stroke="${INK}" stroke-width="1.8"/>`;
-    g += `<rect x="${10 + orig * unit}" y="${y}" width="${grow * unit}" height="22" fill="#ffc94a" stroke="${INK}" stroke-width="1.8"/>`;
+    g += `<rect x="${10 + orig * unit}" y="${y}" width="${grow * unit}" height="22" fill="#ffbf1f" stroke="${INK}" stroke-width="1.8"/>`;
     g += T(10 + orig * unit / 2, y + 16, 'grass at the start', { size: 11 }) + T(10 + orig * unit + grow * unit / 2, y + 16, `grew ${grow}`, { size: 11 });
     y += 52;
   });

@@ -6,10 +6,10 @@ import { svg, T, INK } from './draw.js';
 function grid(cols, rows, { s = 40, marks = [], hl = null, label = '' } = {}) {
   const W = cols * s + 12, H = rows * s + 12;
   let g = `<rect x="6" y="6" width="${cols * s}" height="${rows * s}" fill="#fff"/>`;
-  if (hl) g += `<rect x="${6 + hl[0] * s}" y="${6 + hl[1] * s}" width="${(hl[2] - hl[0]) * s}" height="${(hl[3] - hl[1]) * s}" fill="#ffd27a" fill-opacity="0.6" stroke="#ff6b5b" stroke-width="3"/>`;
+  if (hl) g += `<rect x="${6 + hl[0] * s}" y="${6 + hl[1] * s}" width="${(hl[2] - hl[0]) * s}" height="${(hl[3] - hl[1]) * s}" fill="#ffd27a" fill-opacity="0.6" stroke="#ee4b38" stroke-width="3"/>`;
   for (let i = 0; i <= cols; i++) g += `<line x1="${6 + i * s}" y1="6" x2="${6 + i * s}" y2="${6 + rows * s}" stroke="${INK}" stroke-width="2"/>`;
   for (let j = 0; j <= rows; j++) g += `<line x1="6" y1="${6 + j * s}" x2="${6 + cols * s}" y2="${6 + j * s}" stroke="${INK}" stroke-width="2"/>`;
-  marks.forEach(m => { g += T(6 + m.c * s + s / 2, 6 + m.r * s + s / 2 + 7, m.t || '★', { size: 20, fill: '#ff6b5b' }); });
+  marks.forEach(m => { g += T(6 + m.c * s + s / 2, 6 + m.r * s + s / 2 + 7, m.t || '★', { size: 20, fill: '#ee4b38' }); });
   return svg(`0 0 ${W} ${H}`, g, label || `A grid ${cols} squares wide and ${rows} squares tall`, `style="max-width:${Math.min(W, 300)}px"`);
 }
 // points on a line
@@ -23,7 +23,7 @@ function pts(n, { label = '' } = {}) {
 function cards(list, { label = '' } = {}) {
   const w = 44, W = list.length * (w + 10) + 8;
   let g = '';
-  list.forEach((c, i) => { const x = 8 + i * (w + 10); g += `<rect x="${x}" y="6" width="${w}" height="58" rx="8" fill="#fff" stroke="${INK}" stroke-width="2.5"/>` + T(x + w / 2, 45, String(c), { size: 26, font: 'Baloo 2, sans-serif' }); });
+  list.forEach((c, i) => { const x = 8 + i * (w + 10); g += `<rect x="${x}" y="6" width="${w}" height="58" rx="8" fill="#fff" stroke="${INK}" stroke-width="2.5"/>` + T(x + w / 2, 45, String(c), { size: 26, font: 'Lilita One, sans-serif' }); });
   return svg(`0 0 ${W} 70`, g, label || `Number cards ${list.join(', ')}`, `style="max-width:${Math.min(W, 300)}px"`);
 }
 

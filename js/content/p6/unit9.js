@@ -2,7 +2,7 @@
 import { svg, T, INK } from './draw.js';
 
 // a 1 × n path of tiles; pattern: list of tile lengths, colors by index
-function tilePath(pattern, { s = 34, label = '', cols = { 1: '#ffffff', 2: '#4aa8ff', 3: '#ff6b5b' }, alt = null } = {}) {
+function tilePath(pattern, { s = 34, label = '', cols = { 1: '#ffffff', 2: '#3a97e8', 3: '#ee4b38' }, alt = null } = {}) {
   let x = 10, g = '';
   pattern.forEach((t, i) => {
     const len = typeof t === 'number' ? t : t.n, col = typeof t === 'number' ? cols[t] : t.c;
@@ -23,7 +23,7 @@ const cz = {
     img: { src: 'img/p6/cz-explore.webp', alt: 'Two workers lay a path of white, red and blue tiles beside a seaside playground in Dumaguete while two learners point at the tiles.' },
     title: 'Build Up from Small Cases',
     setup: 'The barangay in Dumaguete is tiling a path <b>5 squares long</b> beside a seaside playground. It has <b>white</b> 1 × 1 tiles, and 1 × 2 tiles in <b>two colors</b>: blue and red. In how many different ways can the path be tiled?',
-    art: () => tilePath([1, 2, { n: 2, c: '#ff6b5b' }], { label: 'One way to tile a path 5 squares long: a white 1 by 1 tile, a blue 1 by 2 tile, then a red 1 by 2 tile' }),
+    art: () => tilePath([1, 2, { n: 2, c: '#ee4b38' }], { label: 'One way to tile a path 5 squares long: a white 1 by 1 tile, a blue 1 by 2 tile, then a red 1 by 2 tile' }),
     steps: [
       { who: 'leo', text: '<b>1. Understand.</b> Order matters, and so do colors: "blue then red" is different from "red then blue".' },
       { who: 'arjun', mood: 'think', text: '<b>2. Plan.</b> Listing everything for length 5 is risky. Let\'s count short paths first and look for a rule.' },
@@ -49,7 +49,7 @@ const cz = {
       hint: 'Look at the number 8: either it is not picked (then choose from 1–7), or it is picked (then 7 is not, so choose from 1–6).',
       solution: ['Let c(n) = choices from 1 to n. c(n) = c(n − 1) + c(n − 2).', 'c(1) = 2 (none, or {1}); c(2) = 3.', 'c(3) = 5, c(4) = 8, c(5) = 13, c(6) = 21, c(7) = 34, c(8) = <b>55</b>'] },
     { id: 'c', level: 3, type: 'blanks', prompt: 'A garden path <b>8 squares long</b> is tiled with white 1 × 2 tiles and 1 × 3 tiles in <b>2 colors</b> (red and blue). In how many ways can it be tiled?',
-      art: tilePath([2, 3, { n: 3, c: '#4aa8ff' }], { cols: { 2: '#ffffff', 3: '#ff6b5b' }, alt: 'One way to tile a path 8 squares long: a white 1 by 2 tile, a red 1 by 3 tile, then a blue 1 by 3 tile' }),
+      art: tilePath([2, 3, { n: 3, c: '#3a97e8' }], { cols: { 2: '#ffffff', 3: '#ee4b38' }, alt: 'One way to tile a path 8 squares long: a white 1 by 2 tile, a red 1 by 3 tile, then a blue 1 by 3 tile' }),
       template: '{0} ways', blanks: [{ answer: 13 }],
       hint: 'ways(n) = ways(n − 2) + 2 × ways(n − 3). Length 0 counts as 1 way (nothing to do); length 1 is impossible (0 ways).',
       solution: ['w(0) = 1, w(1) = 0, w(2) = 1, w(3) = 2', 'w(4) = w(2) + 2w(1) = 1; w(5) = w(3) + 2w(2) = 4', 'w(6) = w(4) + 2w(3) = 5; w(7) = w(5) + 2w(4) = 6', 'w(8) = w(6) + 2w(5) = 5 + 8 = <b>13</b>'] },

@@ -2,9 +2,9 @@
 import * as A from '../art.js';
 const { svg, kid, leo } = A;
 const INK = A.ink, S = A.stroke;
-const HEAD = 'font-family="Baloo 2, sans-serif" font-weight="800"';
-const BODY = 'font-family="Nunito, sans-serif" font-weight="800"';
-const TEAL = '#0f9d94', CORAL = '#ff6b5b', SUN = '#ffc94a', GRAPE = '#7b61ff', LEAF = '#3dbb6b', SKY = '#4aa8ff';
+const HEAD = 'font-family="Lilita One, sans-serif" font-weight="800"';
+const BODY = 'font-family="Andika, sans-serif" font-weight="800"';
+const TEAL = '#0c8b95', CORAL = '#ee4b38', SUN = '#ffbf1f', GRAPE = '#7a4fd0', LEAF = '#2ea35f', SKY = '#3a97e8';
 const GOLD = '#b9780b';
 
 let hid = 0;
@@ -49,14 +49,14 @@ function cols(vals, o = {}) {
   if (avg != null) {
     const ya = base - avg * unit;
     g += `<path d="M${x0 - 8} ${ya} H${xEnd + 10}" stroke="${TEAL}" stroke-width="3" stroke-dasharray="9 6"/>
-      <text x="${xEnd + 16}" y="${ya + 6}" ${HEAD} font-size="16" fill="#0f7a73">${avgText || 'average ' + avg}</text>`;
+      <text x="${xEnd + 16}" y="${ya + 6}" ${HEAD} font-size="16" fill="#0a6b74">${avgText || 'average ' + avg}</text>`;
   }
   moves.forEach(([f, t, n], j) => {
     const x1 = cx(f) + (t > f ? 6 : -6), y1 = base - vals[f] * unit - 4, x2 = cx(t), y2 = base - avg * unit - 4;
     const cyy = Math.max(10, Math.min(y1, y2) - 36 - j * 16);
     g += `<path d="M${x1} ${y1} Q${(x1 + x2) / 2} ${cyy} ${x2} ${y2}" fill="none" stroke="${CORAL}" stroke-width="3" stroke-dasharray="7 4" marker-end="url(#${ap})"/>`;
     const mx = (x1 + 2 * ((x1 + x2) / 2) + x2) / 4, my = (y1 + 2 * cyy + y2) / 4;
-    g += `<circle cx="${mx}" cy="${my}" r="12" fill="#fff" stroke="${CORAL}" stroke-width="2.5"/><text x="${mx}" y="${my + 5}" text-anchor="middle" ${HEAD} font-size="15" fill="#d6453a">${n}</text>`;
+    g += `<circle cx="${mx}" cy="${my}" r="12" fill="#fff" stroke="${CORAL}" stroke-width="2.5"/><text x="${mx}" y="${my + 5}" text-anchor="middle" ${HEAD} font-size="15" fill="#c9261c">${n}</text>`;
   });
   const W = xEnd + (avg != null ? 112 : 20), H = base + (below && names.length ? 50 : 30);
   return svg(`0 0 ${W} ${H}`, g, label, `style="max-width:${max}px"`);
@@ -83,10 +83,10 @@ function rects(groups, o = {}) {
     g += `<text x="${x + w / 2}" y="${inside}" text-anchor="middle" ${HEAD} font-size="18" fill="${INK}">${gr.vText || gr.v}</text>`;
     g += `<text x="${x + w / 2}" y="${base + 21}" text-anchor="middle" ${HEAD} font-size="17" fill="${INK}">${gr.name}</text>`;
     if (gr.sub) g += `<text x="${x + w / 2}" y="${base + 40}" text-anchor="middle" ${BODY} font-size="15" fill="${INK}">${gr.sub}</text>`;
-    if (gr.note) g += `<text x="${x + w / 2}" y="${Math.min(y, ya ?? y) - 9}" text-anchor="middle" ${BODY} font-size="15" fill="${gr.v > avg ? '#d6453a' : GOLD}">${gr.note}</text>`;
+    if (gr.note) g += `<text x="${x + w / 2}" y="${Math.min(y, ya ?? y) - 9}" text-anchor="middle" ${BODY} font-size="15" fill="${gr.v > avg ? '#c9261c' : GOLD}">${gr.note}</text>`;
     x += w;
   });
-  if (avg != null) g += `<path d="M${x0 - 8} ${ya} H${x + 8}" stroke="${TEAL}" stroke-width="3" stroke-dasharray="9 6"/><text x="${x + 14}" y="${ya + 6}" ${HEAD} font-size="17" fill="#0f7a73">${avgText || 'average ' + avg}</text>`;
+  if (avg != null) g += `<path d="M${x0 - 8} ${ya} H${x + 8}" stroke="${TEAL}" stroke-width="3" stroke-dasharray="9 6"/><text x="${x + 14}" y="${ya + 6}" ${HEAD} font-size="17" fill="#0a6b74">${avgText || 'average ' + avg}</text>`;
   const W = x + (avg != null ? 124 : 20), H = base + 50;
   return svg(`0 0 ${W} ${H}`, g, label, `style="max-width:${max}px"`);
 }
@@ -111,7 +111,7 @@ function shareRows(rows, { label = 'Sharing model', max = 430, item = '' } = {})
       const t = r.exact ? 'none left' : `${r.left} left over`;
       g += `<rect x="${tx}" y="${y + 4}" width="112" height="${bh - 8}" rx="16" fill="#d9f5e3" stroke="${LEAF}" stroke-width="2.5"/><text x="${tx + 56}" y="${y + 26}" text-anchor="middle" ${BODY} font-size="15" fill="#23794a">${r.exact ? '' : '+ '}${t}</text>`;
     } else {
-      g += `<rect x="${tx}" y="${y + 4}" width="112" height="${bh - 8}" rx="16" fill="#fff" stroke="${CORAL}" stroke-width="2.5" stroke-dasharray="6 4"/><text x="${tx + 56}" y="${y + 26}" text-anchor="middle" ${BODY} font-size="15" fill="#d6453a">${r.short} short</text>`;
+      g += `<rect x="${tx}" y="${y + 4}" width="112" height="${bh - 8}" rx="16" fill="#fff" stroke="${CORAL}" stroke-width="2.5" stroke-dasharray="6 4"/><text x="${tx + 56}" y="${y + 26}" text-anchor="middle" ${BODY} font-size="15" fill="#c9261c">${r.short} short</text>`;
     }
   });
   const W = x0 + 4 * (bw + gp) + 26 + 14 + 120, H = 12 + rows.length * rh;
@@ -134,7 +134,7 @@ function planBars(n, a, b, E, Sh, { names = [], label = 'Bar model of both plans
   }
   const xt = x0 + T * s, xe = x0 + n * b * s;
   g += `<rect x="${xt}" y="${y2 - 2}" width="${xe - xt + 2}" height="${h + 4}" fill="#fff" opacity=".8"/><rect x="${xt}" y="${y2}" width="${xe - xt}" height="${h}" fill="none" stroke="${CORAL}" stroke-width="2.5" stroke-dasharray="6 4"/>
-    <text x="${(xt + xe) / 2}" y="${y2 + h + 20}" text-anchor="middle" ${BODY} font-size="14" fill="#d6453a">${Sh} short</text>
+    <text x="${(xt + xe) / 2}" y="${y2 + h + 20}" text-anchor="middle" ${BODY} font-size="14" fill="#c9261c">${Sh} short</text>
     <path d="M${xt} ${y1 - 6} V${y2 + h + 6}" stroke="${TEAL}" stroke-width="2.5" stroke-dasharray="5 4"/>`;
   names.forEach((nm, i) => { g += `<text x="${x0 - 10}" y="${(i ? y2 : y1) + 22}" text-anchor="end" ${HEAD} font-size="17" fill="${INK}">${nm}</text>`; });
   if (extraText) g += `<rect x="${x0}" y="${y2 + h + 34}" width="${(b - a) * s}" height="16" fill="#cfc4ff" ${S} stroke-width="2"/><text x="${x0 + (b - a) * s + 8}" y="${y2 + h + 47}" ${BODY} font-size="14" fill="${INK}">${extraText}</text>`;
@@ -169,7 +169,7 @@ function tartJar(x, y) {
     <rect x="${x + 6}" y="${y + 8}" width="6" height="30" rx="3" fill="#fff" opacity=".7"/>`;
 }
 const COUSIN1 = { skin: '#f3cfae', hair: 'short', hairC: '#2b2321', shirt: '#e1484b', bottom: '#3b3f58' };
-const COUSIN2 = { skin: '#f6d2b0', hair: 'ponytail', hairC: '#2b2321', shirt: '#ffc94a', bottom: '#e1484b' };
+const COUSIN2 = { skin: '#f6d2b0', hair: 'ponytail', hairC: '#2b2321', shirt: '#ffbf1f', bottom: '#e1484b' };
 
 /* ===================== Topic 16: Average ===================== */
 const t16art = () => {
@@ -191,7 +191,7 @@ const t16art = () => {
   return svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#e9f8f4"/>${arrowDef(ap)}
     <text x="20" y="34" ${HEAD} font-size="21" fill="${INK}">Level it out!</text>
     ${g}
-    <rect x="292" y="${ya - 14}" width="58" height="28" rx="14" fill="#fff" stroke="${TEAL}" stroke-width="2.5"/><text x="321" y="${ya + 6}" text-anchor="middle" ${HEAD} font-size="15" fill="#0f7a73">avg 4</text>
+    <rect x="292" y="${ya - 14}" width="58" height="28" rx="14" fill="#fff" stroke="${TEAL}" stroke-width="2.5"/><text x="321" y="${ya + 6}" text-anchor="middle" ${HEAD} font-size="15" fill="#0a6b74">avg 4</text>
     ${leo({ x: 318, y: 132, s: .42, pose: 'point' })}`, 'Four stacks of sapin-sapin with 6, 2, 5 and 3 pieces being leveled out to 4 pieces each');
 };
 
@@ -292,7 +292,7 @@ const t17art = () => {
     <path d="M14 128 h332" stroke="#ecd9b4" stroke-width="3" stroke-dasharray="8 8"/>
     ${g}${loose}
     <rect x="290" y="70" width="62" height="24" rx="12" fill="#d9f5e3" stroke="${LEAF}" stroke-width="2.5"/><text x="321" y="87" text-anchor="middle" ${BODY} font-size="13" fill="#23794a">3 left</text>
-    <rect x="290" y="176" width="62" height="24" rx="12" fill="#fff" stroke="${CORAL}" stroke-width="2.5" stroke-dasharray="5 3"/><text x="321" y="193" text-anchor="middle" ${BODY} font-size="13" fill="#d6453a">1 short</text>
+    <rect x="290" y="176" width="62" height="24" rx="12" fill="#fff" stroke="${CORAL}" stroke-width="2.5" stroke-dasharray="5 3"/><text x="321" y="193" text-anchor="middle" ${BODY} font-size="13" fill="#c9261c">1 short</text>
     <text x="180" y="24" text-anchor="middle" ${HEAD} font-size="17" fill="${INK}">Same pencils, two ways to share</text>`, 'Pencils shared into 4 cups: with 4 in each cup, 3 pencils are left over; with 5 in each cup, 1 pencil is missing');
 };
 

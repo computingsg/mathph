@@ -11,7 +11,7 @@ export function treeRow(n, { ends = 'both', label = '', gapText = '' } = {}) {
   const start = ends === 'none' ? 1 : 0;
   for (let i = 0; i < n; i++) {
     const x = 20 + (start + i) * gw;
-    g += `<rect x="${x - 2}" y="46" width="4" height="22" fill="#8a5a2b"/><circle cx="${x}" cy="38" r="${Math.min(13, gw / 2 - 2)}" fill="#3dbb6b" stroke="${INK}" stroke-width="1.6"/>`;
+    g += `<rect x="${x - 2}" y="46" width="4" height="22" fill="#8a5a2b"/><circle cx="${x}" cy="38" r="${Math.min(13, gw / 2 - 2)}" fill="#2ea35f" stroke="${INK}" stroke-width="1.6"/>`;
   }
   if (gapText) for (let i = 0; i < gaps; i++) g += T(20 + (i + 0.5) * gw, 94, gapText, { size: 11, fill: '#4a5670' });
   return svg(`0 0 ${W} 102`, g, label || `${n} trees along a path, ${gaps} gaps`, `style="max-width:${Math.min(W, 420)}px"`);
@@ -22,8 +22,8 @@ function floors(n, { label = '', mark = [] } = {}) {
   let g = '';
   for (let f = 1; f <= n; f++) {
     const y = H - 8 - (f - 1) * fh;
-    g += `<line x1="20" y1="${y}" x2="110" y2="${y}" stroke="${INK}" stroke-width="2.4"/>` + T(130, y + 5, `Level ${f}`, { size: 13, anchor: 'start', fill: mark.includes(f) ? '#ff6b5b' : INK });
-    if (f < n) g += `<path d="M30 ${y} l12 -7 l12 -7 l12 -7 l12 -7" fill="none" stroke="#4aa8ff" stroke-width="2.4"/>`;
+    g += `<line x1="20" y1="${y}" x2="110" y2="${y}" stroke="${INK}" stroke-width="2.4"/>` + T(130, y + 5, `Level ${f}`, { size: 13, anchor: 'start', fill: mark.includes(f) ? '#ee4b38' : INK });
+    if (f < n) g += `<path d="M30 ${y} l12 -7 l12 -7 l12 -7 l12 -7" fill="none" stroke="#3a97e8" stroke-width="2.4"/>`;
   }
   return svg(`0 0 ${W} ${H}`, g, label || `A building with levels 1 to ${n} and a flight of stairs between each pair of levels`, 'style="max-width:220px"');
 }
@@ -31,7 +31,7 @@ function floors(n, { label = '', mark = [] } = {}) {
 function logCuts(k, { label = '' } = {}) {
   const W = 340, L = 300;
   let g = `<rect x="20" y="20" width="${L}" height="36" rx="18" fill="#c98b4a" stroke="${INK}" stroke-width="2"/><ellipse cx="${20 + L - 6}" cy="38" rx="10" ry="18" fill="#e7b57a" stroke="${INK}" stroke-width="2"/>`;
-  for (let i = 1; i <= k; i++) { const x = 20 + (L * i) / (k + 1); g += `<line x1="${x}" y1="12" x2="${x}" y2="64" stroke="#ff6b5b" stroke-width="3" stroke-dasharray="5 4"/>`; }
+  for (let i = 1; i <= k; i++) { const x = 20 + (L * i) / (k + 1); g += `<line x1="${x}" y1="12" x2="${x}" y2="64" stroke="#ee4b38" stroke-width="3" stroke-dasharray="5 4"/>`; }
   return svg(`0 0 ${W} 72`, g, label || `A log with ${k} cuts marked, making ${k + 1} pieces`, 'style="max-width:340px"');
 }
 // oranges in groups of g with r left over
@@ -44,7 +44,7 @@ function groupsOf(n, gsize, { label = '' } = {}) {
     for (let i = 0; i < gsize; i++) g += `<circle cx="${x + 11 + (i % 4) * 14}" cy="${17 + Math.floor(i / 4) * 14}" r="${r}" fill="#ffb347" stroke="${INK}" stroke-width="1.2"/>`;
     x += w + 6;
   }
-  for (let i = 0; i < left; i++) g += `<circle cx="${x + 10 + i * 15}" cy="17" r="${r}" fill="#ff6b5b" stroke="${INK}" stroke-width="1.2"/>`;
+  for (let i = 0; i < left; i++) g += `<circle cx="${x + 10 + i * 15}" cy="17" r="${r}" fill="#ee4b38" stroke="${INK}" stroke-width="1.2"/>`;
   x += left * 15 + 16;
   return svg(`0 0 ${x} ${Math.ceil(gsize / 4) * 14 + 20}`, g, label || `${n} oranges in groups of ${gsize}, with ${left} left over`, `style="max-width:${Math.min(x, 420)}px"`);
 }

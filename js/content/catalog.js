@@ -1,11 +1,11 @@
 // Grade 4 course map. Topic list follows the structure of the source workbook (topics only);
 // all questions, stories and art in this site are original.
 export const PARTS = [
-  { id: 'A', title: 'Math Abilities', blurb: 'Build number sense, calculation power, spatial sense, logical thinking and modeling.', color: '#0f9d94' },
-  { id: 'B', title: 'Math Methods', blurb: 'Learn powerful higher-order problem-solving strategies for tricky word problems.', color: '#ff6b5b' },
+  { id: 'A', title: 'Math Abilities', blurb: 'Build number sense, calculation power, spatial sense, logical thinking and modeling.', color: '#0b4fae' },
+  { id: 'B', title: 'Math Methods', blurb: 'Learn powerful higher-order problem-solving strategies for tricky word problems.', color: '#c9261c' },
 ];
 export const UNITS = [
-  { id: 1, part: 'A', title: 'Number Sense', icon: 'number', color: '#0f9d94',
+  { id: 1, part: 'A', title: 'Number Sense', icon: 'number', color: '#0b4fae',
     topics: [
       { id: 't01', n: 1, title: 'Decimals That Stop and Decimals That Go On' },
       { id: 't02', n: 2, title: 'Comparing Repeating Decimals' },
@@ -13,19 +13,19 @@ export const UNITS = [
       { id: 't04', n: 4, title: 'Using Letters to Stand for Numbers' },
       { id: 'L1', n: 'Life', title: 'Math in Life: Spread the Risk', feature: true },
     ] },
-  { id: 2, part: 'A', title: 'Calculation Power', icon: 'calc', color: '#4aa8ff',
+  { id: 2, part: 'A', title: 'Calculation Power', icon: 'calc', color: '#0a7285',
     topics: [
       { id: 't05', n: 5, title: 'Smart Multiplication with the Distributive Law' },
       { id: 't06', n: 6, title: 'Place Value Puzzles' },
     ] },
-  { id: 3, part: 'A', title: 'Seeing Shapes', icon: 'geometry', color: '#7b61ff',
+  { id: 3, part: 'A', title: 'Seeing Shapes', icon: 'geometry', color: '#b81e6e',
     topics: [
       { id: 't07', n: 7, title: 'Cutting Up Shapes' },
       { id: 't08', n: 8, title: 'Finding Angles Smartly' },
       { id: 'L2', n: 'Life', title: 'Math in Life: Beautiful Tessellations', feature: true },
       { id: 'W1', n: 'Life', title: 'Math in Life: The Weaver\'s Mirror', feature: true },
     ] },
-  { id: 4, part: 'A', title: 'Logical Thinking', icon: 'logic', color: '#f2a516',
+  { id: 4, part: 'A', title: 'Logical Thinking', icon: 'logic', color: '#ffbf1f',
     topics: [
       { id: 't09', n: 9, title: 'Planning Time Wisely' },
       { id: 't10', n: 10, title: 'Choosing the Best Meeting Point' },
@@ -34,12 +34,12 @@ export const UNITS = [
       { id: 't13', n: 13, title: 'Division Digit Puzzles' },
       { id: 'S1', n: 'Story', title: 'Math Story: The Intramurals Relay Plan', feature: true },
     ] },
-  { id: 5, part: 'A', title: 'Math Modeling', icon: 'model', color: '#ff6b5b',
+  { id: 5, part: 'A', title: 'Math Modeling', icon: 'model', color: '#c9261c',
     topics: [
       { id: 't14', n: 14, title: 'Boats Going Upstream and Downstream' },
       { id: 't15', n: 15, title: 'Trains Crossing Bridges' },
     ] },
-  { id: 6, part: 'B', title: 'Draw a Model', icon: 'bar', color: '#0f9d94',
+  { id: 6, part: 'B', title: 'Draw a Model', icon: 'bar', color: '#0b4fae',
     topics: [
       { id: 't16', n: 16, title: 'Average' },
       { id: 't17', n: 17, title: 'Excess and Shortage' },
@@ -47,26 +47,26 @@ export const UNITS = [
       { id: 't19', n: 19, title: 'Number Patterns with a Common Difference' },
       { id: 'S2', n: 'Story', title: 'Math Story: Counting the Independence Day Contingent', feature: true },
     ] },
-  { id: 7, part: 'B', title: 'Work Backwards', icon: 'back', color: '#4aa8ff',
+  { id: 7, part: 'B', title: 'Work Backwards', icon: 'back', color: '#0a7285',
     topics: [{ id: 't20', n: 20, title: 'Working Backwards with Many Quantities' }] },
-  { id: 8, part: 'B', title: 'Make a Supposition', icon: 'suppose', color: '#7b61ff',
+  { id: 8, part: 'B', title: 'Make a Supposition', icon: 'suppose', color: '#b81e6e',
     topics: [
       { id: 't21', n: 21, title: 'Chickens and Rabbits' },
       { id: 't22', n: 22, title: 'Trying Out Specific Numbers' },
       { id: 'S3', n: 'Story', title: 'Math Story: Two Numbers, One Place', feature: true },
     ] },
-  { id: 9, part: 'B', title: 'Addition Principle', icon: 'add', color: '#3dbb6b',
+  { id: 9, part: 'B', title: 'Addition Principle', icon: 'add', color: '#0a7a48',
     topics: [{ id: 't23', n: 23, title: 'Page Number Problems' }] },
-  { id: 10, part: 'B', title: 'Multiplication Principle', icon: 'mult', color: '#f2a516',
+  { id: 10, part: 'B', title: 'Multiplication Principle', icon: 'mult', color: '#ffbf1f',
     topics: [{ id: 't24', n: 24, title: 'Lining Up with Special Conditions' }] },
-  { id: 11, part: 'B', title: 'Overlapping Groups', icon: 'venn', color: '#ff6b5b',
+  { id: 11, part: 'B', title: 'Overlapping Groups', icon: 'venn', color: '#c9261c',
     topics: [{ id: 't25', n: 25, title: 'Two and Three Overlapping Groups' }] },
-  { id: 12, part: 'B', title: 'Think About the Worst Case', icon: 'pigeon', color: '#0f9d94',
+  { id: 12, part: 'B', title: 'Think About the Worst Case', icon: 'pigeon', color: '#0b4fae',
     topics: [{ id: 't26', n: 26, title: 'The Pigeonhole Principle' }] },
-  { id: 13, part: 'B', title: 'Data and Chance', icon: 'data', color: '#4aa8ff',
+  { id: 13, part: 'B', title: 'Data and Chance', icon: 'data', color: '#0a7285',
     topics: [
       { id: 'D1', n: 'Life', title: 'Math in Life: When Does the Rain Come?', feature: true },
     ] },
-  { id: 14, part: 'B', title: 'Challenge Zone', icon: 'star', color: '#7b61ff',
+  { id: 14, part: 'B', title: 'Challenge Zone', icon: 'star', color: '#b81e6e',
     topics: [{ id: 'CZ', n: '★', title: 'Mixed Challenge Problems', feature: true }] },
 ];

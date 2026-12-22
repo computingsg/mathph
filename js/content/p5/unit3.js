@@ -14,8 +14,8 @@ function triRect(top, right, { s = 18, fillRect = SH, showOther = false } = {}) 
   const f = fig({ scale: s, label: `Right triangle with a rectangle inside; gaps ${top} and ${right}` });
   if (showOther) f.rect(0, 0, b, a, { fill: '#fff', dash: '6 5', sw: 2 }).rect(w, h, right, top, { fill: SH2 });
   f.poly([[0, 0], [b, 0], [0, a]], { fill: showOther ? 'none' : '#fff' }).rect(0, 0, w, h, { fill: fillRect })
-    .line([0, h], [0, a], { stroke: '#d6453a', sw: 4 }).line([w, 0], [b, 0], { stroke: '#d6453a', sw: 4 })
-    .len([0, h], [0, a], `${top} m`, { off: 18, fill: '#d6453a' }).len([b, 0], [w, 0], `${right} m`, { off: 14, fill: '#d6453a' })
+    .line([0, h], [0, a], { stroke: '#c9261c', sw: 4 }).line([w, 0], [b, 0], { stroke: '#c9261c', sw: 4 })
+    .len([0, h], [0, a], `${top} m`, { off: 18, fill: '#c9261c' }).len([b, 0], [w, 0], `${right} m`, { off: 14, fill: '#c9261c' })
     .right([0, 0], [1, 0], [0, 1]);
   if (showOther) f.line([0, a], [b, 0], { sw: 2.5 });
   return f.render();
@@ -66,7 +66,7 @@ const t09 = {
       hint: 'Fill up the triangle into a rectangle. Which other rectangle has the same area as the shaded one?',
       solution: ['Filling up the triangle makes the slanted side a diagonal of a big rectangle.', 'The shaded rectangle has the same area as the rectangle in the opposite corner, which is 4 m by 6 m.', 'Area = 4 × 6 = <b>24 m²</b>.'] },
     { id: 'e', level: 2, type: 'blanks', prompt: 'Toto makes a <b>saranggola</b> (a Filipino kite) for the windy months. Its body is a kite shape whose two diagonals are <b>60 cm</b> and <b>40 cm</b> long and cross at right angles. What is its area?',
-      art: fig({ scale: 4, label: 'Kite shape with diagonals 60 cm and 40 cm inside a rectangle' }).rect(0, 0, 40, 60, { fill: '#fff', dash: '6 5', sw: 2 }).poly([[20, 60], [40, 40], [20, 0], [0, 40]], { fill: '#ffc94a' }).line([20, 0], [20, 60], { sw: 1.8, dash: '4 4' }).line([0, 40], [40, 40], { sw: 1.8, dash: '4 4' }).len([0, 0], [0, 60], '60 cm', { off: 20 }).len([40, 0], [0, 0], '40 cm').render(),
+      art: fig({ scale: 4, label: 'Kite shape with diagonals 60 cm and 40 cm inside a rectangle' }).rect(0, 0, 40, 60, { fill: '#fff', dash: '6 5', sw: 2 }).poly([[20, 60], [40, 40], [20, 0], [0, 40]], { fill: '#ffbf1f' }).line([20, 0], [20, 60], { sw: 1.8, dash: '4 4' }).line([0, 40], [40, 40], { sw: 1.8, dash: '4 4' }).len([0, 0], [0, 60], '60 cm', { off: 20 }).len([40, 0], [0, 0], '40 cm').render(),
       template: '{0} cm²', blanks: [{ answer: 1200 }],
       hint: 'Draw a rectangle around the kite. Each of the four small rectangles is cut in half by the kite.',
       solution: ['The surrounding rectangle is 60 cm by 40 cm = 2400 cm².', 'The kite\'s sides cut each of the 4 smaller rectangles exactly in half, so the kite is half the big rectangle.', 'Area = 2400 ÷ 2 = <b>1200 cm²</b>.'] },
@@ -86,7 +86,7 @@ const t09 = {
       hint: 'Fill it up into the 6 m by 5 m rectangle around it. Then take away the three right triangles in the corners.',
       solution: ['Surrounding rectangle: 6 × 5 = 30 m².', 'Bottom-right triangle: 6 × 2 ÷ 2 = 6. Top-right triangle: 4 × 3 ÷ 2 = 6. Left triangle: 2 × 5 ÷ 2 = 5.', 'Shade = 30 − 6 − 6 − 5 = <b>13 m²</b>.'] },
     { id: 'i', level: 3, type: 'blanks', prompt: 'Two identical right triangles have two equal sides each. A square is drawn in each, in two different ways. Square ① has an area of <b>36 cm²</b>. What is the area of square ②?',
-      art: (() => { const L = 12, q = L * Math.SQRT2 / 3; const f1 = fig({ scale: 12, label: 'Square 1 in the corner of the triangle' }).poly([[0, 0], [L, 0], [0, L]], { fill: '#fff' }).rect(0, 0, 6, 6, { fill: '#ffc94a' }).text([3, 3], '①', { size: 18 });
+      art: (() => { const L = 12, q = L * Math.SQRT2 / 3; const f1 = fig({ scale: 12, label: 'Square 1 in the corner of the triangle' }).poly([[0, 0], [L, 0], [0, L]], { fill: '#fff' }).rect(0, 0, 6, 6, { fill: '#ffbf1f' }).text([3, 3], '①', { size: 18 });
         const u = [1 / Math.SQRT2, -1 / Math.SQRT2], a = [L / 3, 2 * L / 3], b = [2 * L / 3, L / 3];
         const n = [-u[1] * q * -1, u[0] * q * -1]; const n2 = [-1 / Math.SQRT2 * q, -1 / Math.SQRT2 * q];
         const f2 = fig({ scale: 12, label: 'Square 2 standing on the long side of the triangle' }).poly([[0, 0], [L, 0], [0, L]], { fill: '#fff' }).poly([a, b, [b[0] + n2[0], b[1] + n2[1]], [a[0] + n2[0], a[1] + n2[1]]], { fill: '#7fd4cf' }).text([L / 2 - q / 2 / Math.SQRT2 * 1.2, L / 2 - q / 2 / Math.SQRT2 * 1.2], '②', { size: 18 });
@@ -102,7 +102,7 @@ const t09 = {
 function parallelFlags() {
   const f = fig({ scale: 26, label: 'Four triangles between two parallel lines' });
   f.line([-0.5, 0], [15.5, 0], { sw: 2 }).line([-0.5, 3], [15.5, 3], { sw: 2, dash: '7 5' });
-  const tri = [[[0, 0], [4, 0], [1, 3], '#ffc94a', 'A'], [[5, 0], [9, 0], [9.5, 3], '#ff8fb1', 'B'], [[10, 0], [13, 0], [11, 3], '#7fd4cf', 'C'], [[13.4, 0], [15.4, 0], [14.2, 3], '#c3b5ff', 'D']];
+  const tri = [[[0, 0], [4, 0], [1, 3], '#ffbf1f', 'A'], [[5, 0], [9, 0], [9.5, 3], '#ff8fb1', 'B'], [[10, 0], [13, 0], [11, 3], '#7fd4cf', 'C'], [[13.4, 0], [15.4, 0], [14.2, 3], '#c3b5ff', 'D']];
   tri.forEach(([p, q, r, c, n]) => f.poly([p, q, r], { fill: c }).text([(p[0] + q[0] + r[0]) / 3, 1], n, { size: 16 }));
   f.len([4, 0], [0, 0], '4 cm', { off: 14 }).len([9, 0], [5, 0], '4 cm', { off: 14 }).len([13, 0], [10, 0], '3 cm', { off: 14 }).len([15.4, 0], [13.4, 0], '2 cm', { off: 14 });
   return f.render();
@@ -111,7 +111,7 @@ function twoSquares(a, b, { slide = false } = {}) {
   const f = fig({ scale: 15, label: `Squares of side ${a} cm and ${b} cm side by side with a shaded triangle` });
   f.rect(0, 0, a, a, { fill: '#fff' }).rect(a, 0, b, b, { fill: '#fff' });
   f.poly([[0, 0], [a, a], [a + b, b]], { fill: SH, opacity: .9 });
-  if (slide) f.line([a, 0], [a + b, b], { stroke: '#0f9d94', sw: 2.5, dash: '6 4' }).poly([[0, 0], [a, a], [a, 0]], { fill: 'none', stroke: '#0f9d94', sw: 3 });
+  if (slide) f.line([a, 0], [a + b, b], { stroke: '#0c8b95', sw: 2.5, dash: '6 4' }).poly([[0, 0], [a, a], [a, 0]], { fill: 'none', stroke: '#0c8b95', sw: 3 });
   f.len([a, 0], [0, 0], `${a} cm`).len([a + b, 0], [a, 0], `${b} cm`);
   return f.render();
 }
@@ -180,7 +180,7 @@ const t10 = {
       hint: 'First find the area of triangle ABD (BD is 2 of the 3 equal parts of BC). Then E cuts AD in half.',
       solution: ['Triangles ABD and ADC share the tip A, and BD : DC = 2 : 1, so ABD = 60 × 2 ÷ 3 = 40 cm².', 'Triangles ABE and EBD share the tip B, and AE = ED, so ABE is half of ABD.', 'ABE = 40 ÷ 2 = <b>20 cm²</b>.'] },
     { id: 'i', level: 3, type: 'blanks', prompt: 'In trapezoid ABCD, AD is parallel to BC. The diagonals AC and BD cross at O. Triangle ABO has an area of <b>9 cm²</b>. What is the area of triangle DCO?',
-      art: fig({ scale: 24, label: 'Trapezoid ABCD with diagonals crossing at O' }).poly([[0, 0], [10, 0], [7, 4], [2, 4]], { fill: '#fff' }).poly([[0, 0], [2, 4], [14 / 3, 8 / 3]], { fill: '#ffc94a' }).poly([[10, 0], [7, 4], [14 / 3, 8 / 3]], { fill: SH }).line([0, 0], [7, 4]).line([10, 0], [2, 4]).text([0, 0], 'B', { dx: -10, dy: 10 }).text([10, 0], 'C', { dx: 10, dy: 10 }).text([7, 4], 'D', { dx: 10, dy: -12 }).text([2, 4], 'A', { dx: -10, dy: -12 }).text([14 / 3, 8 / 3], 'O', { dy: -18 }).render(),
+      art: fig({ scale: 24, label: 'Trapezoid ABCD with diagonals crossing at O' }).poly([[0, 0], [10, 0], [7, 4], [2, 4]], { fill: '#fff' }).poly([[0, 0], [2, 4], [14 / 3, 8 / 3]], { fill: '#ffbf1f' }).poly([[10, 0], [7, 4], [14 / 3, 8 / 3]], { fill: SH }).line([0, 0], [7, 4]).line([10, 0], [2, 4]).text([0, 0], 'B', { dx: -10, dy: 10 }).text([10, 0], 'C', { dx: 10, dy: 10 }).text([7, 4], 'D', { dx: 10, dy: -12 }).text([2, 4], 'A', { dx: -10, dy: -12 }).text([14 / 3, 8 / 3], 'O', { dy: -18 }).render(),
       template: '{0} cm²', blanks: [{ answer: 9 }],
       hint: 'Compare triangles ABC and DBC: same base BC, and A and D are on a line parallel to BC. Then take away the shared part OBC.',
       solution: ['Triangles ABC and DBC have the same base BC and the same height (AD ∥ BC), so they have equal areas.', 'Both contain triangle OBC. Take it away from each: ABO and DCO are left.', 'So DCO = ABO = <b>9 cm²</b>. (These two equal side triangles are called the "butterfly wings" of a trapezoid.)'] },

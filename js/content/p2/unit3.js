@@ -19,7 +19,7 @@ function plates(k, each, { label = '' } = {}) {
   for (let p = 0; p < k; p++) {
     const cx = 8 + p * pw + pw / 2;
     g += `<ellipse cx="${cx}" cy="46" rx="${pw / 2 - 6}" ry="24" fill="#fff" stroke="${INK}" stroke-width="2"/>`;
-    for (let i = 0; i < each; i++) g += `<circle cx="${cx - 22 + (i % 4) * 15}" cy="${40 + Math.floor(i / 4) * 13}" r="6" fill="#ff6b5b" stroke="${INK}" stroke-width="1.2"/>`;
+    for (let i = 0; i < each; i++) g += `<circle cx="${cx - 22 + (i % 4) * 15}" cy="${40 + Math.floor(i / 4) * 13}" r="6" fill="#ee4b38" stroke="${INK}" stroke-width="1.2"/>`;
   }
   return svg(`0 0 ${W} 80`, g, label || `${k * each} sweets shared equally onto ${k} plates, ${each} on each`, `style="max-width:${Math.min(W, 420)}px"`);
 }
@@ -54,7 +54,7 @@ const t04 = {
       template: '5 + 5 + 5 + 5 = {0} × 5 = {1}', blanks: [{ answer: 4, label: 'number of groups' }, { answer: 20, label: 'total' }],
       hint: 'Count how many 5s there are.', solution: ['There are four 5s: 4 × 5 = <b>20</b>.'] },
     { id: 'b', level: 1, type: 'blanks', prompt: 'How many stickers are on the sheet?',
-      art: dots(3, 6, { label: '3 rows of 6 dots', color: '#4aa8ff' }),
+      art: dots(3, 6, { label: '3 rows of 6 dots', color: '#3a97e8' }),
       template: '{0} rows of {1} = {2}', blanks: [{ answer: 3, label: 'rows' }, { answer: 6, label: 'in each row' }, { answer: 18, label: 'total' }],
       hint: 'Count the rows, then count one row.', solution: ['3 rows of 6: 3 × 6 = <b>18</b> stickers.'] },
     { id: 'c', level: 1, type: 'blanks', prompt: 'For Eid\'l Fitr, Amina\'s Nanay shares <b>12</b> polvorones equally on <b>3</b> plates for visitors. How many polvorones are on each plate?',

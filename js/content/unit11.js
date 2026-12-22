@@ -2,15 +2,15 @@
 import * as A from '../art.js';
 const { svg, kid, leo } = A;
 const INK = A.ink, S = A.stroke;
-const F = 'font-family="Nunito, sans-serif" font-weight="800"';
-const FB = 'font-family="Baloo 2, sans-serif" font-weight="800"';
+const F = 'font-family="Andika, sans-serif" font-weight="800"';
+const FB = 'font-family="Lilita One, sans-serif" font-weight="800"';
 const tx = (x, y, t, { size = 14, fill = INK, anchor = 'middle', b = false, extra = '' } = {}) =>
   `<text x="${x}" y="${y}" text-anchor="${anchor}" ${b ? FB : F} font-size="${size}" fill="${fill}" ${extra}>${t}</text>`;
 const r1 = v => Math.round(v * 10) / 10;
 let uid = 0;
 const nid = p => `u11${p}${++uid}`;
 
-const TEAL = '#0f9d94', CORAL = '#ff6b5b', GRAPE = '#7b61ff', SUN = '#ffc94a';
+const TEAL = '#0c8b95', CORAL = '#ee4b38', GRAPE = '#7a4fd0', SUN = '#ffbf1f';
 // set colours: fill colour and a darker shade for text
 const SETC = [{ c: TEAL, d: '#0b6f69' }, { c: CORAL, d: '#c9372b' }, { c: GRAPE, d: '#5a43d6' }];
 
@@ -73,7 +73,7 @@ function regionPaint(code, cs, r, clipIds, area, color) {
 }
 function vtext(x, y, v, size) {
   const s = String(v);
-  if (s === '?') return tx(x, r1(y + size * .36), '?', { size, fill: '#d6453a', b: true });
+  if (s === '?') return tx(x, r1(y + size * .36), '?', { size, fill: '#c9261c', b: true });
   if (/^[a-z]$/.test(s)) return tx(x, r1(y + size * .36), s, { size: size + 2, fill: '#5a43d6', b: true, extra: 'font-style="italic"' });
   return tx(x, r1(y + size * .36), s, { size, b: true });
 }
@@ -96,7 +96,7 @@ function venn({ n = 3, names = [], vals = {}, hi = [], hiSoft = [], hiColor = SU
   for (const code of hi) if (code !== 'none' || box) g += regionPaint(code, cs, r, clipIds, area, hiColor);
   for (const code of hiSoft) g += regionPaint(code, cs, r, clipIds, area, '#ffe7a3');
   if (box) g += `<rect x="6" y="6" width="${W - 12}" height="${H - 12}" rx="14" fill="none" stroke="${INK}" stroke-width="2.5"/>`;
-  if (title) g += tx(18, 28, title, { size: 14, anchor: 'start', fill: '#56627a' });
+  if (title) g += tx(18, 28, title, { size: 14, anchor: 'start', fill: '#4a5478' });
   g += cs.map((c, i) => `<circle cx="${r1(c.x)}" cy="${r1(c.y)}" r="${r}" fill="none" stroke="${SETC[i].c}" stroke-width="3.5"/>`).join('');
   // set names
   names.forEach((nm, i) => {
@@ -110,7 +110,7 @@ function venn({ n = 3, names = [], vals = {}, hi = [], hiSoft = [], hiColor = SU
     if (v === '' || v == null) continue;
     if (code === 'none') {
       const x = W - 36, y = H - 28;
-      g += tx(x, y - 16, 'none', { size: 12, fill: '#56627a' }) + vtext(x, y, v, 20);
+      g += tx(x, y - 16, 'none', { size: 12, fill: '#4a5478' }) + vtext(x, y, v, 20);
       continue;
     }
     const p = P[code];
@@ -125,7 +125,7 @@ function tally(x, y, n, h = 18) {
   let g = '', px = x;
   for (let i = 0; i < n; i++) {
     const inGroup = i % 5;
-    if (inGroup === 4) { g += `<path d="M${px - 24} ${y + h - 3} L${px + 1} ${y + 3}" stroke="#d6453a" stroke-width="2.6" stroke-linecap="round"/>`; px += 12; }
+    if (inGroup === 4) { g += `<path d="M${px - 24} ${y + h - 3} L${px + 1} ${y + 3}" stroke="#c9261c" stroke-width="2.6" stroke-linecap="round"/>`; px += 12; }
     else { g += `<path d="M${px} ${y} v${h}" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>`; px += 6; }
   }
   return g;
@@ -171,7 +171,7 @@ function ticketsArt() {
   g += tx(8 + 10 * (tw + gap) + 2, 60, '…', { size: 20, anchor: 'start' });
   const x = 8 + 10 * (tw + gap) + 20;
   g += `<rect x="${x}" y="30" width="${tw + 4}" height="44" rx="5" fill="#fff4d1" stroke="${INK}" stroke-width="2.2"/>` + tx(x + 17, 53, '100', { size: 13, b: true }) + tx(x + 17, 72, '★', { size: 12, fill: '#e0a100' });
-  g += tx(W / 2, 20, 'Lucky draw: ★ = wins a prize', { size: 14, fill: '#56627a' }) + tx(W / 2, 100, 'Ticket 1 and ticket 7 do not win. 2, 3, 4, 5, 6, 8, 9 and 10 do.', { size: 12, fill: '#56627a' });
+  g += tx(W / 2, 20, 'Lucky draw: ★ = wins a prize', { size: 14, fill: '#4a5478' }) + tx(W / 2, 100, 'Ticket 1 and ticket 7 do not win. 2, 3, 4, 5, 6, 8, 9 and 10 do.', { size: 12, fill: '#4a5478' });
   return svg(`0 0 ${W} ${H}`, panel(W, H, g, '#fff9ef'), 'Lucky draw tickets 1 to 10 and 100; tickets divisible by 2, 3 or 5 are starred', 'style="max-width:420px"');
 }
 
@@ -187,7 +187,7 @@ function stampArt() {
     if (i !== 1) g += `<circle cx="${x + 19}" cy="57" r="13" fill="none" stroke="${TEAL}" stroke-width="3"/>` + tx(x + 19, 62, '✓', { size: 14, fill: TEAL });
   });
   g += '</g>';
-  g += tx(258, 30, 'Cards stamped', { size: 14, fill: '#56627a' });
+  g += tx(258, 30, 'Cards stamped', { size: 14, fill: '#4a5478' });
   [['Monday', 18], ['Tuesday', 14], ['Wednesday', 11]].forEach(([d, n], i) => {
     g += tx(196, 56 + i * 24, d, { size: 14, anchor: 'start' }) + tx(320, 56 + i * 24, n, { size: 15, anchor: 'end', fill: '#c9372b', b: true });
   });
@@ -203,9 +203,9 @@ const classroom = () => svg('0 0 340 300', panel(340, 300, `
   ${[0, 1, 2, 3, 4, 5, 6].map(i => `<path d="M${i * 56} 226 l-30 74" stroke="#d8c09c" stroke-width="2"/>`).join('')}
   <rect x="22" y="14" width="296" height="136" rx="10" fill="#fff" ${S}/><rect x="22" y="146" width="296" height="8" rx="3" fill="#cfd8e6" ${S} stroke-width="2"/>
   ${tx(170, 38, 'Class party: what shall we order?', { size: 15, fill: TEAL, b: true })}
-  ${tx(40, 70, 'Lumpia', { size: 15, anchor: 'start' })}${tally(130, 56, 19)}${tx(300, 70, '19', { size: 16, anchor: 'end', fill: '#d6453a', b: true })}
-  ${tx(40, 102, 'Pancit', { size: 15, anchor: 'start' })}${tally(130, 88, 14)}${tx(300, 102, '14', { size: 16, anchor: 'end', fill: '#d6453a', b: true })}
-  ${tx(40, 134, 'Kakanin', { size: 15, anchor: 'start' })}${tally(130, 120, 12)}${tx(300, 134, '12', { size: 16, anchor: 'end', fill: '#d6453a', b: true })}
+  ${tx(40, 70, 'Lumpia', { size: 15, anchor: 'start' })}${tally(130, 56, 19)}${tx(300, 70, '19', { size: 16, anchor: 'end', fill: '#c9261c', b: true })}
+  ${tx(40, 102, 'Pancit', { size: 15, anchor: 'start' })}${tally(130, 88, 14)}${tx(300, 102, '14', { size: 16, anchor: 'end', fill: '#c9261c', b: true })}
+  ${tx(40, 134, 'Kakanin', { size: 15, anchor: 'start' })}${tally(130, 120, 12)}${tx(300, 134, '12', { size: 16, anchor: 'end', fill: '#c9261c', b: true })}
   ${kid('chloe', { x: 58, y: 196, s: .68, mood: 'think', pose: 'think' })}
   <g transform="translate(78 236) rotate(8)"><rect x="-14" y="-18" width="28" height="36" rx="3" fill="#c98b55" ${S} stroke-width="2.2"/><rect x="-10" y="-12" width="20" height="26" fill="#fff"/><path d="M-6 -5 h12 M-6 1 h12 M-6 7 h8" stroke="${INK}" stroke-width="1.6"/></g>
   ${kid('weiming', { x: 148, y: 206, s: .64, pose: 'wave' })}

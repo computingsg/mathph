@@ -16,10 +16,10 @@ function clock(h, m, { shade = false, label = '', size = 200, note = '' } = {}) 
   if (shade) {
     let a1 = ha, a2 = ma; if (((a2 - a1) % 360 + 360) % 360 > 180) [a1, a2] = [a2, a1];
     const sweep = ((a2 - a1) % 360 + 360) % 360, r = 34;
-    g += `<path d="M${c} ${c} L${(c + r * Math.cos(rad(a1))).toFixed(1)} ${(c + r * Math.sin(rad(a1))).toFixed(1)} A${r} ${r} 0 0 1 ${(c + r * Math.cos(rad(a2))).toFixed(1)} ${(c + r * Math.sin(rad(a2))).toFixed(1)} Z" fill="#ffc94a" opacity=".75"/>`;
+    g += `<path d="M${c} ${c} L${(c + r * Math.cos(rad(a1))).toFixed(1)} ${(c + r * Math.sin(rad(a1))).toFixed(1)} A${r} ${r} 0 0 1 ${(c + r * Math.cos(rad(a2))).toFixed(1)} ${(c + r * Math.sin(rad(a2))).toFixed(1)} Z" fill="#ffbf1f" opacity=".75"/>`;
     if (note) { const mid = rad(a1 + sweep / 2); g += T(c + 50 * Math.cos(mid), c + 50 * Math.sin(mid) + 5, note, { size: 13, fill: '#b06d00' }); }
   }
-  g += `<line x1="${c}" y1="${c}" x2="${(c + 46 * Math.cos(rad(ha))).toFixed(1)}" y2="${(c + 46 * Math.sin(rad(ha))).toFixed(1)}" stroke="#ff6b5b" stroke-width="6" stroke-linecap="round"/>`;
+  g += `<line x1="${c}" y1="${c}" x2="${(c + 46 * Math.cos(rad(ha))).toFixed(1)}" y2="${(c + 46 * Math.sin(rad(ha))).toFixed(1)}" stroke="#ee4b38" stroke-width="6" stroke-linecap="round"/>`;
   g += `<line x1="${c}" y1="${c}" x2="${(c + 70 * Math.cos(rad(ma))).toFixed(1)}" y2="${(c + 70 * Math.sin(rad(ma))).toFixed(1)}" stroke="${INK}" stroke-width="4" stroke-linecap="round"/><circle cx="${c}" cy="${c}" r="5" fill="${INK}"/>`;
   const mm = Math.floor(m), alt = label || `A clock showing about ${h}:${String(mm).padStart(2, '0')}; the short red hour hand and the long minute hand${shade ? ', with the angle between them shaded' : ''}`;
   return svg('0 0 200 200', g, alt, `style="max-width:${size}px"`);

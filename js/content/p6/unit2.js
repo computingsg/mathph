@@ -7,7 +7,7 @@ import { svg, T, INK, fig, numberLine } from './draw.js';
 const F = (a, b) => frac(a, b);
 const R = s => `[[r:${s}]]`;                 // recurring decimal markup
 const P = (b, e) => `${b}<sup>${e}</sup>`;   // power
-const X = s => `<span style="background:#ffe0dc;border-radius:6px;padding:0 3px;text-decoration:line-through;text-decoration-color:#d6453a;text-decoration-thickness:2px">${s}</span>`; // a cancelled term
+const X = s => `<span style="background:#ffe0dc;border-radius:6px;padding:0 3px;text-decoration:line-through;text-decoration-color:#c9261c;text-decoration-thickness:2px">${s}</span>`; // a cancelled term
 
 // ---------- t02 · Fraction shortcuts ----------
 const t02 = {
@@ -79,7 +79,7 @@ const t02 = {
 
 // ---------- t03 · Recurring decimals to fractions ----------
 // Aligned subtraction for the explore.
-const align = (rows) => `<table class="tbl" style="font-family:Nunito,sans-serif;text-align:right">${rows.map(r => `<tr>${r.map(c => `<td style="text-align:right">${c}</td>`).join('')}</tr>`).join('')}</table>`;
+const align = (rows) => `<table class="tbl" style="font-family:Andika,sans-serif;text-align:right">${rows.map(r => `<tr>${r.map(c => `<td style="text-align:right">${c}</td>`).join('')}</tr>`).join('')}</table>`;
 
 const t03 = {
   id: 'p6t03',
@@ -234,7 +234,7 @@ const t05 = {
       { who: 'leo', mood: 'think', text: 'Solve it like an equation, step by step. Take 40 from both sides: 30x ≤ 160. Divide both sides by 30: x ≤ 5⅓. Adding or subtracting the same number, or multiplying or dividing by the same <b>positive</b> number, keeps the sign pointing the same way.',
         art: () => `<table class="tbl"><tbody><tr><td>40 + 30x ≤ 200</td><td></td></tr><tr><td>30x ≤ 160</td><td>take 40 from both sides</td></tr><tr><td class="hl">x ≤ 5⅓</td><td>divide both sides by 30</td></tr></tbody></table>` },
       { who: 'aisyah', text: 'So x can be anything up to 5⅓. An equation usually has one answer, but an inequality has a whole <b>range</b> of answers. Coupons are whole numbers, so x = 0, 1, 2, 3, 4 or 5.',
-        art: () => numberLine(0, 7, { points: [0, 1, 2, 3, 4, 5].map(v => ({ v, color: '#3dbb6b' })).concat([{ v: 5.333, color: '#ffc94a', label: '5⅓' }]) }) },
+        art: () => numberLine(0, 7, { points: [0, 1, 2, 3, 4, 5].map(v => ({ v, color: '#2ea35f' })).concat([{ v: 5.333, color: '#ffbf1f', label: '5⅓' }]) }) },
       { who: 'chloe', text: 'So he can buy <b>at most 5</b> coupons.' },
       { who: 'leo', mood: 'happy', text: 'Always check the edge: 5 coupons cost 40 + 150 = ₱190 ≤ ₱200 ✓, but 6 coupons cost ₱220 ✗.' },
     ],
@@ -366,7 +366,7 @@ function pythSquares(a, b, { s = 18, grid = true, hideC = false } = {}) {
     for (let i = 1; i < b; i++) { f.line([-i, 0], [-i, b], { stroke: '#d9b45a', sw: 1 }); f.line([0, i], [-b, i], { stroke: '#d9b45a', sw: 1 }); }
   }
   f.poly([[0, 0], [a, 0], [0, b]], { fill: '#fff' }).right([0, 0], [a, 0], [0, b]);
-  const lab = (p, area, side) => { f.text(p, area, { size: 18, font: 'Baloo 2, sans-serif', dy: -6 }); f.text(p, side, { size: 12, fill: '#4a5670', dy: 12 }); };
+  const lab = (p, area, side) => { f.text(p, area, { size: 18, font: 'Lilita One, sans-serif', dy: -6 }); f.text(p, side, { size: 12, fill: '#4a5670', dy: 12 }); };
   lab([a / 2, -a / 2], String(a * a), `side ${a}`);
   lab([-b / 2, b / 2], String(b * b), `side ${b}`);
   lab([(a + b) / 2, (a + b) / 2], hideC ? '?' : String(cc), hideC ? 'side ?' : `side ${+c.toFixed(2)}`);

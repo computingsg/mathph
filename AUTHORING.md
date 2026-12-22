@@ -84,7 +84,7 @@ Markup in any text: `[[f:3/4]]` fraction · `[[m:2 1/3]]` mixed number · `[[r:0
 
 **Visual quality**
 - Every topic needs a **unique banner** and a **different explore scene** (at every level these are now AI pictures, see §8 and §13; the SVG rules below apply to Leo and the diagrams), plus question diagrams wherever a picture helps (geometry **must** have accurate diagrams drawn to match the numbers: angles look like their size, lengths in proportion).
-- Use `js/art.js` exports: `svg, leo, leoFace, kid(key,{x,y,s,mood,pose:'stand'|'wave'|'cheer'|'think',flip}), kidFace, cloud, tree, hdb, mrt, heroScene, fractionCircle(s), prata, cup, bottle, matchSquares, matchPattern, bars (bar models), balance, kopi, kayaToast, eggs, mysteryBox, KUEH, kuehBox, table, puddle, ink, stroke`. Build new unit-specific helpers inside your unit file in the **same style**: flat colours, `stroke="#23304a" stroke-width="3"`, rounded joins, palette teal `#0f9d94`, coral `#ff6b5b`, sun `#ffc94a`, grape `#7b61ff`, leaf `#3dbb6b`, sky `#4aa8ff`. Text in SVG: `font-family="Baloo 2, sans-serif"` (headings) or `Nunito, sans-serif`, weight 800.
+- Use `js/art.js` exports: `svg, leo, leoFace, kid(key,{x,y,s,mood,pose:'stand'|'wave'|'cheer'|'think',flip}), kidFace, cloud, tree, hdb, mrt, bunting, ICONS, fractionCircle(s), prata, cup, bottle, matchSquares, matchPattern, bars (bar models), balance, kopi, kayaToast, eggs, mysteryBox, KUEH, kuehBox, table, puddle, ink, stroke`. Build new unit-specific helpers inside your unit file in the **same style**: flat colours, `stroke="#23304a" stroke-width="3"`, rounded joins, palette teal `#0f9d94`, coral `#ff6b5b`, sun `#ffc94a`, grape `#7b61ff`, leaf `#3dbb6b`, sky `#4aa8ff`. Text in SVG: `font-family="Baloo 2, sans-serif"` (headings) or `Nunito, sans-serif`, weight 800.
 - Kids are about 150 units tall at s=1 (head centre at y=0, feet at about y=115). Leo (Tarsi in this edition) is similar.
 - SVG `viewBox` is required. For question diagrams add `style="max-width:NNNpx"` so small diagrams are not blown up (pass it as the 4th arg of `svg()`).
 
@@ -184,3 +184,10 @@ Gi asked that Sec 1–3 build in MOE's 21st Century Competencies framework (http
 - **Age 13–15.** Contexts teenagers live: NAPFA, CCAs (Robotics, Infocomm, Art, Enterprise Club), phone data plans, screen time, games, class funds, learning journeys, partner schools, family trips across the Causeway. No adult-only settings.
 - **Teachers' notes.** End `adult` with `<b>21st Century Competencies.</b>` and one sentence naming the strands the page's tasks build.
 - **Sec 1** retrofits them from `js/content/s1/think.js` (merged in `s1/index.js`; checks in `tools/verify/s1/think21.py`). **Sec 2 and Sec 3** write them inline in each topic's `practice` and `adult`, together with the §14 features (opening puzzle, try-first, explorers), which already practise the same competencies.
+
+## Look and feel
+Hand-painted jeepney lettering and fiesta posters, so that this site does not look like its sister sites.
+- **Colors** (`:root` in `css/style.css`): navy ink, capiz white, signal red, jeepney blue, mango, fiesta pink, sea and leaf green. Unit and part colors in the catalogs use only `#0b4fae`, `#0a7285`, `#b81e6e`, `#ffbf1f`, `#c9261c` and `#0a7a48`. White lettering goes on all of them except mango, which takes navy (`paint()` in `js/app.js` handles this).
+- **Type**: Bungee for the brand, the home headline and route numbers; Lilita One for headings; Andika for reading text and diagrams. Andika has a plain zero and easily told-apart letters, which matters for young readers.
+- **Trimmings**: the diamond trim, `bunting()`, sun rays on lesson banners, pennant edges on unit cards, and parols as the three score stars.
+- **Pictures**: thick navy outlines, flat gouache color, sunburst sky, no text in the picture. The home, grade and "Math in Philippine life" pictures use this style; most lesson pictures still use the older soft style.

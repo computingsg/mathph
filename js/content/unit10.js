@@ -2,10 +2,10 @@
 import * as A from '../art.js';
 const { svg, kid, leo } = A;
 const INK = A.ink, S = A.stroke;
-const HEAD = 'font-family="Baloo 2, sans-serif" font-weight="800"';
-const BODY = 'font-family="Nunito, sans-serif" font-weight="800"';
-const TEAL = '#0f9d94', CORAL = '#ff6b5b', SUN = '#ffc94a', GRAPE = '#7b61ff', LEAF = '#3dbb6b', SKY = '#4aa8ff';
-const SOFT = '#56627a';
+const HEAD = 'font-family="Lilita One, sans-serif" font-weight="800"';
+const BODY = 'font-family="Andika, sans-serif" font-weight="800"';
+const TEAL = '#0c8b95', CORAL = '#ee4b38', SUN = '#ffbf1f', GRAPE = '#7a4fd0', LEAF = '#2ea35f', SKY = '#3a97e8';
+const SOFT = '#4a5478';
 
 /* ---------- people (extra Filipino kids, drawn with art.js's kid()) ---------- */
 const P = {
@@ -57,7 +57,7 @@ function slotArt(cells, { total = null, label = 'Slots with the number of choice
     const x = 10 + i * (bw + gap);
     g += `<rect x="${x}" y="8" width="${bw}" height="46" rx="10" fill="${c.hi ? '#fff1c7' : '#e3f6f4'}" stroke="${c.hi ? '#e0a51c' : TEAL}" stroke-width="3"/>
       <text x="${x + bw / 2}" y="37" text-anchor="middle" ${BODY} font-size="${c.t.length > 5 ? 13 : 15}" fill="${INK}">${c.t}</text>
-      <text x="${x + bw / 2}" y="90" text-anchor="middle" ${HEAD} font-size="28" fill="${c.hi ? '#d6453a' : INK}">${c.n}</text>`;
+      <text x="${x + bw / 2}" y="90" text-anchor="middle" ${HEAD} font-size="28" fill="${c.hi ? '#c9261c' : INK}">${c.n}</text>`;
     if (i) g += `<text x="${x - gap / 2}" y="88" text-anchor="middle" ${HEAD} font-size="22" fill="${SOFT}">×</text>`;
   });
   if (total != null) g += `<text x="${10 + cells.length * (bw + gap) - gap + 10}" y="90" ${HEAD} font-size="28" fill="${TEAL}">= ${total}</text>`;
@@ -111,8 +111,8 @@ function splitBar(total, together, { label = 'All orders split into together and
     <rect x="${x0 + tw}" y="32" width="${w - tw}" height="36" rx="6" fill="${TEAL}" stroke="${INK}" stroke-width="2.5"/>
     <text x="${x0 + tw / 2}" y="56" text-anchor="middle" ${HEAD} font-size="18" fill="#fff">${together}</text>
     <text x="${x0 + tw + (w - tw) / 2}" y="56" text-anchor="middle" ${HEAD} font-size="18" fill="#fff">${total - together}</text>
-    <text x="${x0 + tw / 2}" y="90" text-anchor="middle" ${BODY} font-size="14" fill="#d6453a">together</text>
-    <text x="${x0 + tw + (w - tw) / 2}" y="90" text-anchor="middle" ${BODY} font-size="14" fill="#0b7a73">NOT together</text>`, label, `style="max-width:${max}px"`);
+    <text x="${x0 + tw / 2}" y="90" text-anchor="middle" ${BODY} font-size="14" fill="#c9261c">together</text>
+    <text x="${x0 + tw + (w - tw) / 2}" y="90" text-anchor="middle" ${BODY} font-size="14" fill="#0a6b74">NOT together</text>`, label, `style="max-width:${max}px"`);
 }
 
 // Gaps method: people in a row with numbered gaps around them
@@ -183,7 +183,7 @@ const t24 = {
       ${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path d="M${i * 44 + 4} 54 q22 18 44 0" fill="#fff" ${S} stroke-width="2.5"/>`).join('')}
       <text x="170" y="38" text-anchor="middle" ${HEAD} font-size="20" fill="#fff">ALING NENA'S CARINDERIA</text>
       <rect x="26" y="78" width="288" height="78" rx="10" fill="#fff" ${S}/>
-      <text x="170" y="102" text-anchor="middle" ${HEAD} font-size="17" fill="#d6453a">LUNCH SET ₱50</text>
+      <text x="170" y="102" text-anchor="middle" ${HEAD} font-size="17" fill="#c9261c">LUNCH SET ₱50</text>
       <text x="170" y="122" text-anchor="middle" ${BODY} font-size="13.5" fill="${INK}">Adobo · Sinigang · Pancit</text>
       <text x="170" y="142" text-anchor="middle" ${BODY} font-size="13.5" fill="${TEAL}">+ 1 drink: Calamansi juice or Gulaman</text>
       ${kid('weiming', { x: 62, y: 196, s: .72, mood: 'think', pose: 'think' })}
@@ -259,7 +259,7 @@ const t24 = {
         slotArt([{ t: 'end', n: 2, hi: true }, { t: '2nd', n: 3 }, { t: '3rd', n: 2 }, { t: '4th', n: 1 }, { t: 'end', n: 1, hi: true }], { total: 12, label: 'End 2, middle 3, 2, 1, end 1: 12 ways', max: 440 }),
         '2 × 3 × 2 × 1 × 1 = <b>12</b> ways.'] },
     { id: 'f', level: 2, type: 'blanks', prompt: 'During Buwan ng Wika, five girls from the folk dance club take a bow in a row after their tinikling show. Sittie and Farhana are sisters and must stand <b>next to each other</b>. Norhaya, Andrea and Mei can stand anywhere. Fill in the steps.',
-      art: lineUp([who('siti', '#ffc94a', '#e0282e'), who('nurul', '#ffc94a', '#e0282e'), who('farah', '#ffc94a', '#e0282e'), who('priya', '#ffc94a', '#e0282e'), who('meiling', '#ffc94a', '#e0282e')], { glue: [1, 2], label: 'Five dancers in a row, with Sittie and Farhana glued together', max: 360 }),
+      art: lineUp([who('siti', '#ffbf1f', '#e0282e'), who('nurul', '#ffbf1f', '#e0282e'), who('farah', '#ffbf1f', '#e0282e'), who('priya', '#ffbf1f', '#e0282e'), who('meiling', '#ffbf1f', '#e0282e')], { glue: [1, 2], label: 'Five dancers in a row, with Sittie and Farhana glued together', max: 360 }),
       template: 'Line up the block and the 3 other girls: {0} ways<br>Orders inside the block: {1} ways<br>Total: {2} ways', blanks: [{ answer: 24 }, { answer: 2, size: 'sm' }, { answer: 48 }],
       hint: 'After gluing Sittie and Farhana, how many "things" are there to line up? Don\'t forget that the sisters can swap places inside the block.',
       solution: ['Glue Sittie and Farhana into one block. Now there are 4 things: the block, Norhaya, Andrea and Mei.', 'Line up the 4 things: 4 × 3 × 2 × 1 = <b>24</b> ways.', 'Inside the block: Sittie–Farhana or Farhana–Sittie, so <b>2</b> ways.', 'Total: 24 × 2 = <b>48</b> ways.'] },
@@ -284,7 +284,7 @@ const t24 = {
       hint: 'Glue the Math books into one block and the Science books into another block. How many "things" are there now? Then count the orders <b>inside</b> each block.',
       solution: ['Make two blocks: a Math block and a Science block. With the dictionary, there are 3 things.', 'Line up the 3 things: 3 × 2 × 1 = 6 ways.', 'Inside the Math block: 2 × 1 = 2 ways. Inside the Science block: 3 × 2 × 1 = 6 ways.', 'Total: 6 × 2 × 6 = <b>72</b> ways.'] },
     { id: 'i', level: 3, type: 'blanks', prompt: 'At their Chinese New Year reunion dinner, 5 family members sit at a round table with seats numbered 1 to 5. Ama Lim always sits in seat 1. Mei and her cousin Jun Wei must sit <b>next to each other</b>. Mei\'s mother and father sit in the other two seats. How many different ways can the four of them be seated?',
-      art: svg('0 0 300 230', `<circle cx="150" cy="116" r="62" fill="#e0282e" ${S}/><circle cx="150" cy="116" r="44" fill="#ff8a7a" opacity=".5"/><circle cx="150" cy="116" r="22" fill="#ffc94a" ${S} stroke-width="2.5"/>
+      art: svg('0 0 300 230', `<circle cx="150" cy="116" r="62" fill="#e0282e" ${S}/><circle cx="150" cy="116" r="44" fill="#ff8a7a" opacity=".5"/><circle cx="150" cy="116" r="22" fill="#ffbf1f" ${S} stroke-width="2.5"/>
         ${[1, 2, 3, 4, 5].map(k => {
           const a = (-90 + (k - 1) * 72) * Math.PI / 180, x = 150 + 90 * Math.cos(a), y = 116 + 90 * Math.sin(a);
           return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="19" fill="${k === 1 ? SUN : '#fff'}" ${S}/><text x="${x.toFixed(1)}" y="${(y + 6).toFixed(1)}" text-anchor="middle" ${HEAD} font-size="18" fill="${INK}">${k}</text>`;

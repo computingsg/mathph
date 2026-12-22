@@ -24,7 +24,7 @@ function bars(rows, { u = 22, braces = [], label = 'bar model', maxw = 440, name
   });
   braces.forEach(b => {
     const a = x0 + b.from * u, c = x0 + b.to * u, y = b.top ? tops[b.row] - 6 : tops[b.row] + rh + 6, d = b.top ? -6 : 6;
-    g += `<path d="M${a} ${y} V${y + d} H${c} V${y}" fill="none" stroke="#ff6b5b" stroke-width="2"/>` + T((a + c) / 2, y + d + (b.top ? -5 : 16), b.text, { size: 13, fill: '#ff6b5b' });
+    g += `<path d="M${a} ${y} V${y + d} H${c} V${y}" fill="none" stroke="#ee4b38" stroke-width="2"/>` + T((a + c) / 2, y + d + (b.top ? -5 : 16), b.text, { size: 13, fill: '#ee4b38' });
   });
   const W = Math.max(maxX, ...braces.map(b => x0 + b.to * u)) + 14, H = tops[rows.length - 1] + rh + 30;
   return svg(`0 0 ${W.toFixed(0)} ${H}`, g, label, `style="max-width:${Math.min(maxw, W).toFixed(0)}px"`);
@@ -38,7 +38,7 @@ function beads(seq, n, { label = '', mark = null } = {}) {
   for (let i = 0; i < n; i++) {
     const x = 8 + i * s + s / 2;
     g += `<circle cx="${x}" cy="22" r="${r}" fill="${seq[i % seq.length]}" stroke="${INK}" stroke-width="2"/>`;
-    if (i > 0 && i % seq.length === 0) g += `<line x1="${x - s / 2}" y1="4" x2="${x - s / 2}" y2="40" stroke="#ff6b5b" stroke-width="2" stroke-dasharray="4 3"/>`;
+    if (i > 0 && i % seq.length === 0) g += `<line x1="${x - s / 2}" y1="4" x2="${x - s / 2}" y2="40" stroke="#ee4b38" stroke-width="2" stroke-dasharray="4 3"/>`;
   }
   if (mark) g += T(W - 16, 27, '…', { size: 20 });
   return svg(`0 0 ${W} 46`, g, label, `style="max-width:${Math.min(W, 460)}px"`);
@@ -49,7 +49,7 @@ function trees(n, { gap = '', label = '' } = {}) {
   let g = `<line x1="14" y1="58" x2="${W - 14}" y2="58" stroke="#8a95a8" stroke-width="3"/>`;
   for (let i = 0; i < n; i++) {
     const x = 24 + i * s;
-    g += `<rect x="${x - 3}" y="40" width="6" height="18" fill="#8b5a2b"/><circle cx="${x}" cy="32" r="13" fill="#3dbb6b" stroke="${INK}" stroke-width="1.5"/>`;
+    g += `<rect x="${x - 3}" y="40" width="6" height="18" fill="#8b5a2b"/><circle cx="${x}" cy="32" r="13" fill="#2ea35f" stroke="${INK}" stroke-width="1.5"/>`;
     if (i < n - 1 && gap) g += T(x + s / 2, 78, gap, { size: 12, fill: '#4a5670' });
   }
   return svg(`0 0 ${W} 86`, g, label || `${n} trees in a row`, `style="max-width:${Math.min(W, 460)}px"`);
@@ -232,7 +232,7 @@ const t19 = {
 };
 
 // ---------- t20 · Repeating patterns ----------
-const RYB = ['#ff6b5b', '#ffd27a', '#4aa8ff'];
+const RYB = ['#ee4b38', '#ffd27a', '#3a97e8'];
 const t20 = {
   id: 'p3t20',
   title: 'Repeating Patterns',

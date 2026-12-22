@@ -2,14 +2,14 @@
 import * as A from '../art.js';
 const { svg, kid, leo } = A;
 const INK = A.ink, S = A.stroke;
-const F = 'font-family="Nunito, sans-serif" font-weight="800"';
-const FB = 'font-family="Baloo 2, sans-serif" font-weight="800"';
+const F = 'font-family="Andika, sans-serif" font-weight="800"';
+const FB = 'font-family="Lilita One, sans-serif" font-weight="800"';
 const tx = (x, y, t, { size = 14, fill = INK, anchor = 'middle', b = false } = {}) =>
   `<text x="${x}" y="${y}" text-anchor="${anchor}" ${b ? FB : F} font-size="${size}" fill="${fill}">${t}</text>`;
 let uid = 0;
 const nid = p => `u6b${p}${++uid}`;
 const r1 = v => Math.round(v * 10) / 10;
-const TEAL = '#0f9d94', CORAL = '#ff6b5b', SUN = '#ffc94a', GRAPE = '#7b61ff', LEAF = '#3dbb6b', SKY = '#4aa8ff';
+const TEAL = '#0c8b95', CORAL = '#ee4b38', SUN = '#ffbf1f', GRAPE = '#7a4fd0', LEAF = '#2ea35f', SKY = '#3a97e8';
 
 // rounded panel with clipped contents
 function panel(W, H, inner, bg = '#f3faff') {
@@ -30,7 +30,7 @@ const ICON = {
   puff: `<path d="M-14 7 A14 14 0 0 1 14 7 Z" fill="#f2b65a" ${S} stroke-width="2.4"/><path d="M-10 -2 l3 3 M-4 -6 l1 4 M4 -6 l-1 4 M10 -2 l-3 3" stroke="#b77a2a" stroke-width="2" stroke-linecap="round"/>`,
   soya: `<path d="M-8 -9 l8 -5 l8 5z" fill="#e8f7ee" ${S} stroke-width="2"/><rect x="-8" y="-9" width="16" height="22" rx="2" fill="#fff"/><rect x="-8" y="0" width="16" height="7" fill="${LEAF}"/><rect x="-8" y="-9" width="16" height="22" rx="2" fill="none" ${S} stroke-width="2"/><path d="M3 -12 l4 -8" stroke="${CORAL}" stroke-width="3" stroke-linecap="round"/>`,
   pen: `<g transform="rotate(-35)"><rect x="-3.5" y="-15" width="7" height="23" rx="2" fill="${SKY}" ${S} stroke-width="2"/><path d="M-3.5 8 L0 15 L3.5 8Z" fill="#ffe3b3" ${S} stroke-width="2"/><rect x="-3.5" y="-15" width="7" height="6" rx="2" fill="${INK}"/></g>`,
-  file: `<path d="M-12 -11 h8 l3 3 h13 v19 h-24z" fill="#f2a516" ${S} stroke-width="2"/><rect x="-12" y="-5" width="24" height="16" rx="1.5" fill="${SUN}" ${S} stroke-width="2"/>`,
+  file: `<path d="M-12 -11 h8 l3 3 h13 v19 h-24z" fill="#f09a0a" ${S} stroke-width="2"/><rect x="-12" y="-5" width="24" height="16" rx="1.5" fill="${SUN}" ${S} stroke-width="2"/>`,
   book: `<rect x="-9" y="-13" width="19" height="26" rx="2" fill="${CORAL}" ${S} stroke-width="2"/><rect x="-4" y="-7" width="11" height="7" rx="1.5" fill="#fff"/><path d="M-12 -8 h5 M-12 -2 h5 M-12 4 h5 M-12 10 h5" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`,
   rice: `<ellipse cx="0" cy="7" rx="15" ry="5.5" fill="#fff" ${S} stroke-width="2"/><path d="M-11 6 q0 -15 11 -15 q11 0 11 15z" fill="#fffaf0" ${S} stroke-width="2"/><path d="M-4 -4 q7 -4 12 3 l-2 5 h-12z" fill="#f2b65a" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>`,
   lime: `<path d="M-8 -11 h16 l-2.5 23 h-11z" fill="#c8f0b0" ${S} stroke-width="2"/><path d="M-6 -4 h12" stroke="#fff" stroke-width="2" opacity=".8"/><circle cx="7" cy="-11" r="4.5" fill="#7ac74f" ${S} stroke-width="1.6"/>`,
@@ -39,12 +39,12 @@ const icon = (k, x, y, s = 1) => `<g transform="translate(${r1(x)} ${r1(y)}) sca
 
 /* Purchases lined up row by row.
    rows: [{who, items:[[iconKey, count], …], price, boxes:[[from, to, 'same'|'extra'], …]}] */
-function orderRows(rows, { W = 340, iw = 33, note = '', noteColor = '#d6453a', label = 'Two purchases lined up' } = {}) {
+function orderRows(rows, { W = 340, iw = 33, note = '', noteColor = '#c9261c', label = 'Two purchases lined up' } = {}) {
   const rh = 76, top = 4;
   let g = '';
   rows.forEach((r, i) => {
     const y = top + i * rh;
-    g += tx(12, y + 18, r.who, { anchor: 'start', size: 15, fill: '#0f7a73' }) + tx(W - 12, y + 19, r.price, { anchor: 'end', size: 18, b: true });
+    g += tx(12, y + 18, r.who, { anchor: 'start', size: 15, fill: '#0a6b74' }) + tx(W - 12, y + 19, r.price, { anchor: 'end', size: 18, b: true });
     const icons = r.items.flatMap(([k, n]) => Array(n).fill(k));
     (r.boxes || []).forEach(([a, b, kind]) => {
       const c = kind === 'same' ? ['#d9f3ef', TEAL] : ['#ffe1dd', CORAL];
@@ -75,7 +75,7 @@ const t18 = {
     ${[0, 1, 2].map(j => icon('pen', 164 + j * 36, 148, 1.05)).join('')}
     <g transform="translate(286 66)"><path d="M0 0 h60 v30 h-60 l-10 -15z" fill="${SUN}" ${S}/><circle cx="2" cy="15" r="3" fill="#fff" ${S} stroke-width="1.6"/>${tx(32, 21, '₱46', { size: 15 })}</g>
     <g transform="translate(286 130)"><path d="M0 0 h60 v30 h-60 l-10 -15z" fill="${SUN}" ${S}/><circle cx="2" cy="15" r="3" fill="#fff" ${S} stroke-width="1.6"/>${tx(32, 21, '₱82', { size: 15 })}</g>
-    ${tx(180, 204, '3 more pens cost ₱36 more!', { size: 17, fill: '#d6453a', b: true })}`, '#fff8e6'), 'Two sets of pens and notebooks: 3 extra pens cost ₱36 more'),
+    ${tx(180, 204, '3 more pens cost ₱36 more!', { size: 17, fill: '#c9261c', b: true })}`, '#fff8e6'), 'Two sets of pens and notebooks: 3 extra pens cost ₱36 more'),
   explore: {
     setup: 'It rained during recess and the price list at the canteen snack stall got smudged! Four friends still have their receipts. Can they work out the price of <b>one empanada</b> and <b>one pack of buko juice</b>?',
     img: { src: 'img/p4/t18-explore.webp', alt: 'Amina and Migo comparing receipts at a canteen table on a rainy day' },
@@ -144,7 +144,7 @@ const t18 = {
         ${tx(240, 35, '₱?', { anchor: 'start', size: 16, b: true })}
         ${tx(64, 82, 'Sittie', { anchor: 'end', size: 15 })}
         ${[...Array(11)].map((_, i) => `<rect x="${72 + i * 22}" y="62" width="22" height="30" fill="${i < 7 ? '#ffd0dc' : '#ffb3ab'}" ${S} stroke-width="2.2"/>`).join('')}
-        ${bracket(226, 314, 100, '4 more: ₱34', { color: '#d6453a', size: 14 })}`, '#fffaf0'), 'Bar model: Norhaya 7 units; Sittie 11 units, the extra 4 units cost 34 pesos', 'style="max-width:380px"'),
+        ${bracket(226, 314, 100, '4 more: ₱34', { color: '#c9261c', size: 14 })}`, '#fffaf0'), 'Bar model: Norhaya 7 units; Sittie 11 units, the extra 4 units cost 34 pesos', 'style="max-width:380px"'),
       template: '1 piece: ₱{0} &nbsp;&nbsp; Norhaya pays: ₱{1}', blanks: [{ answer: 8.5 }, { answer: 59.5 }],
       hint: 'Look at the bar model. The extra 4 pieces match the extra ₱34.',
       solution: ['The extra 4 pieces cost the extra ₱34.', '1 piece costs ₱34 ÷ 4 = <b>₱8.50</b>.', 'Norhaya pays 7 × ₱8.50 = <b>₱59.50</b>.'] },
@@ -193,17 +193,17 @@ function jumpLine({ first, d, n, word = 'Row', W = 336, H = 156 }) {
   for (let i = 0; i < 2; i++) {
     const a = xs[i] + 8, b = xs[i + 1] - 8;
     g += `<path d="M${a} ${y - 4} Q${(a + b) / 2} ${y - 34} ${b} ${y - 4}" fill="none" stroke="${CORAL}" stroke-width="2.6"/><path d="M${b - 7} ${y - 11} L${b} ${y - 4} L${b - 9} ${y - 2}" fill="none" stroke="${CORAL}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>` +
-      tx((a + b) / 2, y - 24, `+${d}`, { size: 15, fill: '#d6453a' });
+      tx((a + b) / 2, y - 24, `+${d}`, { size: 15, fill: '#c9261c' });
   }
-  g += `<path d="M196 ${y - 4} Q240 ${y - 34} 284 ${y - 4}" fill="none" stroke="${CORAL}" stroke-width="2.6" stroke-dasharray="5 5"/>` + tx(240, y - 24, `+${d} …`, { size: 15, fill: '#d6453a' }) + tx(240, y + 24, '…', { size: 22, b: true });
+  g += `<path d="M196 ${y - 4} Q240 ${y - 34} 284 ${y - 4}" fill="none" stroke="${CORAL}" stroke-width="2.6" stroke-dasharray="5 5"/>` + tx(240, y - 24, `+${d} …`, { size: 15, fill: '#c9261c' }) + tx(240, y + 24, '…', { size: 22, b: true });
   g += bracket(xs[0], xs[3], 130, `${n - 1} jumps of ${d}`, { color: GRAPE, size: 17 });
   return svg(`0 0 ${W} ${H}`, panel(W, H, g, '#f6fbff'), `${word} 1 has ${first}; each ${word.toLowerCase()} adds ${d}; ${word} ${n} is ${n - 1} jumps after ${word} 1`, `style="max-width:${W + 40}px"`);
 }
 // staircase of n rows plus a turned-round copy, making a rectangle
 function pairRect({ first, d, n, u = 5, W = 336 }) {
   const last = first + (n - 1) * d, rh = 9, x0 = 14, y0 = 34;
-  let g = tx(x0, 21, 'hall', { anchor: 'start', size: 15, fill: '#0f7a73' }) + `<rect x="${x0 + 36}" y="10" width="14" height="12" fill="#9fe3dc" ${S} stroke-width="1.6"/>` +
-    tx(x0 + 66, 21, 'copy turned round', { anchor: 'start', size: 15, fill: '#d6453a' }) + `<rect x="${x0 + 208}" y="10" width="14" height="12" fill="#ffc2bb" ${S} stroke-width="1.6"/>`;
+  let g = tx(x0, 21, 'hall', { anchor: 'start', size: 15, fill: '#0a6b74' }) + `<rect x="${x0 + 36}" y="10" width="14" height="12" fill="#9fe3dc" ${S} stroke-width="1.6"/>` +
+    tx(x0 + 66, 21, 'copy turned round', { anchor: 'start', size: 15, fill: '#c9261c' }) + `<rect x="${x0 + 208}" y="10" width="14" height="12" fill="#ffc2bb" ${S} stroke-width="1.6"/>`;
   for (let i = 0; i < n; i++) {
     const a = first + i * d, y = y0 + i * rh;
     g += `<rect x="${x0}" y="${y}" width="${a * u}" height="${rh}" fill="#9fe3dc" stroke="${INK}" stroke-width="1.2"/><rect x="${x0 + a * u}" y="${y}" width="${(first + last - a) * u}" height="${rh}" fill="#ffc2bb" stroke="${INK}" stroke-width="1.2"/>`;
@@ -222,7 +222,7 @@ function saveBars({ first, d, k = 4, n = 12, unit = 3.2, W = 370, H = 200 }) {
   for (let i = 0; i < k; i++) {
     const v = first + i * d, h = v * unit, x = x0 + i * (bw + gap);
     g += `<rect x="${x}" y="${base - h}" width="${bw}" height="${h}" rx="4" fill="${i % 2 ? '#9fe3dc' : '#c9f0eb'}" ${S} stroke-width="2.2"/>` + tx(x + bw / 2, base - h - 8, `₱${v}`, { size: 15, b: true }) + tx(x + bw / 2, base + 20, `Wk ${i + 1}`, { size: 13 });
-    if (i) g += tx(x - gap / 2, base - h - 30, `+${d}`, { size: 14, fill: '#d6453a', b: true });
+    if (i) g += tx(x - gap / 2, base - h - 30, `+${d}`, { size: 14, fill: '#c9261c', b: true });
   }
   const xd = x0 + k * (bw + gap);
   g += tx(xd + 10, base - 30, '…', { size: 24, b: true });
@@ -253,7 +253,7 @@ function ringsArt() {
   });
   g += `<path d="M${cx} ${cy + 12} V${cy - 26}" stroke="${INK}" stroke-width="3"/><path d="M${cx} ${cy - 26} h22 v14 h-22z" fill="#e1484b" ${S} stroke-width="2"/><path d="M${cx} ${cy - 19} h22" stroke="#fff" stroke-width="3"/>`;
   g += `<path d="M${cx + 30} ${cy + 24} L236 ${cy + 60}" stroke="${INK}" stroke-width="1.6"/>` + tx(240, cy + 58, 'inner ring:', { anchor: 'start', size: 14 }) + tx(240, cy + 76, '20 learners', { anchor: 'start', size: 15, b: true, fill: '#c77d00' });
-  g += `<path d="M${cx + 86} ${cy - 50} L236 ${cy - 62}" stroke="${INK}" stroke-width="1.6"/>` + tx(240, cy - 70, 'outer ring:', { anchor: 'start', size: 14 }) + tx(240, cy - 52, '56 learners', { anchor: 'start', size: 15, b: true, fill: '#d6453a' });
+  g += `<path d="M${cx + 86} ${cy - 50} L236 ${cy - 62}" stroke="${INK}" stroke-width="1.6"/>` + tx(240, cy - 70, 'outer ring:', { anchor: 'start', size: 14 }) + tx(240, cy - 52, '56 learners', { anchor: 'start', size: 15, b: true, fill: '#c9261c' });
   g += tx(240, cy + 6, 'rings in', { anchor: 'start', size: 14, fill: '#5d6b88' }) + tx(240, cy + 24, 'between: ?', { anchor: 'start', size: 14, fill: '#5d6b88' });
   return svg(`0 0 ${W} ${H}`, panel(W, H, g, '#f2fbf4'), 'Rings of learners around a flagpole: inner ring 20, outer ring 56, rings in between unknown', 'style="max-width:400px"');
 }
@@ -268,10 +268,10 @@ const t19 = {
     return svg('0 0 360 220', panel(360, 220, `
       <rect x="0" y="0" width="360" height="12" fill="${LEAF}"/>
       <g transform="translate(6 20)">${st.g}</g>
-      ${[3, 4, 5, 6, 7].map((v, i) => tx(262, 56 + i * 30, `${v}`, { size: 20, b: true, fill: i % 2 ? '#d6453a' : '#0f7a73' })).join('')}
+      ${[3, 4, 5, 6, 7].map((v, i) => tx(262, 56 + i * 30, `${v}`, { size: 20, b: true, fill: i % 2 ? '#c9261c' : '#0a6b74' })).join('')}
       ${[0, 1, 2, 3].map(i => tx(300, 72 + i * 30, '+1', { size: 14, fill: GRAPE })).join('')}
       ${tx(282, 28, 'cans', { size: 15 })}
-      ${tx(130, 212, 'Each row has 1 more can', { size: 16, b: true, fill: '#0f7a73' })}`, '#fff8ec'), 'A pyramid of cans with 3, 4, 5, 6 and 7 cans in its rows');
+      ${tx(130, 212, 'Each row has 1 more can', { size: 16, b: true, fill: '#0a6b74' })}`, '#fff8ec'), 'A pyramid of cans with 3, 4, 5, 6 and 7 cans in its rows');
   },
   explore: {
     setup: 'The school hall is being set up for the Children\'s Month program. Row 1 has <b>12</b> seats, and each row has <b>2 more</b> seats than the row in front of it. There are <b>15</b> rows.',
@@ -360,10 +360,10 @@ const t19 = {
 /* ===================== Math Story: Counting the Independence Day Contingent ===================== */
 // uniformed-group colors (uniform, beret, trim)
 const UNI = {
-  npcc: { uni: '#2f4a7a', beret: '#1c2a4a', trim: '#ffc94a', tud: '#2f4a7a' },
+  npcc: { uni: '#2f4a7a', beret: '#1c2a4a', trim: '#ffbf1f', tud: '#2f4a7a' },
   scout: { uni: '#c9a66b', beret: '#3b5d3a', trim: '#e1484b', tud: '#3b5d3a', scarf: true },
   redcross: { uni: '#f4f6fb', beret: '#e1484b', trim: '#e1484b', tud: '#ffffff' },
-  brigade: { uni: '#4a5d8c', beret: '#23304a', trim: '#ffffff', tud: '#23304a' },
+  brigade: { uni: '#4a5d8c', beret: '#17224d', trim: '#ffffff', tud: '#17224d' },
 };
 const SKIN = ['#f6d2b0', '#d9a77d', '#a8714f', '#f3cfae', '#8a5a3c'];
 // a modern uniformed-group cadet, about 50 units tall at s = 1 (head centre at y = -5, shoes at y = 32)
@@ -379,7 +379,7 @@ function cadet(x, y, s = 1, { g = 'npcc', skin = SKIN[0], hijab = false } = {}) 
     ${hijab ? `<path d="M-9.5 -4 q0 -12 9.5 -12 q9.5 0 9.5 12 q1 7 -3 10 h-13 q-4 -3 -3 -10z" fill="${u.tud}" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>` : ''}
     <circle cx="0" cy="-5" r="${hijab ? 6 : 7}" fill="${skin}" stroke="${INK}" stroke-width="1.8"/>
     <circle cx="-2.5" cy="-4.5" r="1.1" fill="${INK}"/><circle cx="2.5" cy="-4.5" r="1.1" fill="${INK}"/>
-    <path d="M-8.5 -7.5 q-1.5 -9 8 -10 q10 -1 10 7 q-8 -3 -18 3z" fill="${u.beret}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/><circle cx="-3.5" cy="-12" r="1.7" fill="#ffc94a"/>
+    <path d="M-8.5 -7.5 q-1.5 -9 8 -10 q10 -1 10 7 q-8 -3 -18 3z" fill="${u.beret}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/><circle cx="-3.5" cy="-12" r="1.7" fill="#ffbf1f"/>
   </g>`;
 }
 // small cadet head with beret (for counting diagrams)
@@ -388,8 +388,8 @@ const cadetHead = (x, y, g, hi = false) => `<g transform="translate(${r1(x)} ${r
 function leader(x, y, s) {
   const k = { skin: '#a8714f', hair: 'ponytail', hairC: '#1d1716', shirt: '#2f4a7a', bottom: '#2f4a7a' };
   return kid(k, { x, y, s, pose: 'wave' }) + `<g transform="translate(${x} ${y}) scale(${s})">
-    <path d="M-20 42 q8 18 20 10" fill="none" stroke="#ffc94a" stroke-width="3.5" stroke-linecap="round"/>
-    <path d="M-34 -14 q-3 -28 30 -30 q36 -2 40 22 q-32 -10 -70 8z" fill="#1c2a4a" ${S}/><circle cx="-15" cy="-28" r="5" fill="#ffc94a" ${S} stroke-width="2"/></g>`;
+    <path d="M-20 42 q8 18 20 10" fill="none" stroke="#ffbf1f" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M-34 -14 q-3 -28 30 -30 q36 -2 40 22 q-32 -10 -70 8z" fill="#1c2a4a" ${S}/><circle cx="-15" cy="-28" r="5" fill="#ffbf1f" ${S} stroke-width="2"/></g>`;
 }
 // Philippine flag: blue over red, white triangle at the hoist with a golden sun and three stars
 function myFlag(x, y, w = 54) {
@@ -417,11 +417,11 @@ function lineUps(clues, { W = 340, unitWord = 'rows', label = 'Lining up in rows
   clues.forEach(([k, r, title], i) => {
     const w = widths[i], cx = x + w / 2, x0 = cx - (k - 1) * sp / 2;
     g += `<rect x="${r1(x)}" y="8" width="${r1(w)}" height="150" rx="12" fill="#fff" stroke="#c9d3e6" stroke-width="2"/>`;
-    g += tx(r1(cx), 30, title || `${unitWord} of ${k}`, { size: 15, b: true, fill: '#0f7a73' });
+    g += tx(r1(cx), 30, title || `${unitWord} of ${k}`, { size: 15, b: true, fill: '#0a6b74' });
     for (let row = 0; row < 2; row++) for (let j = 0; j < k; j++) g += item(x0 + j * sp, 48 + row * 20, j + row, false);
     g += tx(r1(cx), 104, '⋮', { size: 20, b: true });
     for (let j = 0; j < r; j++) g += item(x0 + j * sp, 120, j + 1, true);
-    g += tx(r1(cx), 148, r === 0 ? 'none left over' : `${r} left over`, { size: 14, fill: '#d6453a' });
+    g += tx(r1(cx), 148, r === 0 ? 'none left over' : `${r} left over`, { size: 14, fill: '#c9261c' });
     x += w + gap;
   });
   return svg(`0 0 ${W} 166`, panel(W, 166, g, '#f3f6fb'), label, `style="max-width:${W + 40}px"`);
@@ -430,11 +430,11 @@ function lineUps(clues, { W = 340, unitWord = 'rows', label = 'Lining up in rows
 function hopLine({ start, d, max = 200, lo = 150, hi = 200, good = [], faded = [], W = 340 }) {
   const x0 = 22, x1 = 318, ay = 84, H = 146, X = v => r1(x0 + (x1 - x0) * v / max);
   const vals = []; for (let v = start; v <= max; v += d) vals.push(v);
-  let g = `<rect x="${X(lo)}" y="${ay - 50}" width="${r1(X(hi) - X(lo))}" height="84" rx="8" fill="#fff3c4" stroke="#f2a516" stroke-width="2" stroke-dasharray="5 4"/>`;
+  let g = `<rect x="${X(lo)}" y="${ay - 50}" width="${r1(X(hi) - X(lo))}" height="84" rx="8" fill="#fff3c4" stroke="#f09a0a" stroke-width="2" stroke-dasharray="5 4"/>`;
   g += tx(X((lo + hi) / 2), ay + 54, `${lo} to ${hi}`, { size: 14, fill: '#c77d00', b: true });
   g += `<path d="M${x0} ${ay} H${x1 + 8}" ${S} stroke-width="2.6"/><path d="M${x1 + 2} ${ay - 6} l7 6 l-7 6" fill="none" ${S} stroke-width="2.6"/><path d="M${x0} ${ay - 7} v14" ${S} stroke-width="2.6"/>` + tx(x0, ay + 26, '0', { size: 14, fill: '#5d6b88' });
   const arc = (a, b, dash) => { const m = r1((a + b) / 2), c = dash ? '#9aa6bd' : CORAL; return `<path d="M${a + 6} ${ay - 9} Q${m} ${ay - 44} ${b - 6} ${ay - 9}" fill="none" stroke="${c}" stroke-width="2.6" ${dash ? 'stroke-dasharray="5 5"' : ''}/><path d="M${r1(b - 13)} ${ay - 15} L${r1(b - 6)} ${ay - 9} L${r1(b - 15)} ${ay - 7}" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`; };
-  for (let i = 0; i + 1 < vals.length; i++) { const fd = faded.includes(vals[i + 1]); g += arc(X(vals[i]), X(vals[i + 1]), fd) + tx(r1((X(vals[i]) + X(vals[i + 1])) / 2), ay - 32, `+${d}`, { size: 14, fill: fd ? '#7d8aa6' : '#d6453a' }); }
+  for (let i = 0; i + 1 < vals.length; i++) { const fd = faded.includes(vals[i + 1]); g += arc(X(vals[i]), X(vals[i + 1]), fd) + tx(r1((X(vals[i]) + X(vals[i + 1])) / 2), ay - 32, `+${d}`, { size: 14, fill: fd ? '#7d8aa6' : '#c9261c' }); }
   vals.forEach(v => { const ok = good.includes(v), fd = faded.includes(v); g += `<circle cx="${X(v)}" cy="${ay}" r="7" fill="${ok ? LEAF : fd ? '#dfe4ee' : '#9fe3dc'}" stroke="${fd ? '#7d8aa6' : INK}" stroke-width="2"/>` + tx(X(v), ay + 26, v, { size: 15, b: true, fill: ok ? '#1f8a4c' : fd ? '#7d8aa6' : INK }); });
   return svg(`0 0 ${W} ${H}`, panel(W, H, g, '#f6fbff'), `Number line from 0 to ${max}: ${vals.join(', ')}, jumps of ${d}; the range ${lo} to ${hi} is shaded`, `style="max-width:${W + 40}px"`);
 }
@@ -464,7 +464,7 @@ const S2 = {
       ${leader(138, 124, .5)}
       ${troops}
       <rect x="194" y="164" width="72" height="50" rx="10" fill="none" stroke="${CORAL}" stroke-width="2.6" stroke-dasharray="6 4"/>
-      ${tx(314, 190, '2 left', { size: 15, b: true, fill: '#d6453a' })}${tx(314, 206, 'over!', { size: 15, b: true, fill: '#d6453a' })}
+      ${tx(314, 190, '2 left', { size: 15, b: true, fill: '#c9261c' })}${tx(314, 206, 'over!', { size: 15, b: true, fill: '#c9261c' })}
       <path d="M170 46 L152 96 L190 46z" fill="#fff" ${S}/>
       <rect x="146" y="10" width="200" height="38" rx="19" fill="#fff" ${S}/><path d="M168 46 h24" stroke="#fff" stroke-width="5"/>
       ${tx(246, 36, 'In threes, fall in!', { size: 18, b: true, fill: '#c0392b' })}`, '#dff1ff'), 'At Rizal Park, troop leader Bugan calls the contingent into rows of 3 beside the Philippine flag; 2 scouts are left over');
@@ -478,7 +478,7 @@ const S2 = {
       ${[...Array(11)].map((_, i) => { const x = 14 + i * 30, y = r1(6 + 24 * (1 - Math.pow((x - 170) / 170, 2)) * .75); return `<path d="M${x - 8} ${y} h16 l-8 13z" fill="${['#0038a8', '#fff', '#ce1126', '#fcd116'][i % 4]}" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>`; }).join('')}
       <circle cx="300" cy="48" r="17" fill="#ffd45c"/><circle cx="300" cy="48" r="25" fill="#ffd45c" opacity=".25"/>
       <path d="M18 54 q-2 -16 16 -14 q5 -13 21 -8 q13 -8 22 5 q14 0 13 17z" fill="#b9c3d6" stroke="#8a96ad" stroke-width="2"/>
-      <path d="M32 62 l-4 9 M48 62 l-4 9 M64 62 l-4 9" stroke="#4aa8ff" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M32 62 l-4 9 M48 62 l-4 9 M64 62 l-4 9" stroke="#3a97e8" stroke-width="2.6" stroke-linecap="round"/>
       <rect x="0" y="252" width="340" height="48" fill="#9edcaa"/>
       <g transform="translate(26 82) rotate(-4)">
         <rect width="134" height="122" rx="10" fill="#c98b55" ${S}/>
@@ -486,13 +486,13 @@ const S2 = {
         <rect x="47" y="-6" width="40" height="16" rx="4" fill="#c9cfdc" ${S} stroke-width="2.4"/>
         ${tx(67, 34, 'ATTENDANCE', { size: 13, b: true })}
         ${[0, 1, 2].map(i => `<path d="M20 ${48 + i * 16} h40 M70 ${48 + i * 16} h40" stroke="#c9d3e6" stroke-width="3" stroke-linecap="round"/>`).join('')}
-        <ellipse cx="52" cy="58" rx="28" ry="12" fill="#4aa8ff" opacity=".35"/><ellipse cx="92" cy="72" rx="22" ry="10" fill="#4aa8ff" opacity=".3"/>
-        ${tx(67, 104, 'Total: ???', { size: 15, b: true, fill: '#d6453a' })}
+        <ellipse cx="52" cy="58" rx="28" ry="12" fill="#3a97e8" opacity=".35"/><ellipse cx="92" cy="72" rx="22" ry="10" fill="#3a97e8" opacity=".3"/>
+        ${tx(67, 104, 'Total: ???', { size: 15, b: true, fill: '#c9261c' })}
       </g>
       <g transform="translate(182 76) rotate(3)">
         <rect width="142" height="126" rx="8" fill="#fff8d6" ${S}/>
         ${[0, 1, 2, 3, 4, 5].map(i => `<circle cx="${22 + i * 20}" cy="2" r="4" fill="#fff" stroke="${INK}" stroke-width="2"/>`).join('')}
-        ${tx(71, 28, 'Clues', { size: 16, b: true, fill: '#0f7a73' })}
+        ${tx(71, 28, 'Clues', { size: 16, b: true, fill: '#0a6b74' })}
         ${tx(71, 52, 'rows of 3 → 2 left', { size: 13 })}
         ${tx(71, 74, 'rows of 5 → 3 left', { size: 13 })}
         ${tx(71, 96, 'rows of 7 → 4 left', { size: 13 })}

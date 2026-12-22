@@ -4,8 +4,8 @@
 // view() returns HTML strings; `note` (optional) is a short message shown when x hits something worth noticing.
 // The drawing helpers below (lineGraph, track, fillBar) keep every explorer in the site's flat style.
 import { t } from './i18n.js';
-const INK = '#23304a';
-const F = 'font-family="Nunito, sans-serif" font-weight="800"';
+const INK = '#17224d';
+const F = 'font-family="Andika, sans-serif" font-weight="800"';
 const txt = (x, y, s, { size = 14, fill = INK, anchor = 'middle' } = {}) =>
   `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" text-anchor="${anchor}" ${F}>${s}</text>`;
 const round = v => Math.round(v * 100) / 100;
@@ -59,8 +59,8 @@ export function lineGraph({ x, xMax, yMax, xStep, yStep, xLabel, yLabel, lines, 
   const W = 540, H = 336, L = 70, R = 515, T0 = 22, B = 272;
   const sx = v => L + v / xMax * (R - L), sy = v => B - v / yMax * (B - T0);
   let g = '';
-  for (let v = 0; v <= yMax + 1e-9; v += yStep) g += `<path d="M${L} ${sy(v)} H${R}" stroke="#e3e9f2" stroke-width="1.5"/>` + txt(L - 8, sy(v) + 5, fmtY(v), { size: 16, anchor: 'end', fill: '#56627a' });
-  for (let v = 0; v <= xMax + 1e-9; v += xStep) g += `<path d="M${sx(v)} ${B} v6" stroke="${INK}" stroke-width="2"/>` + txt(sx(v), B + 22, round(v), { size: 16, fill: '#56627a' });
+  for (let v = 0; v <= yMax + 1e-9; v += yStep) g += `<path d="M${L} ${sy(v)} H${R}" stroke="#e3e9f2" stroke-width="1.5"/>` + txt(L - 8, sy(v) + 5, fmtY(v), { size: 16, anchor: 'end', fill: '#4a5478' });
+  for (let v = 0; v <= xMax + 1e-9; v += xStep) g += `<path d="M${sx(v)} ${B} v6" stroke="${INK}" stroke-width="2"/>` + txt(sx(v), B + 22, round(v), { size: 16, fill: '#4a5478' });
   g += `<path d="M${L} ${T0 - 6} V${B} H${R + 8}" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/>`;
   g += txt((L + R) / 2, H - 6, xLabel, { size: 17 }) + `<text transform="translate(16 ${(T0 + B) / 2}) rotate(-90)" font-size="17" fill="${INK}" text-anchor="middle" ${F}>${yLabel}</text>`;
   lines.forEach((ln, i) => {
@@ -68,11 +68,11 @@ export function lineGraph({ x, xMax, yMax, xStep, yStep, xLabel, yLabel, lines, 
     g += `<path d="M${sx(0)} ${sy(y0)} L${sx(xMax)} ${sy(y1)}" stroke="${ln.color}" stroke-width="4" stroke-linecap="round"/>`;
     g += `<rect x="${L + 12}" y="${T0 + 1 + i * 26}" width="18" height="7" rx="3" fill="${ln.color}"/>` + txt(L + 36, T0 + 11 + i * 26, ln.label, { size: 16, anchor: 'start' });
   });
-  g += `<path d="M${sx(x)} ${T0} V${B}" stroke="#7b61ff" stroke-width="2" stroke-dasharray="6 5"/>`;
+  g += `<path d="M${sx(x)} ${T0} V${B}" stroke="#7a4fd0" stroke-width="2" stroke-dasharray="6 5"/>`;
   const ys = lines.map(ln => ln.f(x));
   if (ys.every(v => Math.abs(v - ys[0]) < 1e-9)) {
     const cy = sy(ys[0]), right = sx(x) < R - 120;
-    g += `<circle cx="${sx(x)}" cy="${cy}" r="9" fill="#ffc94a" stroke="${INK}" stroke-width="2.5"/>` + txt(sx(x) + (right ? 14 : -14), cy + 26, t('Both {0}', fmtY(ys[0])), { size: 18, anchor: right ? 'start' : 'end' });
+    g += `<circle cx="${sx(x)}" cy="${cy}" r="9" fill="#ffbf1f" stroke="${INK}" stroke-width="2.5"/>` + txt(sx(x) + (right ? 14 : -14), cy + 26, t('Both {0}', fmtY(ys[0])), { size: 18, anchor: right ? 'start' : 'end' });
     return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}" data-px0="${L}" data-px1="${R}" style="max-width:560px;width:100%;height:auto;display:block;touch-action:pan-y;cursor:ew-resize">${g}</svg>`;
   }
   lines.forEach((ln, i) => {
@@ -89,8 +89,8 @@ export function lineGraph({ x, xMax, yMax, xStep, yStep, xLabel, yLabel, lines, 
 export function track({ length, step, unit, marks, start = t('School'), label = t('Track') }) {
   const W = 540, L = 40, R = 505, y = 70, sx = v => L + Math.min(v, length) / length * (R - L);
   let g = `<rect x="${L}" y="${y - 9}" width="${R - L}" height="18" rx="9" fill="#e8eef6"/>`;
-  for (let v = 0; v <= length + 1e-9; v += step) g += `<path d="M${sx(v)} ${y + 12} v8" stroke="${INK}" stroke-width="2"/>` + txt(sx(v), y + 38, round(v) + ' ' + unit, { size: 15, fill: '#56627a' });
-  g += txt(L, y - 22, start, { size: 15, fill: '#56627a' });
+  for (let v = 0; v <= length + 1e-9; v += step) g += `<path d="M${sx(v)} ${y + 12} v8" stroke="${INK}" stroke-width="2"/>` + txt(sx(v), y + 38, round(v) + ' ' + unit, { size: 15, fill: '#4a5478' });
+  g += txt(L, y - 22, start, { size: 15, fill: '#4a5478' });
   marks.forEach((m, i) => {
     const cx = sx(m.at), up = i % 2 === 0;
     g += `<circle cx="${cx}" cy="${y}" r="11" fill="${m.color}" stroke="#fff" stroke-width="3"/>`;
