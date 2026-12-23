@@ -5,7 +5,7 @@
  "p5t02|skills.1": "Multiples",
  "p5t02|skills.2": "Factor pairs",
  "p5t02|explore.setup": "Programa ng paaralan para sa Buwan ng Wika! Kailangan ni Teacher Joy ng <b>36 na upuan</b> sa bulwagan ng paaralan para sa mga magulang na manonood ng mga katutubong sayaw. Gusto niya ng <b>magkakasinghabang hanay</b>, nang walang upuang matitira.",
- "p5t02|explore.img.alt": "Sina Tala, Migo, Amina at isang guro sa bulwagan ng paaralan sa tabi ng mga bangkong nakaayos sa apat na magkakasinghabang hanay na tig-aanim",
+ "p5t02|explore.img.alt": "Sina Tala, Migo, Amina at isang guro sa bulwagan ng paaralan sa tabi ng mga bangkong nakaayos sa anim na magkakasinghabang hanay na tig-aanim",
  "p5t02|explore.steps.0.text": "Puwede ba ang hanay na tig-4? 36 ÷ 4 = 9 nang eksakto, kaya oo: <b>4 na hanay na tig-9</b>.",
  "p5t02|explore.steps.1.text": "Dahil 36 ÷ 4 = 9 nang <b>walang remainder</b>, sinasabi nating <b>ang 4 ay factor ng 36</b> at <b>ang 9 ay factor ng 36</b>. Kung babaligtarin, <b>ang 36 ay multiple ng 4</b> at ng 9. Laging sabihing \"factor <b>ng</b>\" o \"multiple <b>ng</b>\": hindi kailanman \"factor\" lang ang isang bilang nang mag-isa.",
  "p5t02|explore.steps.2.text": "Hanay na tig-5? 36 ÷ 5 = 7 remainder 1. May isang upuang matitira, kaya <b>hindi</b> factor ng 36 ang 5.",
