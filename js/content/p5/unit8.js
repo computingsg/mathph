@@ -99,7 +99,7 @@ const t21 = {
   skills: ['Supposition', 'One unknown', 'Checking both totals'],
   img: { src: 'img/p5/t21-banner.webp', alt: 'Amina and Kidlat lean on a bamboo fence and watch chickens and rabbits feeding on a farm in Batangas.' },
   explore: {
-    img: { src: 'img/p5/t21-explore.webp', alt: 'Three learners leaning on a fence to count the chickens and rabbits in a farm pen' },
+    img: { src: 'img/p5/t21-explore.webp', alt: 'Three learners by a fence with five chickens and four rabbits on a farm' },
     setup: 'At a farm in Lipa, Batangas, a pen holds chickens and rabbits. Amina counts <b>20 heads</b>. Kidlat counts <b>56 legs</b>. How many of each animal are there?',
     steps: [
       { who: 'aisyah', mood: 'think', text: 'Every animal has one head, but chickens have 2 legs and rabbits have 4.' },

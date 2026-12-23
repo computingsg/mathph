@@ -49,7 +49,7 @@ const t20 = {
   title: 'Fraction and Percent Word Problems',
   intro: 'Working backwards through "spent a fraction, then a fraction of the rest" can be confusing. Instead, call the unknown amount <b>x</b>, write what the story says as an <b>equation</b>, and solve it going forwards.',
   skills: ['Let the unknown be x', 'Fraction of the remainder', 'Percentage change'],
-  img: { src: 'img/p6/t20-banner.webp', alt: 'Learners browse tables of storybooks and stationery at a school book fair in the hall, with a parent volunteer at the cashier table.' },
+  img: { src: 'img/p6/t20-banner.webp', alt: 'Five learners behind a table of books and pens at a school book fair in the hall, with a parent volunteer at the cashier table.' },
   explore: {
     setup: 'At the school book fair, Amina spends ' + F(2, 5) + ' of her money on secondhand storybooks. Then she spends ' + F(1, 3) + ' of the <b>remaining</b> money on stationery. She has <b>₱24</b> left. How much money did she have at first?',
     img: { src: 'img/p6/t20-explore.webp', alt: 'Amina holds three storybooks and a small bag as she looks at a tray of pens and notebooks.' },

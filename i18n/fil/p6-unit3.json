@@ -450,7 +450,7 @@
  "p6L1|skills.2": "Sangkapat na bilog sa mga sulok",
  "p6L1|img.alt": "Isang bukid sa bubungan sa Metro Manila sa paglubog ng araw: mga taniman ng pechay, kangkong at kamatis na may mga sprinkler, sa itaas ng lungsod at ng look.",
  "p6L1|explore.setup": "Isang parihabang <b>20 m</b> por <b>10 m</b> ang rooftop farm sa ibabaw ng isang multi-level na parking building. May dalawang sprinkler si Mr. Tan na bawat isa ay nagdidilig ng bilog na may radius na <b>5 m</b>. (π = 3.14)",
- "p6L1|explore.img.alt": "Inaayos ni Mr. Tan, na naka-sombrerong dayami, ang sprinkler sa pagitan ng mga taniman ng gulay sa bubungan habang tumatawa sina Migo at Amina sa talsik ng tubig.",
+ "p6L1|explore.img.alt": "Pinanonood ni Mr. Tan, na naka-sombrerong dayami, ang sprinkler sa pagitan ng mga taniman ng gulay sa bubungan habang tumatawa sina Migo at Amina sa talsik ng tubig.",
  "p6L1|explore.steps.0.text": "Saan dapat ilagay ang mga sprinkler para manatili sa farm ang mga bilog at hindi masayang ang tubig?",
  "p6L1|explore.steps.1.text": "Hatiin ang farm sa dalawang parisukat na 10 m. Maglagay ng isang sprinkler sa gitna ng bawat isa. Bawat bilog na may radius na 5 m ay sumasayad lang sa mga gilid ng parisukat nito.",
  "p6L1|explore.steps.2.text": "Bawat bilog ay nagdidilig ng 3.14 × 5 × 5 = 78.5 m². Dalawa: <b>157 m²</b>.",

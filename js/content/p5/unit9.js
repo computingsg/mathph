@@ -134,7 +134,7 @@ const t23 = {
   skills: ['Irregular grids', 'Closed roads', 'Shortcuts'],
   img: { src: 'img/p5/t23-banner.webp', alt: 'Children walk round a lotus pond in a city park, past a bamboo bridge, wide stone steps and a taho vendor.' },
   explore: {
-    img: { src: 'img/p5/t23-explore.webp', alt: 'A boy climbing wide stone steps in a park' },
+    img: { src: 'img/p5/t23-explore.webp', alt: 'Migo at the foot of wide stone steps in a park' },
     setup: 'The wide stone steps in the park have tiles that make a grid shaped like a staircase. Migo starts at the bottom-left corner <b>A</b> and climbs to the top-right corner <b>B</b>, always moving <b>right</b> or <b>up</b> along the lines. How many shortest routes are there?',
     art: () => routeMap(stairCells, { to: [5, 4], maxw: 320 }),
     steps: [

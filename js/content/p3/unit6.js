@@ -171,7 +171,7 @@ const t16 = {
   title: 'Overlapping Lengths',
   intro: 'When strips, ropes or sticks are joined with an <b>overlap</b>, the total length is less than all the pieces added up. In a straight line, the number of overlaps is <b>one less</b> than the number of pieces.',
   skills: ['Overlaps = pieces − 1', 'Total = all pieces − all overlaps', 'Rings are different'],
-  img: { src: 'img/p3/t16-banner.webp', alt: 'Learners on a classroom floor gluing colored paper strips end to end into a long banner, while their teacher measures it with a long ruler' },
+  img: { src: 'img/p3/t16-banner.webp', alt: 'Three learners and their teacher, who holds a long ruler, kneel behind a long banner made of six colored paper strips; each strip overlaps the next a little' },
   explore: {
     setup: 'For the class banner, Kidlat glues <b>6</b> paper strips in a line. Each strip is <b>50 cm</b> long, and each join overlaps by <b>5 cm</b>. How long is the banner?',
     art: () => strips([50, 50, 50, 50, 50, 50], 5, { unit: 1.4, text: '6 strips of 50 cm, overlapping 5 cm at each join', label: 'Six 50 cm strips in a line, each overlapping the next by 5 cm' }),

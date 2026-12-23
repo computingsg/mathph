@@ -164,7 +164,7 @@ const t09 = {
     <text x="282" y="176" text-anchor="middle" ${NF} font-size="15" fill="${INK}">boils by itself</text>`, 'A frying pan with two hotcakes on a stove, a boiling kettle and a clock'),
   explore: {
     setup: 'It is Saturday morning. Tala wants to make Milo and toast with coco jam for her family <b>as quickly as possible</b>. She has 6 jobs to do.',
-    img: { src: 'img/p4/t09-explore.webp', alt: 'Tala spreading coco jam on toast in her family kitchen in Cebu City in the morning while the kettle heats' },
+    img: { src: 'img/p4/t09-explore.webp', alt: 'Tala holds a knife over toast with coco jam in her family kitchen in Cebu City in the morning while the kettle heats' },
     svgArt: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#eaf6ff"/>
       <rect x="0" y="0" width="340" height="150" rx="20" fill="#dff0ff"/>
       <rect x="226" y="24" width="90" height="70" rx="8" fill="#fff" ${S}/><path d="M271 24 v70 M226 59 h90" stroke="${INK}" stroke-width="3"/>

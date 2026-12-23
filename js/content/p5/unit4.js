@@ -84,7 +84,7 @@ const t12 = {
   title: 'Spreading the News Fastest',
   intro: 'When everyone who hears the news passes it on, the number who know <b>doubles</b> every round! Find out how fast news can spread, and how to work out the shortest time.',
   skills: ['Doubling', 'Rounds', 'Patterns in tables'],
-  img: { src: 'img/p5/t12-banner.webp', alt: 'Learners from the school football club passing on a message to each other by phone' },
+  img: { src: 'img/p5/t12-banner.webp', alt: 'Seven learners from the school football club pass on a message on the field: one tells two, and those two each tell two more' },
   explore: {
     img: { src: 'img/p5/t12-explore.webp', alt: 'A teacher making a phone call in the faculty room with a branching phone-tree chart on the wall' },
     setup: 'The school\'s intramurals have moved because of a typhoon! Ma\'am Santos must tell <b>30 learners</b> in her class. Each phone call takes <b>1 minute</b>, and nobody can make two calls at once. What is the <b>shortest</b> time needed for everyone to know?',
@@ -150,7 +150,7 @@ const t13 = {
   title: 'Winning Strategies',
   intro: 'Some games can be won <b>every single time</b>, if you know the secret! Learn to work backwards from the end of a game and always stay in control.',
   skills: ['Working backwards', 'Remainders', 'Key positions'],
-  img: { src: 'img/p5/t13-banner.webp', alt: 'A lolo and his grandson play sungka at a school fair while other children cheer them on.' },
+  img: { src: 'img/p5/t13-banner.webp', alt: 'A lolo and three children behind a big sungka board with two rows of seven pits and a large pit at each end.' },
   explore: {
     img: { src: 'img/p5/t13-explore.webp', alt: 'Two children playing a take-away game with a row of ice-cream sticks at a school fair booth; the boy picks up two sticks' },
     setup: 'At the school fair, Paolo runs a game booth to raise money for a children\'s charity. There are <b>30 ice-cream sticks</b>. Two players take turns removing <b>1, 2 or 3</b> sticks. Whoever takes the <b>last stick</b> wins a prize. Paolo always seems to win… what is his secret?',
@@ -217,7 +217,7 @@ const t14 = {
   skills: ['Patterns', 'Rules with n', 'Working backwards'],
   img: { src: 'img/p5/t14-banner.webp', alt: 'Learners building growing patterns of squares with ice-cream sticks' },
   explore: {
-    img: { src: 'img/p5/t14-explore.webp', alt: 'A long row of joined tables at an Eid\'l Fitr handaan in Marawi with families seated along both sides' },
+    img: { src: 'img/p5/t14-explore.webp', alt: 'Three tables in a row at an Eid\'l Fitr handaan in Marawi, with two people seated on each long side of every table' },
     setup: 'For an Eid\'l Fitr handaan at the barangay hall in Marawi, square tables are joined in a row. Each side of a table seats <b>2</b> people. How many guests can sit at <b>15</b> tables joined in a row?',
     steps: [
       { who: 'chloe', text: 'Let me draw 1, 2 and 3 tables and count the seats.', art: () => `<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end">${tables(1)}${tables(2)}${tables(3)}</div>` },

@@ -124,7 +124,7 @@
  "p3t16|skills.0": "Patong = piraso − 1",
  "p3t16|skills.1": "Kabuuan = lahat ng piraso − lahat ng patong",
  "p3t16|skills.2": "Iba ang paikot",
- "p3t16|img.alt": "Mga batang nasa sahig ng silid-aralan na nagdidikit ng makukulay na piraso ng papel nang dugtong-dugtong para maging mahabang banner, habang sinusukat ito ng kanilang guro gamit ang mahabang ruler",
+ "p3t16|img.alt": "Tatlong mag-aaral at ang guro nilang may hawak na mahabang ruler na nakaluhod sa likod ng mahabang banner na gawa sa anim na makukulay na piraso ng papel; bahagyang nagpapatong ang magkakatabing piraso",
  "p3t16|explore.setup": "Para sa banner ng klase, nagdikit si Kidlat ng <b>6</b> na piraso ng papel nang sunod-sunod. Ang bawat piraso ay <b>50 cm</b> ang haba, at ang bawat dugtungan ay may patong na <b>5 cm</b>. Gaano kahaba ang banner?",
  "p3t16|explore.steps.0.text": "6 × 50 = 300 cm. 300 cm ba ang haba ng banner?",
  "p3t16|explore.steps.1.text": "Hindi pa! Sa bawat dugtungan, <b>dalawang beses nabilang</b> ang 5 cm. Ilan ang dugtungan?",

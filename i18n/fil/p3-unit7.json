@@ -256,7 +256,7 @@
  "p3t21|skills.0": "Bagay = pagitan + 1 (magkabilang dulo)",
  "p3t21|skills.1": "Bagay = pagitan (paikot)",
  "p3t21|skills.2": "Mga palapag at tunog ng orasan",
- "p3t21|img.alt": "Nagtatanim ng mga batang pino ang mga manggagawa ng parke na naka-sombrerong dayami sa tabi ng lawang may mga bangkang hugis-sisne sa Baguio habang nanonood ang apat na mag-aaral na naka-sweater.",
+ "p3t21|img.alt": "Inaalagaan ng dalawang manggagawa ng parke na naka-sombrerong dayami ang apat na punong pino na magkakapareho ang pagitan sa tabi ng lawang may mga bangkang hugis-sisne sa Baguio habang nanonood ang apat na mag-aaral.",
  "p3t21|explore.setup": "Nagtatanim ang pamahalaang lungsod ng Baguio ng mga puno sa isang gilid ng <b>60 m</b> na daanan sa parke. May puno sa <b>magkabilang dulo</b>, at <b>10 m</b> ang layo ng bawat puno. Ilang puno ang itinanim?",
  "p3t21|explore.steps.0.text": "60 ÷ 10 = 6. Kaya 6 na puno?",
  "p3t21|explore.steps.1.text": "Ang 60 ÷ 10 = 6 ay ang bilang ng <b>pagitan</b>. Tingnan ang larawan: ang 6 na pagitan ay nangangailangan ng <b>7</b> puno, dahil may puno sa magkabilang dulo.",

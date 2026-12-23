@@ -76,7 +76,7 @@ const t21 = {
   title: 'Chickens and Rabbits',
   intro: 'Count the heads, count the legs… then work out how many of each animal there are! The <b>supposition method</b> cracks these puzzles without endless guessing.',
   skills: ['Supposition', 'Reasoning', 'Checking'],
-  img: { src: 'img/p4/t21-banner.webp', alt: 'Chickens and rabbits in a pen at a farm in Bukidnon' },
+  img: { src: 'img/p4/t21-banner.webp', alt: 'Four chickens and three rabbits in a pen at a farm in Bukidnon' },
   art: () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#fff6e4"/>
     <path d="M0 168 q180 -22 360 0 v32 q0 20 -20 20 h-320 q-20 0 -20 -20z" fill="#bde6a8"/>
     <rect x="66" y="14" width="228" height="50" rx="12" fill="#fff" ${S}/>
@@ -86,7 +86,7 @@ const t21 = {
     <text x="180" y="206" text-anchor="middle" ${NF} font-size="15" fill="#2c7a3e">How many of each?</text>`, 'A chicken and a rabbit under a sign saying 10 heads and 28 legs'),
   explore: {
     setup: 'On a school trip to a farm in <b>Bukidnon</b>, the class stops at a pen of chickens and rabbits. Kidlat counts <b>10 heads</b>. Tala crouches down and counts <b>28 legs</b>.',
-    img: { src: 'img/p4/t21-explore.webp', alt: 'Kidlat and Tala crouching beside a pen of chickens and rabbits on a farm visit' },
+    img: { src: 'img/p4/t21-explore.webp', alt: 'Kidlat stands and Tala crouches beside a pen of chickens and rabbits on a farm visit' },
     svgArt: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#e8f6ff"/>
       ${A.cloud(14, 16, .7)}${A.cloud(236, 30, .6)}
       <path d="M0 150 q170 -18 340 0 v130 q0 20 -20 20 h-300 q-20 0 -20 -20z" fill="#bde6a8"/>

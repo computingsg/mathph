@@ -179,7 +179,7 @@ const t03 = {
   title: 'Proper Fractions, Improper Fractions and Mixed Numbers',
   intro: 'At the bibingka stall near the church, every bibingka is cut into equal pieces. What happens when you eat <i>more</i> than one whole bibingka? Meet improper fractions and mixed numbers!',
   skills: ['Fractions', 'Mixed numbers', 'Converting'],
-  img: { src: 'img/p4/t03-banner.webp', alt: 'A vendor cooking bibingka in clay pots over hot coals at a stall outside a church at dawn in the Christmas season' },
+  img: { src: 'img/p4/t03-banner.webp', alt: 'A vendor and a family beside bibingka cooking in clay pots over hot coals, outside a church at dawn in the Christmas season' },
   art: prataArt,
   explore: {
     setup: 'In the Christmas season, Mang Ramon at the bibingka stall cuts every bibingka into <b>4 equal pieces</b>. Each piece is [[f:1/4]] of a bibingka.',

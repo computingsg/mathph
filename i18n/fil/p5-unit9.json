@@ -68,7 +68,7 @@
  "p5t23|skills.1": "Saradong kalsada",
  "p5t23|skills.2": "Mga shortcut",
  "p5t23|img.alt": "Naglalakad ang mga bata sa paligid ng lawa ng mga lotus sa parke ng lungsod, sa may tulay na kawayan, malapad na hagdang bato at magtataho.",
- "p5t23|explore.img.alt": "Isang batang lalaking umaakyat sa malalapad na hagdang bato sa isang parke",
+ "p5t23|explore.img.alt": "Si Migo sa paanan ng malalapad na hagdang bato sa isang parke",
  "p5t23|explore.setup": "May mga tile ang malalapad na hagdang bato sa parke na bumubuo ng grid na hugis-hagdan. Nagsisimula si Migo sa kaliwang-ibabang kanto <b>A</b> at umaakyat sa kanang-itaas na kanto <b>B</b>, laging gumagalaw <b>pakanan</b> o <b>pataas</b> sa mga linya. Ilang pinakamaikling ruta ang mayroon?",
  "p5t23|explore.steps.0.text": "Hindi parihaba ang grid. May mga kantong nawawala!",
  "p5t23|explore.steps.1.text": "Parehong patakaran: bawat kanto = mga ruta mula sa kaliwa + mga ruta mula sa ibaba. Pero gamitin lang ang linyang <b>talagang naroon</b>. 0 ang ibinibigay ng nawawalang linya.",

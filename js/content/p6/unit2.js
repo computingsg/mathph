@@ -160,7 +160,7 @@ const t04 = {
   img: { src: 'img/p6/t04-banner.webp', alt: 'Three kids try to open a treasure chest with a lock made of shape buttons, matching it against shape clue cards on the table' },
   explore: {
     setup: 'At the Coding Club, one of the school clubs, Tarsi writes two new rules on the whiteboard.<br><b>a ◆ b</b> = 2 × (the larger number) − (the smaller number)<br><b>a ● b</b> = 3 × a + 2 × b<br>Then he asks: <b>x</b> is a positive whole number and (5 ◆ x) ● 4 = 47. What is x?',
-    img: { src: 'img/p6/t04-explore.webp', alt: 'Migo points at a whiteboard of colored diamonds, circles, stars and arrows while Amina, Kidlat and Tala think, laptops open on their desks' },
+    img: { src: 'img/p6/t04-explore.webp', alt: 'Migo points at a whiteboard with a red diamond, a blue circle and arrows while Amina, Kidlat and Tala sit with laptops open on their desks' },
     steps: [
       { who: 'arjun', mood: 'think', text: 'Let\'s just try x = 1, 2, 3, … until it works?' },
       { who: 'leo', mood: 'teach', text: 'That could take a while. Smarter: treat the part in parentheses as one block. Call (5 ◆ x) = <b>A</b>. Then the puzzle is just A ● 4 = 47, which means 3 × A + 2 × 4 = 47.' },
@@ -391,7 +391,7 @@ const S2 = {
   title: 'The Knotted Rope at the Community Garden',
   intro: 'How do you mark a perfect square corner with no carpenter\'s square? Mang Ramon\'s community garden needs one, and a simple knotted rope holds the secret of one of the most famous facts in math.',
   skills: ['Right angles', 'Squares on the sides', 'a² + b² = c²'],
-  img: { src: 'img/p6/s2-banner.webp', alt: 'Neighbors of all ages tend chili, upo and ampalaya in the raised beds of a barangay garden in Quezon City.' },
+  img: { src: 'img/p6/s2-banner.webp', alt: 'Four neighbors tend chili, upo and ampalaya in the raised beds of a barangay garden in Quezon City.' },
   explore: {
     setup: 'Mang Ramon is building a new rectangular planter bed at the community garden of their barangay in Quezon City. Its corners must be perfect right angles, but no carpenter\'s square is big enough. Tarsi hands Amina and Migo a rope with knots tied at <b>12 equal gaps</b>.',
     img: { src: 'img/p6/s2-explore.webp', alt: 'Mang Ramon, Amina and Migo sit at the corners of a knotted-rope triangle on the grass, with an unfinished wooden planter behind.' },

@@ -627,7 +627,7 @@ const L1 = {
   img: { src: 'img/p6/l1-banner.webp', alt: 'A rooftop farm in Metro Manila at sunset: beds of pechay, kangkong and tomatoes with sprinklers, above the city and the bay.' },
   explore: {
     setup: 'A rooftop farm on top of a multi-level parking building is a <b>20 m</b> by <b>10 m</b> rectangle. Mr. Tan has two sprinklers that each water a circle of radius <b>5 m</b>. (π = 3.14)',
-    img: { src: 'img/p6/l1-explore.webp', alt: 'Mr. Tan, in a straw hat, adjusts a sprinkler between vegetable beds on a rooftop farm while Migo and Amina laugh at the spray.' },
+    img: { src: 'img/p6/l1-explore.webp', alt: 'Mr. Tan, in a straw hat, watches a sprinkler between vegetable beds on a rooftop farm while Migo and Amina laugh at the spray.' },
     art: () => farm(20, 10, [[5, 5, 5], [15, 5, 5]], { label: 'A 20 m by 10 m rooftop farm with two sprinklers, each watering a circle of radius 5 m that fits inside one half of the farm' }),
     steps: [
       { who: 'weiming', mood: 'think', text: 'Where should the sprinklers go so that the circles stay on the farm and don\'t waste water?' },
