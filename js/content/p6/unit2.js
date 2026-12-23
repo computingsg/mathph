@@ -86,10 +86,10 @@ const t03 = {
   title: 'Repeating Decimals to Fractions',
   intro: 'Some decimals never end: 0.272727… goes on forever. Yet every recurring decimal is secretly a fraction. Learn the multiply-and-subtract trick that makes the endless tail vanish.',
   skills: ['Recurring decimals', 'Multiply and subtract', 'Simplest form'],
-  img: { src: 'img/p6/t03-banner.webp', alt: 'Amina sits on a carved wooden porch above Lake Lanao, delighted as a long rainbow ribbon streams out of her calculator.' },
+  img: { src: 'img/p6/t03-banner.webp', alt: 'Amina sits on a carved wooden porch above Lake Lanao, delighted as a long ribbon with a repeating blue and yellow pattern streams out of her calculator.' },
   explore: {
     setup: 'Amina is doing homework at a table on the porch of her family\'s house in Marawi City. She works out 3 ÷ 11 on her calculator and the screen shows <b>0.27272727…</b> The 27 repeats forever. We write it as ' + R('0.(27)') + ', with dots over the first and last digit of the repeating block.',
-    img: { src: 'img/p6/t03-explore.webp', alt: 'Amina and Kidlat doing homework together at a stone table on a sunny ground floor, with worksheets and a calculator' },
+    img: { src: 'img/p6/t03-explore.webp', alt: 'Amina and Kidlat doing homework together at a table on a wooden porch above Lake Lanao, with notebooks and a calculator' },
     steps: [
       { who: 'aisyah', mood: 'think', text: 'If someone just showed me 0.272727…, could I find the fraction it came from?' },
       { who: 'leo', mood: 'teach', text: 'Yes! Call the number N. The repeating block "27" has <b>2 digits</b>, so multiply by 100 to shift the decimal point one whole block: N = 0.2727…, and 100 × N = 27.2727…' },
@@ -227,7 +227,7 @@ const t05 = {
   img: { src: 'img/p6/t05-banner.webp', alt: 'Kids line up with coupons between a ring-toss booth and a duck-fishing pool at a school fair on the field' },
   explore: {
     setup: 'Migo has <b>₱200</b> to spend at the school fair, which is raising money for a children\'s home. Entry costs <b>₱40</b> and each game coupon costs <b>₱30</b>. How many coupons can he buy?',
-    img: { src: 'img/p6/t05-explore.webp', alt: 'Migo counts his peso bills at a fair coupon booth while two friends wait and a parent volunteer holds a roll of coupons' },
+    img: { src: 'img/p6/t05-explore.webp', alt: 'Migo counts his peso bills at a fair coupon booth while a parent volunteer holds a roll of coupons' },
     steps: [
       { who: 'weiming', mood: 'think', text: 'If I spend exactly ₱200: 40 + 30 × x = 200, so 30 × x = 160 and x = 5⅓. But I can\'t buy a third of a coupon!' },
       { who: 'leo', mood: 'teach', text: 'You don\'t have to spend exactly ₱200, just <b>at most</b> ₱200. We write 40 + 30x ≤ 200. A statement with &lt;, &gt;, ≤ ("at most") or ≥ ("at least") is an <b>inequality</b>.' },
@@ -394,7 +394,7 @@ const S2 = {
   img: { src: 'img/p6/s2-banner.webp', alt: 'Neighbors of all ages tend chili, upo and ampalaya in the raised beds of a barangay garden in Quezon City.' },
   explore: {
     setup: 'Mang Ramon is building a new rectangular planter bed at the community garden of their barangay in Quezon City. Its corners must be perfect right angles, but no carpenter\'s square is big enough. Tarsi hands Amina and Migo a rope with knots tied at <b>12 equal gaps</b>.',
-    img: { src: 'img/p6/s2-explore.webp', alt: 'Mang Ramon, Amina and Migo stretch a rope into a triangle on the grass beside an unfinished wooden planter.' },
+    img: { src: 'img/p6/s2-explore.webp', alt: 'Mang Ramon, Amina and Migo sit at the corners of a knotted-rope triangle on the grass, with an unfinished wooden planter behind.' },
     steps: [
       { who: 'aisyah', mood: 'think', text: 'How can a rope make a right angle?' },
       { who: 'leo', mood: 'teach', text: 'Stretch it tight into a triangle with sides of <b>3 gaps, 4 gaps and 5 gaps</b> (3 + 4 + 5 = 12). The corner between the 3-side and the 4-side is exactly a right angle!',

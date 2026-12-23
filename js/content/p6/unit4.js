@@ -52,7 +52,7 @@ const t13 = {
   img: { src: 'img/p6/t13-banner.webp', alt: 'A teacher sets up a camera on a tripod while five learners in school uniform line up in a row for a class photo in the school courtyard.' },
   explore: {
     setup: 'For the Buwan ng Wika (Language Month) display at the school library, Tala must arrange <b>5 different books</b> on a shelf in a row. <b>2</b> of them are Filipino picture books, and the librarian wants those two <b>next to each other</b>.',
-    img: { src: 'img/p6/t13-explore.webp', alt: 'A girl arranges a row of picture books on a low shelf in the school library while her teacher watches; two of the books are tied together with a red ribbon.' },
+    img: { src: 'img/p6/t13-explore.webp', alt: 'Tala looks at five picture books standing in a row on the library counter while the librarian watches; the two red books are tied together with a ribbon.' },
     steps: [
       { who: 'chloe', mood: 'think', text: 'First, with no rule at all: how many ways can 5 books stand in a row?' },
       { who: 'leo', mood: 'teach', text: 'Fill the places from left to right. The 1st place has <b>5</b> choices. Then 4 books are left for the 2nd place, 3 for the 3rd, 2 for the 4th and 1 for the last. Multiply: 5 × 4 × 3 × 2 × 1 = <b>120</b> ways.',
@@ -123,7 +123,7 @@ const t14 = {
   img: { src: 'img/p6/t14-banner.webp', alt: 'A fruit stall with a striped awning and boxes of watermelons, pineapples, papayas, mangoes and dragon fruit, with six cups of mixed cut fruit on the counter.' },
   explore: {
     setup: 'At the fruit stand in the palengke, Mang Ramon has <b>5</b> kinds of fruit: mango, papaya, pineapple, watermelon and dragon fruit. A fruit cup has <b>2 different</b> kinds. How many different fruit cups can he make?',
-    img: { src: 'img/p6/t14-explore.webp', alt: 'A smiling fruit vendor holds up a cup of cut fruit while a schoolboy points at the trays of mango, papaya, pineapple, watermelon and dragon fruit.' },
+    img: { src: 'img/p6/t14-explore.webp', alt: 'A smiling fruit vendor and Migo each hold up a cup of cut fruit above trays of mango, papaya, watermelon and dragon fruit.' },
     steps: [
       { who: 'weiming', text: 'First fruit: 5 choices. Second fruit: 4 choices. So 5 × 4 = 20 fruit cups!' },
       { who: 'leo', mood: 'think', text: 'Careful. "Mango then papaya" and "papaya then mango" give the <b>same</b> cup. In 5 × 4 = 20, every cup was counted <b>twice</b>.' },
@@ -188,10 +188,10 @@ const L2 = {
   title: 'Seats at the Reunion Dinner',
   intro: 'On the eve of Chinese New Year, Migo\'s Filipino-Chinese family gathers round a <b>round</b> table. A round table has no "first" seat, so seating plans that are just turned round count as the <b>same</b>.',
   skills: ['Round tables', 'Fix one person', 'Together and apart around a circle'],
-  img: { src: 'img/p6/l2-banner.webp', alt: 'A family of eight shares a reunion dinner at a round table with a steamboat in the middle, under red lanterns.' },
+  img: { src: 'img/p6/l2-banner.webp', alt: 'A family of six shares a reunion dinner at a round table with a steamed fish and noodles, under red lanterns.' },
   explore: {
     setup: '<b>6</b> members of Migo\'s family sit at a round table for the reunion dinner. Two plans are the <b>same</b> if one is just the other turned round. How many different seating plans are there?',
-    img: { src: 'img/p6/l2-explore.webp', alt: 'Two boys help their grandmother to her seat at an empty round dining table with six chairs and a bowl of mandarin oranges, in a home decorated with red lanterns.' },
+    img: { src: 'img/p6/l2-explore.webp', alt: 'Two boys stand with their grandmother beside an empty round dining table with six chairs and a bowl of mandarin oranges, in a home decorated with red lanterns.' },
     art: () => roundTable(6, ['A', 'B', 'C', 'D', 'E', 'F']),
     steps: [
       { who: 'weiming', mood: 'think', text: 'In a row, 6 people can sit in 6 × 5 × 4 × 3 × 2 × 1 = 720 ways. Is it the same round a table?' },

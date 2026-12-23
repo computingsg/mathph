@@ -152,7 +152,7 @@ const t09 = {
   title: 'Planning Time Wisely',
   intro: 'Why stand around waiting? Smart planners do jobs at the same time, keep the pan full and let the quickest person go first. Let\'s save some minutes!',
   skills: ['Timelines', 'Overlapping jobs', 'Best order'],
-  img: { src: 'img/p4/t09-banner.webp', alt: 'A family kitchen in a condo unit in Cebu City in the morning with a kettle, a toaster, a jar of coco jam, pandesal and mugs of chocolate drink' },
+  img: { src: 'img/p4/t09-banner.webp', alt: 'A family kitchen in Cebu City in the morning with a kettle, a toaster, a jar of coco jam, toast and four mugs of chocolate drink' },
   art: () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#fff4dd"/>
     <rect x="0" y="0" width="360" height="60" rx="20" fill="#ffe1b0"/>
     ${clock(44, 32, 22, 20)}
@@ -262,7 +262,7 @@ const t10 = {
   title: 'Choosing the Best Meeting Point',
   intro: 'Where should a bus stop go so that everyone walks the least? Not always in the middle of the road! Discover the surprising "middle person" rule.',
   skills: ['Number lines', 'Distance', 'Reasoning'],
-  img: { src: 'img/p4/t10-banner.webp', alt: 'A straight, leafy street with small houses, a sari-sari store and a parked tricycle, leading to a barangay library.' },
+  img: { src: 'img/p4/t10-banner.webp', alt: 'A straight, leafy street with small houses, a sari-sari store and a parked car, leading to a barangay library.' },
   art: () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#e9f7ff"/>
     ${A.cloud(20, 18, .8)}${A.cloud(250, 12, .65)}
     <path d="M0 130 h360 v70 q0 20 -20 20 h-320 q-20 0 -20 -20z" fill="#9edcaa"/>
@@ -274,7 +274,7 @@ const t10 = {
     <text x="180" y="206" text-anchor="middle" ${HF} font-size="18" fill="${INK}">Where is the best spot?</text>`, 'Three apartment buildings along a road and a bus stop with a question mark'),
   explore: {
     setup: 'Kidlat, Tala and Migo live along the same straight road, Sampaguita Street. They want to meet at one spot and then walk to the barangay library together. Where should they meet so that their <b>total</b> walking distance is the least?',
-    img: { src: 'img/p4/t10-explore.webp', alt: 'Kidlat, Tala and Migo walk along their street past gumamela flowers, a sari-sari store and a tricycle.' },
+    img: { src: 'img/p4/t10-explore.webp', alt: 'Kidlat, Tala and Migo walk along their street past gumamela flowers, a sari-sari store and two small parked vehicles.' },
     art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff6e4"/>
       <path d="M0 214 q170 -24 340 0 v66 q0 20 -20 20 h-300 q-20 0 -20 -20z" fill="#9edcaa"/>
       <rect x="10" y="226" width="320" height="24" rx="12" fill="#e9d8b8" ${S}/>

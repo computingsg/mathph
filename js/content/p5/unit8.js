@@ -33,7 +33,7 @@ const t20 = {
   skills: ['Distance = speed × time', 'Writing an equation', 'Two-part journeys'],
   img: { src: 'img/p5/t20-banner.webp', alt: 'A field trip bus of waving learners driving along a winding road towards a farm' },
   explore: {
-    img: { src: 'img/p5/t20-explore.webp', alt: 'Migo cycles up to Lola\'s apartment with groceries in his basket as she waves from her balcony.' },
+    img: { src: 'img/p5/t20-explore.webp', alt: 'Migo cycles up to Lola\'s house with vegetables and fruit in his basket as she waves from her balcony.' },
     setup: 'Migo cycles to Lola\'s apartment at <b>12 km/h</b> to bring her some groceries. When he is ready to leave, his tire is flat, but he does not fuss: he walks his bicycle home along the same route at <b>4 km/h</b>. The whole trip takes <b>2 hours</b>. How far is Lola\'s apartment?',
     steps: [
       { who: 'chloe', mood: 'think', text: 'We know the speeds and the total time, but not the distance or each part\'s time.' },

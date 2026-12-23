@@ -16,10 +16,10 @@ const D1 = {
   title: 'Coins, Dice and Bar Graphs',
   intro: 'Will the coin land on heads or tails? You can\'t know for sure, but you can do an <b>experiment</b>, record what happens and let a <b>bar graph</b> tell the story.',
   skills: ['Record an experiment', 'Read bar graphs', 'Words for chance'],
-  img: { src: 'img/p3/d1-banner.webp', alt: 'On a woven mat at home, Kidlat tosses a coin while Tala gets ready to write in her notebook. A die lies between them and a cat looks on.' },
+  img: { src: 'img/p3/d1-banner.webp', alt: 'On a woven mat at home, Tala tosses a coin while Kidlat gets ready to write in his notebook. A die lies between them and a cat looks on.' },
   explore: {
     setup: 'Kidlat and Tala can\'t agree who goes first, so they toss a coin. "Heads always wins!" says Kidlat. Is that true? They toss the coin <b>20</b> times to find out.',
-    img: { src: 'img/p3/d1-explore.webp', alt: 'Tala and Kidlat look closely at a coin on the mat while Tala records the result in her notebook.' },
+    img: { src: 'img/p3/d1-explore.webp', alt: 'Tala touches a coin on the mat while Kidlat records the result in his notebook.' },
     steps: [
       { who: 'chloe', text: 'I made a tally mark for each toss. Then I counted: heads <b>12</b>, tails <b>8</b>. That is 20 tosses.', art: () => table([['', ...SIDES], [['Tosses', 'Hagis'], ...TOSS]]) },
       { who: 'leo', mood: 'teach', text: 'Now draw a <b>bar graph</b>. The height of each bar shows the number. Read across from the top of the bar to the scale.', art: () => coin(TOSS, 14, 2, ['Bar graph: heads 12, tails 8', 'Bar graph: kara 12, krus 8']) },

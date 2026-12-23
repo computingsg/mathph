@@ -271,7 +271,7 @@ const t14 = {
   title: 'Boats Going Upstream and Downstream',
   intro: 'A river can give a boat a free push, or slow it right down! Find out how the current changes a boat\'s speed, and use it to solve river-trip puzzles.',
   skills: ['Speed', 'Add and subtract speeds', 'Bar models'],
-  img: { src: 'img/p4/t14-banner.webp', alt: 'Children paddling kayaks on a calm reservoir' },
+  img: { src: 'img/p4/t14-banner.webp', alt: 'Three children paddling yellow, blue and red kayaks along a flowing river' },
   art: () => svg('0 0 360 220', panel(360, 220, `
     <circle cx="322" cy="30" r="16" fill="#ffd45c"/>${A.cloud(24, 12, .7)}${A.cloud(190, 8, .55)}
     ${shophouses(4, 60, 7)}
@@ -364,7 +364,7 @@ const t15 = {
   title: 'Trains Crossing Bridges',
   intro: 'A train is long! So when it crosses a bridge, it has to travel further than the bridge itself. Learn to follow the front of the train and you\'ll never be fooled.',
   skills: ['Speed', 'Length and distance', 'Diagrams'],
-  img: { src: 'img/p4/t15-banner.webp', alt: 'A commuter train crosses a long bridge over a wide river, with fishers in bangkas, nipa huts and a volcano in the distance.' },
+  img: { src: 'img/p4/t15-banner.webp', alt: 'A commuter train crosses a long bridge over a wide river, with two bangkas, small houses and a volcano in the distance.' },
   art: () => svg('0 0 360 220', panel(360, 220, `
     <circle cx="300" cy="36" r="18" fill="#ffd45c"/>${A.cloud(30, 16, .7)}${A.cloud(170, 30, .5)}
     <path d="M0 132 V96 q30 -14 70 -4 V132z" fill="#8edb9f" ${S} stroke-width="2.4"/>
@@ -380,7 +380,7 @@ const t15 = {
     ${tx(180, 200, 'the river bridge', { size: 16, fill: '#fff', b: true })}`, '#e3f4ff'), 'A train crossing a long railway bridge over a river'),
   explore: {
     setup: 'Kidlat and Tala are at a park beside a river. A commuter train <b>140 m</b> long is about to cross a bridge <b>160 m</b> long. It travels at <b>20 m/s</b>, which means 20 meters every second. Kidlat has his stopwatch ready!',
-    img: { src: 'img/p4/t15-explore.webp', alt: 'Kidlat holds a stopwatch on the riverbank and Tala points as a train crosses a long bridge.' },
+    img: { src: 'img/p4/t15-explore.webp', alt: 'Tala holds a stopwatch on the riverbank and Kidlat points as a train crosses a long bridge.' },
     svgArt: () => svg('0 0 340 300', panel(340, 300, `
       ${A.cloud(16, 14, .6)}${A.cloud(200, 8, .5)}
       ${A.hdb(14, 40, 54, 80, '#ffd2cc', 5)}${A.hdb(270, 30, 56, 90, '#cdeee0', 6)}

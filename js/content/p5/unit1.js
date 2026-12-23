@@ -46,7 +46,7 @@ const t01 = {
   img: { src: 'img/p5/t01-banner.webp', alt: 'Lola Norhaya, Amina and Migo pack leaf-wrapped rice cakes into small woven boxes in a Maranao house beside Lake Lanao.' },
   explore: {
     setup: 'Eid\'l Fitr is coming! Amina\'s grandmother in Marawi, Lola Norhaya, has made <b>50 rice cakes</b> (kakanin). Each gift box holds exactly <b>6</b>. Amina and Migo are packing them to share with the neighbors.',
-    img: { src: 'img/p5/t01-explore.webp', alt: 'A grandmother and two children packing green rice cakes into boxes of six at a kitchen table, with woven katupat decorations for Eid' },
+    img: { src: 'img/p5/t01-explore.webp', alt: 'An old woman, Amina and Migo pack round green rice cakes into a box of six at a kitchen table' },
     steps: [
       { who: 'aisyah', text: '50 ÷ 6 = 8.333… So how many boxes can we <b>fill completely</b>?' },
       { who: 'leo', text: 'Only the <b>whole-number part</b> of 8.333… counts: <b>8 full boxes</b>. Mathematicians have a bracket for this. We write ' + W('8.333…') + ' = 8 and say "the whole part of 8.333… is 8".', art: () => kuehBoxes(8, 2) },

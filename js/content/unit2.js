@@ -192,7 +192,7 @@ const t06 = {
   art: t06art,
   explore: {
     setup: 'At the barangay Family Day in their subdivision, Kidlat runs a "Math Magic" booth. He asks Tala to choose <b>three different digit cards</b>.',
-    img: { src: 'img/p4/t06-explore.webp', alt: 'Kidlat showing cards at his Math Magic booth while Tala watches, amazed' },
+    img: { src: 'img/p4/t06-explore.webp', alt: 'Kidlat and Tala, amazed, at his Math Magic booth, with cards sticking out of a magician\'s hat' },
     art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#eafaf0"/>
       <rect x="70" y="14" width="200" height="40" rx="10" fill="#7a4fd0" ${S}/><text x="170" y="41" text-anchor="middle" ${HEAD} font-size="20" fill="#fff">MATH MAGIC ✨</text>
       <rect x="78" y="76" width="184" height="36" rx="18" fill="#fff" ${S}/>

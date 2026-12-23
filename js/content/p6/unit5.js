@@ -209,10 +209,10 @@ const t17 = {
   title: 'Work Done Together, Think Separately',
   intro: 'Now the opposite trick. When someone joins partway through, split the "together" time back into <b>each person\'s own work</b>. Then add up how many days each person worked in total.',
   skills: ['Count each worker\'s days', 'Together → separately', 'What is left?'],
-  img: { src: 'img/p6/t17-banner.webp', alt: 'Learners in school uniform water vegetables, plant seedlings and paint a long garden fence green in the school eco garden.' },
+  img: { src: 'img/p6/t17-banner.webp', alt: 'Learners in school uniform water vegetables, plant seedlings and work on a long green fence in the school eco garden.' },
   explore: {
     setup: 'For the school\'s Green Week, Kidlat paints a long fence alone for <b>4 days</b>. Then Tala joins him, and together they finish in <b>6 more days</b>. Tala alone would need <b>12 days</b> for the whole fence. How long would Kidlat need alone?',
-    img: { src: 'img/p6/t17-explore.webp', alt: 'Kidlat and Tala paint a wooden school garden fence green side by side; part of the fence is already green and the rest is bare wood.' },
+    img: { src: 'img/p6/t17-explore.webp', alt: 'Tala and Kidlat stand by a wooden school garden fence; the left part is already painted green and the rest is not.' },
     steps: [
       { who: 'chloe', mood: 'think', text: 'We know my rate (1/12 a day), but the together part mixes us up.' },
       { who: 'leo', mood: 'teach', text: 'Untangle it. Kidlat painted on <b>all</b> the days: 4 + 6 = 10 days. Tala painted only on the last 6 days.',
@@ -279,7 +279,7 @@ const t18 = {
   img: { src: 'img/p6/t18-banner.webp', alt: 'An Eid\'l Fitr table in a Maranao home beside Lake Lanao: a brass stand of leaf-wrapped kakanin and crispy sweets, fruit, gift boxes and a teapot.' },
   explore: {
     setup: 'Amina and her older brother Hakim pack boxes of kakanin (rice cakes) for Eid\'l Fitr orders. Hakim packs at a rate of <b>3 boxes</b> for every <b>2</b> that Amina packs. Amina packs alone for <b>2 hours</b>, then Hakim joins, and after <b>4 more hours</b> together, <b>half</b> the order is packed. How long would Hakim take to pack the whole order alone?',
-    img: { src: 'img/p6/t18-explore.webp', alt: 'Amina, in a white hijab, and her older brother Hakim pack leaf-wrapped kakanin from a big tray into small green boxes.' },
+    img: { src: 'img/p6/t18-explore.webp', alt: 'Amina and her older brother Hakim pack leaf-wrapped kakanin from a big tray into small green boxes.' },
     steps: [
       { who: 'aisyah', mood: 'think', text: 'We don\'t know how many boxes there are. Can we still do it?' },
       { who: 'leo', mood: 'teach', text: 'Yes! Use the ratio. Say Amina packs <b>2 units</b> an hour and Hakim <b>3 units</b> an hour. Together: 2 + 3 = 5 units an hour.' },
@@ -343,10 +343,10 @@ const S3 = {
   title: 'The Golden Rectangle Poster',
   intro: 'Why do some rectangles just look "right"? Tala is designing a poster for the school art exhibition and finds a special shape, connected to a famous number pattern, that artists and architects have used for centuries.',
   skills: ['Fibonacci numbers', 'Ratios close to 1.618', 'Cut off a square'],
-  img: { src: 'img/p6/s3-banner.webp', alt: 'Learners and parents look at colorful posters and paintings on display boards at a school art exhibition in the hall.' },
+  img: { src: 'img/p6/s3-banner.webp', alt: 'Learners and parents look at four paintings on the wall at a school art exhibition: a sun, a fish, a flower and a mountain.' },
   explore: {
     setup: 'Tala has some sheets of card for her art-exhibition poster. Some look too long and thin, some too square. She asks Tarsi which shape looks best.',
-    img: { src: 'img/p6/s3-explore.webp', alt: 'Tala sits at an art-room table with a ruler, sheets of colored card and colored squares laid out together to make a rectangle.' },
+    img: { src: 'img/p6/s3-explore.webp', alt: 'Tala looks at three cards on a table: a long thin rectangle, a square and a rectangle in between.' },
     steps: [
       { who: 'chloe', mood: 'think', text: 'This card is 13 cm by 8 cm, and it looks really balanced. What\'s special about it?' },
       { who: 'leo', mood: 'teach', text: 'Cut off the biggest square you can: an 8 by 8 square. What is left is 8 by 5. Cut a square again: 5 by 3 is left. Then 3 by 2, then 2 by 1, then 1 by 1.',

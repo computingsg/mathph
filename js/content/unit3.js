@@ -211,7 +211,7 @@ const t07 = {
   title: 'Cutting Up Shapes',
   intro: 'Can you cut a shape into pieces that are exactly the same? It\'s like a puzzle in reverse! You\'ll also learn to find areas by cutting a shape up and moving the pieces.',
   skills: ['Identical pieces', 'Area', 'Spatial sense'],
-  img: { src: 'img/p4/t07-banner.webp', alt: 'Children cutting colored card into pieces at a craft table in the barangay hall' },
+  img: { src: 'img/p4/t07-banner.webp', alt: 'Tala, Migo, Amina and Kidlat cut colored card into pieces at a round craft table' },
   art: t07banner,
   explore: {
     setup: 'At the barangay hall craft corner, Ma\'am Santos gives Migo, Amina, Kidlat and Tala <b>one</b> piece of card made of small squares. They must cut it along the lines into <b>4 identical pieces</b>, one each, to decorate for the barangay\'s Buwan ng Wika celebration.',

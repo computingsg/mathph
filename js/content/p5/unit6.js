@@ -109,7 +109,7 @@ const S2 = {
   title: 'Math Story: Sharing the Rambutans',
   intro: 'Lolo\'s rambutan tree has fruited, and all his grandchildren want a share. Some ways of sharing leave fruit over, others leave someone short. Can you work out how many children and how many rambutans there are?',
   skills: ['Excess and shortage', 'Bar models', 'Comparing two plans'],
-  img: { src: 'img/p5/s2-banner.webp', alt: 'Children sharing rambutans into equal piles at a garden table under a rambutan tree' },
+  img: { src: 'img/p5/s2-banner.webp', alt: 'Children with piles of rambutans at a garden table under a rambutan tree' },
   explore: {
     img: { src: 'img/p5/s2-explore.webp', alt: 'A grandfather sharing a basket of rambutans with his grandchildren in a garden' },
     setup: 'Lolo Apolinario picks a basket of rambutans from his tree in Laguna. "If I give each of you <b>5</b>, there will be <b>3</b> left over. But if I give each of you <b>6</b>, I will be <b>2</b> short!" How many grandchildren and how many rambutans?',

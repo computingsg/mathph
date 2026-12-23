@@ -64,7 +64,7 @@ const t22 = {
   title: 'Counting Shortest Routes',
   intro: 'How many different shortest ways are there to walk from home to school on a grid of streets? Too many to draw one by one, but a clever <b>adding trick</b> counts them all.',
   skills: ['Addition principle', 'Labeling points', 'Grids'],
-  img: { src: 'img/p5/t22-banner.webp', alt: 'Streets between colorful roofs in a subdivision seen from above, with jeepneys, tricycles, a covered court, a chapel and a train line far off.' },
+  img: { src: 'img/p5/t22-banner.webp', alt: 'Streets between colorful roofs in a subdivision seen from above, with jeepneys, tricycles, a covered court and a chapel.' },
   explore: {
     img: { src: 'img/p5/t22-explore.webp', alt: 'Two learners tracing routes with their fingers on a big street map on a classroom table' },
     setup: 'On a visit to Quezon City, Amina walks from her Tita\'s apartment building <b>A</b> to the MRT station <b>B</b>. The paths make a grid, 4 blocks across and 2 blocks up. She always walks <b>right</b> or <b>up</b>, so every route is a shortest route. How many different shortest routes are there?',

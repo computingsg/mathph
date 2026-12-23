@@ -5,7 +5,7 @@
  "p5t20|skills.1": "Pagsulat ng equation",
  "p5t20|skills.2": "Biyaheng may dalawang bahagi",
  "p5t20|img.alt": "Isang bus ng field trip na may mga kumakaway na mag-aaral na bumibiyahe sa paliku-likong daan papunta sa isang bukid",
- "p5t20|explore.img.alt": "Nagbibisikleta si Migo papunta sa apartment ni Lola na may mga pinamili sa basket habang kumakaway si Lola mula sa balkonahe.",
+ "p5t20|explore.img.alt": "Nagbibisikleta si Migo papunta sa bahay ni Lola na may gulay at prutas sa basket habang kumakaway si Lola mula sa balkonahe.",
  "p5t20|explore.setup": "Nagbibisikleta si Migo papunta sa apartment ni Lola sa bilis na <b>12 km/h</b> para dalhan siya ng grocery. Nang paalis na siya, flat ang gulong niya, pero hindi siya nagreklamo: itinulak niya ang bisikleta pauwi sa parehong ruta sa bilis na <b>4 km/h</b>. <b>2 oras</b> ang buong biyahe. Gaano kalayo ang apartment ni Lola?",
  "p5t20|explore.steps.0.text": "Alam natin ang mga bilis at ang kabuuang oras, pero hindi ang layo o ang oras ng bawat bahagi.",
  "p5t20|explore.steps.1.text": "Tawaging <b>d km</b> ang layo. Oras = layo ÷ bilis. Ang pagpunta ay <b>d ÷ 12</b> oras at ang pagbalik ay <b>d ÷ 4</b> oras.",

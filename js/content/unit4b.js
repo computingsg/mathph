@@ -246,7 +246,7 @@ const t13 = {
     <rect x="252" y="196" width="88" height="8" rx="4" fill="#9edcaa"/>`, 'A chalkboard with a long division puzzle and Kidlat waving'),
   explore: {
     setup: 'Amina\'s long division worksheet got caught in the rain at the bus stop. Some digits were washed away! Each lettered box hides one digit.',
-    img: { src: 'img/p4/t13-explore.webp', alt: 'Amina, in a white hijab and school uniform, looks at her damp worksheet in a nipa-roofed waiting shed while a jeepney splashes past in the rain.' },
+    img: { src: 'img/p4/t13-explore.webp', alt: 'Amina looks at her damp worksheet in a nipa-roofed waiting shed while a jeepney splashes past in the rain.' },
     svgArt: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#e2efff"/>
       ${A.cloud(20, 18, .9)}${A.cloud(230, 28, .8)}${rain(20, 60, 300, 150, 22)}
       <rect x="150" y="84" width="176" height="16" rx="6" fill="#3a97e8" stroke="${A.ink}" stroke-width="3"/>

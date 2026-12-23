@@ -175,7 +175,7 @@ const t20 = {
   title: 'Working Backwards with Many Quantities',
   intro: 'You know how the story <i>ends</i>, but not how it began. Rewind it! Start at the end and undo every step, one by one, until you are back at the start.',
   skills: ['Working backwards', 'Inverse operations', 'Reverse tables'],
-  img: { src: 'img/p4/t20-banner.webp', alt: 'A family shares rice, chicken and soup at a round table in a busy food court.' },
+  img: { src: 'img/p4/t20-banner.webp', alt: 'A family shares rice, chicken and soup at a round table.' },
   art: () => svg('0 0 360 220', panel(360, 220, `
     ${A.cloud(250, 4, .55)}
     ${[[12, 'start'], [134, 'at the market'], [256, 'end']].map(([x, c]) => `<rect x="${x}" y="14" width="92" height="110" rx="14" fill="#fff" ${S}/>` + tx(x + 46, 116, c, { size: 13, fill: '#4a5478' })).join('')}

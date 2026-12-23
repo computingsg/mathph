@@ -43,7 +43,7 @@ const t02 = {
     ${kid('arjun', { x: 70, y: 96, s: .8, pose: 'wave' })}`, 'Kidlat beside 12 potted plants arranged in 3 rows of 4 at a rooftop garden'),
   explore: {
     setup: 'It\'s the school\'s Buwan ng Wika program! Teacher Joy needs <b>36 chairs</b> in the school hall for the parents watching the folk dances. She wants <b>equal rows</b>, with no chair left over.',
-    img: { src: 'img/p5/t02-explore.webp', alt: 'Learners helping a teacher arrange chairs into equal rows in a school hall, with children in traditional costumes in the background' },
+    img: { src: 'img/p5/t02-explore.webp', alt: 'Tala, Migo, Amina and a teacher in a school hall beside stools set out in four equal rows of six' },
     art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff6e4"/>
       ${[0, 1, 2, 3].map(r => [0, 1, 2, 3, 4, 5, 6, 7, 8].map(c => chair(60 + c * 30, 40 + r * 34, ['#ee4b38', '#3a97e8', '#ffbf1f', '#2ea35f'][r])).join('')).join('')}
       ${kid('chloe', { x: 90, y: 190, s: .7, pose: 'think', mood: 'think' })}${leo({ x: 240, y: 196, s: .66, pose: 'point' })}`, 'Tala and Tarsi with 36 chairs in 4 rows of 9'),
@@ -340,7 +340,7 @@ const t05 = {
   skills: ['Factor trees', 'Prime factors', 'Counting factors'],
   img: { src: 'img/p5/t05-banner.webp', alt: 'Learners building a large paper factor tree in a school makerspace with their teacher' },
   explore: {
-    img: { src: 'img/p5/t05-explore.webp', alt: 'Three cousins of different ages at a birthday party on the ground floor of an apartment building' },
+    img: { src: 'img/p5/t05-explore.webp', alt: 'Three cousins of different ages laugh together at a birthday party' },
     setup: 'At a family party on the ground floor of their apartment building in Zamboanga City, their cousin Farah says: "Our three ages multiplied together make <b>1001</b>. We are all older than 1." How old are the cousins?',
     steps: [
       { who: 'arjun', mood: 'think', text: '1001 is big… where do I even start? Guessing will take forever.' },

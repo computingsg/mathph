@@ -199,7 +199,7 @@ const t11 = {
   intro: 'How much paint does a stack of cubes need? Instead of counting every little square, look at it from the <b>front</b>, the <b>top</b> and the <b>side</b>!',
   skills: ['Surface area', 'Three views', 'Hidden faces'],
   explore: {
-    img: { src: 'img/p5/t11-explore.webp', alt: 'Learners building towers from wooden cubes and painting the outside faces' },
+    img: { src: 'img/p5/t11-explore.webp', alt: 'Amina paints the outside of a small staircase made of 6 cubes' },
     setup: 'For the school art corner, Amina glues <b>6 cubes</b> (each 1 cm) into a staircase standing on the table. She wants to paint <b>every outside face</b>, including the bottom. How many square centimeters must she paint?',
     steps: [
       { who: 'aisyah', mood: 'think', text: '6 cubes have 6 × 6 = 36 faces, but where cubes touch, the faces are hidden. Counting them one by one is confusing!', art: () => isoCubes(stair3, { label: 'Staircase of 6 cubes' }) },

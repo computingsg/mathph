@@ -288,10 +288,10 @@ const t08 = {
   title: 'Clever Circle Perimeters II',
   intro: 'How much string to tie up a bundle of tins? How far does a rolling coin\'s center travel? Split the path into straight parts and curved parts, and the curved parts always add up to whole circles.',
   skills: ['Straight parts + curved parts', 'Rope around a bundle', 'Rolling paths'],
-  img: { src: 'img/p6/t08-banner.webp', alt: 'Shelves in a sari-sari store stacked with plain tins tied together with string, beside rolls of string on the counter' },
+  img: { src: 'img/p6/t08-banner.webp', alt: 'Shelves in a sari-sari store with groups of green tins tied together with string, above three coils of string on the counter' },
   explore: {
     setup: 'Hadji Omar at his sari-sari store ties Milo tins together with string for a promo. Each tin has a diameter of <b>10 cm</b>. How much string does he need to go once around a row of <b>4 tins</b>? (π = 3.14, ignore the knot)',
-    img: { src: 'img/p6/t08-explore.webp', alt: 'Hadji Omar, in a black kopiah, ties four green tins in a row with string at his shop counter while Tala watches' },
+    img: { src: 'img/p6/t08-explore.webp', alt: 'Hadji Omar, in a dark cap, ties four green tins in a row with string at his shop counter while Tala watches' },
     art: () => bundle([[0, 0], [1, 0], [2, 0], [3, 0]], 10, 'Four tins in a row with a string tied tightly around them'),
     steps: [
       { who: 'chloe', mood: 'think', text: 'The string has straight bits along the top and bottom, and curvy bits at the two ends.' },
@@ -356,10 +356,10 @@ const t09 = {
   title: 'Clever Circle Areas I',
   intro: 'Many curvy shapes are just circles, semicircles or quarter circles with pieces added or taken away. Find the simple shapes hiding inside, then add or subtract.',
   skills: ['Area of a circle', 'Add and subtract shapes', 'The leaf shape'],
-  img: { src: 'img/p6/t09-banner.webp', alt: 'Tala paints at the Sinulog festival in Cebu City beside four tiles with circle, petal, ring and leaf patterns, as dancers in red and gold perform.' },
+  img: { src: 'img/p6/t09-banner.webp', alt: 'Tala stands by an easel at the Sinulog festival in Cebu City beside four tiles with circle, petal, ring and leaf patterns, as dancers in red and gold hold candles.' },
   explore: {
     setup: 'For a Sinulog festival art contest in Cebu City, Tala is designing a painted tile. It is a <b>10 cm</b> square with two quarter circles, centered at opposite corners. Where they overlap is a leaf shape, which she will paint green. What is the area of the leaf? (π = 3.14)',
-    img: { src: 'img/p6/t09-explore.webp', alt: 'Tala paints a green leaf shape on a square tile at an art lesson while classmates work behind her' },
+    img: { src: 'img/p6/t09-explore.webp', alt: 'Tala paints a green leaf shape from corner to corner on a square white tile' },
     art: () => leaf(10),
     steps: [
       { who: 'chloe', mood: 'think', text: 'The leaf is curvy on both sides. There is no formula for a leaf!' },
@@ -491,7 +491,7 @@ const t11 = {
   title: 'Surface Area of Cylinders and Cones',
   intro: 'Peel the label off a tin and lay it flat: it is a rectangle! A cylinder\'s surface is one rectangle and two circles. A cone\'s surface opens into a fan shape and a circle.',
   skills: ['Nets of cylinders and cones', 'Curved surface', 'Total surface area'],
-  img: { src: 'img/p6/t11-banner.webp', alt: 'A drum, pillars, tins and a party hat on a table, with one tin\'s label unrolled flat into a rectangle' },
+  img: { src: 'img/p6/t11-banner.webp', alt: 'A drum, tins and a party hat on a table, with one tin\'s label unrolled flat into a rectangle' },
   explore: {
     setup: 'At a sari-sari store, Amina peels the paper label off a Milo tin. The tin has a diameter of <b>10 cm</b> and a height of <b>12 cm</b>. How big is the label, and how much metal is the whole tin made of? (π = 3.14)',
     img: { src: 'img/p6/t11-explore.webp', alt: 'Amina peels a blue label off a tin at a sari-sari store counter while the smiling shopkeeper watches' },

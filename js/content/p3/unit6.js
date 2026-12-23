@@ -231,7 +231,7 @@ const L3 = {
   title: 'The Counting-Off Game',
   intro: 'Children sit in a ring and count off "1, 2, 1, 2, …" round and round. Whoever says <b>2</b> leaves the ring. The last one left wins. Where should you sit to win? Try small rings first and look for a pattern.',
   skills: ['Try small cases', 'Spot the pattern', 'Use the pattern for a big ring'],
-  img: { src: 'img/p3/l3-banner.webp', alt: 'Children sitting in a ring on a play mat at a birthday party in an apartment, with balloons and a cake, as some children get up and leave the ring laughing' },
+  img: { src: 'img/p3/l3-banner.webp', alt: 'Eight children at a birthday party: six sit in a ring on a round mat while two get up and leave it laughing' },
   explore: {
     setup: 'At Tala\'s birthday party, <b>10</b> children sit in a ring with name cards <b>1 to 10</b>. Starting from child 1, they count "1, 2, 1, 2, …" round and round. Everyone who says "2" leaves. Which card wins?',
     art: () => ring(10, { out: [2, 4, 6, 8, 10, 3, 7, 1, 9], win: 5, label: '10 children in a ring numbered 1 to 10. Children 1, 2, 3, 4, 6, 7, 8, 9 and 10 are crossed out and child 5 is the winner' }),

@@ -39,7 +39,7 @@ const t19 = {
   title: 'Give the Repeated Part a Name',
   intro: 'Some sums look scary because the numbers are huge or the same chunk keeps appearing. Give that chunk a <b>letter</b>, let the algebra tidy itself up, and the answer often falls out with almost no calculating.',
   skills: ['Spot the repeated part', 'Nearly equal numbers', 'Fractions inside fractions'],
-  img: { src: 'img/p6/t19-banner.webp', alt: 'Learners in a classroom look at a whiteboard covered in long sums, with some groups of digits circled in color; one boy holds a calculator.' },
+  img: { src: 'img/p6/t19-banner.webp', alt: 'Four learners look at a board where the same red box repeats in long rows; Amina holds up one red card and Kidlat holds a calculator.' },
   explore: {
     setup: 'Migo\'s calculator shows "Error" when he tries to compare<br><b>A</b> = 123 456 789 × 987 654 322 and <b>B</b> = 123 456 790 × 987 654 321.<br>Which is bigger, and by how much?',
     art: () => svg('0 0 340 200', `<rect x="8" y="8" width="324" height="184" rx="16" fill="#fff8e6" stroke="${INK}" stroke-width="2.5"/>`
@@ -111,7 +111,7 @@ const L3 = {
   img: { src: 'img/p6/l3-banner.webp', alt: 'Families order at a pizza shop counter where pizzas of three different sizes are on display, with a brick pizza oven behind.' },
   explore: {
     setup: 'For Tala\'s class party, a pizza shop in Iloilo offers a deal: <b>one 30 cm pizza</b> or <b>two 20 cm pizzas</b>, both for <b>₱240</b>. Which gives more pizza?',
-    img: { src: 'img/p6/l3-explore.webp', alt: 'At a class party, Tala looks thoughtfully at one big pizza and two smaller pizzas in their boxes while Kidlat measures across a pizza with a ruler.' },
+    img: { src: 'img/p6/l3-explore.webp', alt: 'At a class party, Tala looks thoughtfully at one big pizza and two smaller pizzas in their boxes while Kidlat sits beside her.' },
     art: () => pizzas([30, 20, 20], { s: 4 }),
     steps: [
       { who: 'arjun', text: 'Two pizzas: 20 + 20 = 40 cm. That\'s more than 30 cm, so two pizzas win!' },

@@ -21,7 +21,7 @@ const D1 = {
   img: { src: 'img/p4/d1-banner.webp', alt: 'Rain pours on a Manila street with a tricycle and palm trees while Migo and Amina check a clear rain gauge from a covered porch.' },
   explore: {
     setup: 'Migo\'s family wants to hold a big outdoor reunion in <b>Manila</b>. Which months are usually dry? Migo finds PAGASA\'s <b>long-term average</b> rainfall for each month, rounded to the nearest 10 mm.',
-    img: { src: 'img/p4/d1-explore.webp', alt: 'Migo and his lola look out of the window at the rain, with paper and colored pencils on the table.' },
+    img: { src: 'img/p4/d1-explore.webp', alt: 'Migo and his lola sit by the window while it rains, with paper and colored pencils on the table.' },
     art: () => rainTable,
     steps: [
       { who: 'weiming', mood: 'think', text: 'Rain is measured in <b>millimeters</b>. 250 mm in June means that all of June\'s rain would stand 250 mm deep, if none of it flowed away. That is almost as deep as my 30 cm ruler is long!' },

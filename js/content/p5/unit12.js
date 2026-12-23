@@ -22,7 +22,7 @@ const t26 = {
   skills: ['Worst case', 'Guarantees', 'Making "boxes"'],
   img: { src: 'img/p5/t26-banner.webp', alt: 'A boy reaching into a bunutan (lucky dip) box of colored balls at a school fair while friends cheer' },
   explore: {
-    img: { src: 'img/p5/t26-explore.webp', alt: 'A sleepy boy in school uniform searching a drawer of white and black socks with a flashlight' },
+    img: { src: 'img/p5/t26-explore.webp', alt: 'Migo, sleepy in his pajamas, searches a drawer of white and black socks with a flashlight' },
     setup: 'It is early morning and the light in Migo\'s room is broken. His drawer has <b>5 white</b> and <b>5 black</b> school socks, all mixed up. How many socks must he take out to be <b>sure</b> of getting a matching pair?',
     art: () => socks([[5, '#ffffff'], [5, '#333a48']]),
     steps: [

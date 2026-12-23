@@ -113,7 +113,7 @@ const t16 = {
   skills: ['Head start', 'Difference in speed', 'Laps on a track'],
   img: { src: 'img/p5/t16-banner.webp', alt: 'A boy on a bicycle catching up with his sister as she walks to school along a covered walkway' },
   explore: {
-    img: { src: 'img/p5/t16-explore.webp', alt: 'Kidlat and his dad run on a red track among the pine trees of Baguio, with Dad in front.' },
+    img: { src: 'img/p5/t16-explore.webp', alt: 'Kidlat and his dad run on a red track among the pine trees of Baguio; Dad is just overtaking him.' },
     setup: 'Kidlat and his dad run on the <b>400 m</b> track at the Baguio Athletic Bowl. They start together at the same spot, running the same way. Dad runs at <b>250 m/min</b> and Kidlat at <b>200 m/min</b>. When does Dad first lap Kidlat (catch him from behind)?',
     steps: [
       { who: 'arjun', mood: 'think', text: 'We start together… so how can he "catch" me?' },

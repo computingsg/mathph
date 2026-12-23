@@ -33,7 +33,7 @@ const t24 = {
   title: 'Counting Shapes',
   intro: 'How many rectangles hide in a grid? Counting them one by one is easy to get wrong. A rectangle is fixed by choosing its <b>side-to-side</b> part and its <b>up-and-down</b> part. Count the choices for each and <b>multiply</b>.',
   skills: ['Count segments: 1 + 2 + 3 + …', 'Rectangles = across × up', 'Rectangles through a marked square'],
-  img: { src: 'img/p3/t24-banner.webp', alt: 'A boy draws colored rectangles on squared paper while a girl beside him points at a chocolate bar divided into squares' },
+  img: { src: 'img/p3/t24-banner.webp', alt: 'A girl looks at colored rectangles on squared paper while a boy beside her points at a chocolate bar divided into squares' },
   explore: {
     setup: 'Tala\'s classroom window has <b>3</b> panes across and <b>2</b> panes up. How many rectangles (including squares) can she find in the window?',
     art: () => grid(3, 2, { hl: [1, 0, 3, 1], label: 'A grid 3 squares wide and 2 tall, with one 2 by 1 rectangle shaded' }),

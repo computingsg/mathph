@@ -46,7 +46,7 @@ const t24 = {
   title: 'Coloring Maps',
   intro: 'Color a map so that neighboring regions are always different colors. How many ways can you do it? Color one region at a time, count the choices at each step, and <b>multiply</b>.',
   skills: ['Multiplication principle', 'Order of coloring', 'Splitting into cases'],
-  img: { src: 'img/p5/t24-banner.webp', alt: 'Learners coloring a large map with crayons at a table' },
+  img: { src: 'img/p5/t24-banner.webp', alt: 'Four learners at a table with a large map of six colored regions; one holds crayons' },
   explore: {
     img: { src: 'img/p5/t24-explore.webp', alt: 'Learners and their teacher by four flower beds, each with flowers of a different color' },
     setup: 'During Brigada Eskwela, the school\'s Environment Club in Tagaytay is planting the school garden together, bayanihan style. It has four beds, A, B, C and D. Beds that share a border must have <b>different</b> flower colors. There are <b>4</b> colors to choose from. In how many ways can the club choose the colors?',

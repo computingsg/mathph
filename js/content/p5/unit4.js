@@ -152,7 +152,7 @@ const t13 = {
   skills: ['Working backwards', 'Remainders', 'Key positions'],
   img: { src: 'img/p5/t13-banner.webp', alt: 'A lolo and his grandson play sungka at a school fair while other children cheer them on.' },
   explore: {
-    img: { src: 'img/p5/t13-explore.webp', alt: 'Two children playing a take-away game with a pile of candies at a school fair booth' },
+    img: { src: 'img/p5/t13-explore.webp', alt: 'Two children playing a take-away game with a row of ice-cream sticks at a school fair booth; the boy picks up two sticks' },
     setup: 'At the school fair, Paolo runs a game booth to raise money for a children\'s charity. There are <b>30 ice-cream sticks</b>. Two players take turns removing <b>1, 2 or 3</b> sticks. Whoever takes the <b>last stick</b> wins a prize. Paolo always seems to win… what is his secret?',
     steps: [
       { who: 'aisyah', mood: 'think', text: 'Let\'s work backwards. If it is my turn and there are 1, 2 or 3 sticks left, I take them all and win. But if <b>4</b> are left, whatever I take (1, 2 or 3), my opponent takes the rest. 4 is a <b>losing</b> number for whoever must move!' },

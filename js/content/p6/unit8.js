@@ -23,7 +23,7 @@ const t21 = {
   img: { src: 'img/p6/t21-banner.webp', alt: 'Tito Bong and three children mark out a chicken run with bamboo posts and string in a barangay garden while hens peck around them.' },
   explore: {
     setup: 'Tito Bong has <b>36 m</b> of fencing for a rectangular chicken run at the community garden in their barangay in Cagayan de Oro. The sides must be whole numbers of meters. Which rectangle gives the chickens the <b>most</b> space?',
-    img: { src: 'img/p6/t21-explore.webp', alt: 'Kidlat and Amina kneel on the grass tying ropes to wooden pegs, laying out one long thin rectangle and one square, while chickens watch.' },
+    img: { src: 'img/p6/t21-explore.webp', alt: 'Kidlat and Amina kneel on the grass beside a long thin rectangle and a square marked with ropes and pegs, while two hens watch.' },
     steps: [
       { who: 'arjun', mood: 'think', text: 'The perimeter is 36 m, so length + width = 18 m. Let\'s try some.' },
       { who: 'aisyah', text: '17 × 1 = 17 m². 14 × 4 = 56 m². 12 × 6 = 72 m². 10 × 8 = 80 m². 9 × 9 = <b>81 m²</b>!',

@@ -38,10 +38,10 @@ const t23 = {
   title: 'Passing the Ball',
   intro: 'How many different ways can a ball travel between friends? Don\'t list every way. Make a <b>table</b>: after each pass, write how many ways the ball can be with each person. To fill in a box, <b>add up</b> the boxes of everyone who could have passed to that person.',
   skills: ['Ways after each pass', 'Add the ways from everyone else', 'Watch the rules'],
-  img: { src: 'img/p3/t23-banner.webp', alt: 'Learners pass balls to each other in a school gym while a PE teacher with a whistle and clipboard looks on' },
+  img: { src: 'img/p3/t23-banner.webp', alt: 'Four learners stand in a circle and pass a red ball on a covered school court while a PE teacher with a whistle and clipboard looks on' },
   explore: {
     setup: 'Migo, Amina and Tala pass a ball in PE. Nobody may keep the ball, so each pass goes to one of the other two. Migo starts. In how many ways can the ball be back with <b>Migo</b> after <b>4</b> passes?',
-    img: { src: 'img/p3/t23-explore.webp', alt: 'Migo, Amina and Tala stand in a triangle on a field passing a red ball, with dotted arrows showing the passes' },
+    img: { src: 'img/p3/t23-explore.webp', alt: 'Migo, Amina and Tala stand in a triangle on a field; Migo has just thrown a red ball to Amina' },
     art: () => wayTable(['Migo', 'Amina', 'Tala'], [[1, 0, 0], [0, 1, 1], [2, 1, 1], [2, 3, 3], [6, 5, 5]], { label: 'Table of ways: before any pass Migo 1; after pass 1: 0, 1, 1; pass 2: 2, 1, 1; pass 3: 2, 3, 3; pass 4: 6, 5, 5' }),
     steps: [
       { who: 'weiming', mood: 'think', text: 'Migo to Amina to Tala to… there are so many paths to list!' },
@@ -98,7 +98,7 @@ const L4 = {
   title: 'The Postman\'s Route',
   intro: 'A postman must walk along <b>every</b> street at least once and come back to the post office. Can he do it without walking any street twice? Count the streets meeting at each corner. If every corner has an <b>even</b> number, yes! Each <b>odd</b> corner needs to be joined to another odd corner by walking a street again — choose the <b>shortest</b> way.',
   skills: ['Odd and even corners', 'One-stroke drawings', 'Repeat the shortest streets'],
-  img: { src: 'img/p3/l4-banner.webp', alt: 'A mail carrier in a blue uniform hands a letter to a smiling lola over a bamboo fence, with gumamela flowers and a tricycle on the street.' },
+  img: { src: 'img/p3/l4-banner.webp', alt: 'A mail carrier in a blue uniform hands a letter to a smiling lola over a bamboo fence, with gumamela flowers behind her.' },
   explore: {
     setup: 'Mang Ramon, the mail carrier, starts at the post office. He must walk along all five streets on the map (lengths in hundreds of meters) and return to the post office. What is the shortest total distance?',
     art: () => graph(PO, POE, { start: 'P', odd: true, hl: [4], label: 'A map: post office to A 4, A to B 3, B to C 4, C to the post office 3, and a diagonal A to C 5. Corners A and C are odd and the diagonal is shown dashed, walked twice' }),

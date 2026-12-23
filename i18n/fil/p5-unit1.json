@@ -6,7 +6,7 @@
  "p5t01|skills.2": "Desimal na bahagi {x}",
  "p5t01|img.alt": "Inilalagay nina Lola Norhaya, Amina at Migo ang mga kakaning balot sa dahon sa maliliit na hinabing kahon sa bahay ng mga Maranao sa tabi ng Lawa ng Lanao.",
  "p5t01|explore.setup": "Malapit na ang Eid'l Fitr! Ang lola ni Amina sa Marawi, si Lola Norhaya, ay gumawa ng <b>50 rice cake</b> (kakanin). Eksaktong <b>6</b> ang laman ng bawat kahong pangregalo. Inilalagay ito nina Amina at Migo sa mga kahon para ibahagi sa mga kapitbahay.",
- "p5t01|explore.img.alt": "Isang lola at dalawang bata na naglalagay ng berdeng kakanin sa mga kahong tig-aanim sa mesa sa kusina, may nakasabit na hinabing katupat para sa Eid",
+ "p5t01|explore.img.alt": "Isang lola, si Amina at si Migo na naglalagay ng bilog na berdeng kakanin sa kahong pang-anim sa mesa sa kusina",
  "p5t01|explore.steps.0.text": "50 ÷ 6 = 8.333… Kung gayon, ilang kahon ang kaya nating <b>punuin nang buo</b>?",
  "p5t01|explore.steps.1.text": "Ang <b>buong bilang</b> lang sa 8.333… ang mahalaga: <b>8 punong kahon</b>. May bracket ang mga mathematician para dito. Isinusulat natin ang <span class=\"gx gw\">[</span>8.333…<span class=\"gx gw\">]</span> = 8 at sinasabing \"ang buong bahagi ng 8.333… ay 8\".",
  "p5t01|explore.steps.2.text": "Hindi ba pag-round off lang iyan? Nagiging 8 din ang 8.333… kapag ni-round off.",

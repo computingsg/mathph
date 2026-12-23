@@ -30,7 +30,7 @@ const t01 = {
   img: { src: 'img/p6/t01-banner.webp', alt: 'A view above and below the sea in Palawan: a child waves from a bangka while a diver swims far below with sea turtles and fish.' },
   explore: {
     setup: 'Amina and Tala are helping Tala\'s nanay at the neighborhood supermarket in Cebu City. The chiller for milk and tofu shows <b>4 °C</b>. The ice-cream freezer shows <b>−18 °C</b> (we say "negative eighteen" or "minus eighteen").',
-    img: { src: 'img/p6/t01-explore.webp', alt: 'Tala points at a frosty ice-cream freezer while Amina and Tala\'s nanay, pushing a cart, stand beside the milk chiller in a supermarket aisle' },
+    img: { src: 'img/p6/t01-explore.webp', alt: 'Tala points into an open freezer in a supermarket aisle while Amina and Tala\'s nanay stand behind her with a cart' },
     steps: [
       { who: 'chloe', mood: 'think', text: '18 is bigger than 4, so is −18 bigger than 4?' },
       { who: 'leo', mood: 'think', text: 'Which one is <b>colder</b>? The freezer! So −18 °C is the <b>lower</b> temperature. On a number line, numbers get bigger as you go <b>right</b>. Numbers below zero sit to the <b>left</b> of 0.',
@@ -109,7 +109,7 @@ const S1 = {
   img: { src: 'img/p6/s1-banner.webp', alt: 'Teams of learners at tables in a decorated school hall raise blank answer boards while a teacher at a lectern runs the quiz' },
   explore: {
     setup: 'It is the Grade 6 inter-class Quiz Bee in the school hall. A correct answer scores <b>+10</b>, a wrong answer scores <b>−5</b> and a pass scores 0. Every team starts at 0. Section 6-Mabini (Kidlat, Amina, Migo and Tala) has a shaky start, but they stay calm and keep going.',
-    img: { src: 'img/p6/s1-explore.webp', alt: 'Migo, Amina, Kidlat and Tala at their team table; Kidlat nervously holds up the answer board while Ma\'am Norhaya, the quizmaster, reads a question at the microphone' },
+    img: { src: 'img/p6/s1-explore.webp', alt: 'Migo, Amina, Kidlat and Tala at their team table; Amina nervously holds up the answer board while Ma\'am Norhaya, the quizmaster, reads a question at the microphone' },
     steps: [
       { who: 'arjun', mood: 'think', text: 'We got the first two questions wrong! 0 + (−5) + (−5) = <b>−10</b>. We are 10 points below zero!',
         art: () => board([['1', 'wrong', '−5', '−5'], ['2', 'wrong', '−5', '−10']]) },

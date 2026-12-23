@@ -200,7 +200,7 @@ const t16 = {
   title: 'Average',
   intro: 'Some stacks are tall and some are short. What if we shared everything out so that they were all the <b>same</b>? That fair-share level is called the <b>average</b>.',
   skills: ['Leveling out', 'Total = average × number', 'Rectangle models'],
-  img: { src: 'img/p4/t16-banner.webp', alt: 'Children sort drink cans into big baskets and sacks in a garden courtyard, beside a kariton, while a guard waves at the gate.' },
+  img: { src: 'img/p4/t16-banner.webp', alt: 'Migo, Tala and Kidlat sort drink cans into big baskets in a garden courtyard, beside a kariton, while a guard waves at the gate.' },
   art: t16art,
   explore: {
     setup: 'After a recycling drive at their condo building in Quezon City, four friends count the drink cans each of them collected: Amina <b>12</b>, Kidlat <b>7</b>, Tala <b>9</b> and Mei <b>8</b>.',

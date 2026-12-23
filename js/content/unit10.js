@@ -177,7 +177,7 @@ const t24 = {
     ${kid('chloe', { x: 296, y: 128, s: .55, pose: 'wave', flip: true })}`, 'Four friends lining up for a photo by Manila Bay near a big Ferris wheel, with Amina and Kidlat glued together in one block'),
   explore: {
     setup: 'After a morning at Rizal Park in Manila, Migo, Amina, Kidlat and Tala stop at a <b>carinderia</b> nearby. It sells a <b>₱50 lunch set</b>: choose 1 main (adobo, sinigang or pancit) and 1 drink (calamansi juice or sago\'t gulaman).',
-    img: { src: 'img/p4/t24-explore.webp', alt: 'Amina, Migo, Kidlat and Tala share lunch at a wooden table in a carinderia, with adobo, pancit and cold drinks, as a jeepney passes outside.' },
+    img: { src: 'img/p4/t24-explore.webp', alt: 'Amina, Migo, Kidlat and Tala share lunch at a wooden table in a carinderia, with plates of rice and cold drinks, as a jeepney passes outside.' },
     art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff6e4"/>
       <path d="M0 20 q0 -20 20 -20 h300 q20 0 20 20 v34 h-340z" fill="${TEAL}"/><path d="M0 54 h340" stroke="${INK}" stroke-width="3"/>
       ${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path d="M${i * 44 + 4} 54 q22 18 44 0" fill="#fff" ${S} stroke-width="2.5"/>`).join('')}

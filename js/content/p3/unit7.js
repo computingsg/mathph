@@ -61,7 +61,7 @@ const t17 = {
   title: 'Draw to Solve Tricky Sums',
   intro: 'What if a mystery number is multiplied <b>and</b> divided in the same sum, like □ × 5 − □ ÷ 3 = 42? Draw □ as a bar cut into <b>equal parts</b>, enough parts that every ÷ comes out exactly. Then turn each piece of the sum into "how many parts", and you can find one part.',
   skills: ['Cut □ into equal parts', 'Count parts for × and ÷', 'Find one part, then □'],
-  img: { src: 'img/p3/t17-banner.webp', alt: 'Learners in school uniform at a classroom bulletin board covered in colorful puzzle cards; a girl points at one while the others think' },
+  img: { src: 'img/p3/t17-banner.webp', alt: 'Four learners in school uniform think in front of a classroom bulletin board covered in colorful puzzle cards' },
   explore: {
     setup: 'Tala finds a puzzle on the class bulletin board: <b>□ × 2 + □ ÷ 3 = 35</b>. What number is □?',
     art: () => bars([{ name: '□', segs: parts(3) }, { name: '□ × 2', segs: parts(6) }, { name: '□ ÷ 3', segs: parts(1) }], { braces: [{ row: 0, from: 0, to: 3, text: '3 parts' }], label: 'A bar for the mystery number cut into 3 equal parts; □ × 2 is 6 parts and □ ÷ 3 is 1 part' }),
@@ -179,7 +179,7 @@ const t19 = {
   title: 'Age Problems',
   intro: 'The big secret of age problems: the <b>difference</b> between two people\'s ages <b>never changes</b>. Every year both get 1 year older. So draw the difference as a fixed gap and slide both bars together.',
   skills: ['The age gap stays the same', 'Both grow by the same years', 'Times + gap together'],
-  img: { src: 'img/p3/t19-banner.webp', alt: 'A three-generation family birthday party: grandparents, parents and children smile around a cake with candles and a plate of peach-shaped longevity buns' },
+  img: { src: 'img/p3/t19-banner.webp', alt: 'A three-generation family birthday party: grandparents, parents and children smile around a cake with candles and a big plate of long noodles' },
   explore: {
     setup: 'Tala is <b>9</b>. Her aunt laughs: "When you are as old as I am now, I will be <b>51</b>!" How old is her aunt now?',
     img: { src: 'img/p3/t19-explore.webp', alt: 'Tala and her aunt laugh together on a sofa as they look through a photo album' },
@@ -238,7 +238,7 @@ const t20 = {
   title: 'Repeating Patterns',
   intro: 'In a pattern that <b>repeats</b>, find one <b>group</b> (one full repeat). Then divide by the size of the group: the <b>remainder</b> tells you where you are inside the next group.',
   skills: ['Find one repeat', 'Divide and look at the remainder', 'Remainder 0 means the end of a group'],
-  img: { src: 'img/p3/t20-banner.webp', alt: 'Learners in costumes from different countries make crafts for United Nations Day: bead strings, paper flowers and paper chains on a table under bunting and lanterns' },
+  img: { src: 'img/p3/t20-banner.webp', alt: 'Five learners in costumes from different countries make bead strings and paper chains for United Nations Day' },
   explore: {
     setup: 'For United Nations Day, Amina strings beads in the pattern <b>red, yellow, blue, red, yellow, blue, …</b> What color is the <b>50th</b> bead?',
     art: () => beads(RYB, 12, { mark: true, label: 'A string of beads repeating red, yellow, blue, with dashed lines after every group of 3' }),
