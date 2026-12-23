@@ -42,7 +42,7 @@ const t02 = {
   title: 'Units of Length',
   intro: 'We measure short things in <b>centimeters</b> (cm) and long things in <b>meters</b> (m). <b>1 m = 100 cm</b>. A finger is about 1 cm wide; a big step is about 1 m. Always ask: does my answer make sense?',
   skills: ['Choose cm or m', '1 m = 100 cm', 'Check that it makes sense'],
-  img: { src: 'img/p2/t02-banner.webp', alt: 'Children in a classroom measuring things: two measure a desk with a ruler and two boys stretch a tape measure up a doorway.' },
+  img: { src: 'img/p2/t02-banner.webp', alt: 'Children in a classroom measuring things: two measure a desk with a ruler and two stretch a tape measure up a doorway.' },
   explore: {
     setup: 'Kidlat writes in his diary: "My pencil is <b>15 m</b> long and my classroom door is <b>2 cm</b> tall." Tala laughs. What has Kidlat mixed up?',
     img: { src: 'img/p2/t02-explore.webp', alt: 'Kidlat writes carefully in his diary while Tala, beside him, laughs.' },

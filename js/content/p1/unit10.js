@@ -13,7 +13,7 @@ const CZ = {
   explore: {
     title: 'Which Tool?',
     setup: 'At Rizal Park in Manila, Tala and Migo collect <b>16</b> leaves altogether. Tala has <b>4 more</b> than Migo. Then Tala gives Migo some leaves so that they have the <b>same</b>. How many does she give him?',
-    img: { src: 'img/p1/cz-explore.webp', alt: 'In a garden at Rizal Park, Tala holds a bunch of leaves while Migo kneels beside a basket of leaves.' },
+    img: { src: 'img/p1/cz-explore.webp', alt: 'Under a big tree in the park, Tala holds a bunch of leaves while Migo kneels beside a basket of leaves.' },
     art: () => bars([{ name: 'Migo', segs: [U(6, '#2ea35f', '?')] }, { name: 'Tala', segs: [U(6, '#2ea35f', '?'), U(2, '#ee4b38'), U(2, '#ffd27a')] }], { u: 24, braces: [{ row: 1, from: 6, to: 10, text: '4 more', top: true }], label: 'Bar model: Migo one part; Tala one part and 4 more; 16 altogether' }),
     steps: [
       { who: 'leo', mood: 'teach', text: '1. Understand. We know the total and the difference. We want the number she gives.' },

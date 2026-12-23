@@ -179,7 +179,7 @@ const t11 = {
   title: 'Moving Cubes',
   intro: 'To change one shape into another by <b>moving</b> cubes, first count the cubes to decide what the new shape will be. Then keep as many cubes as possible <b>where they are</b>. Only move the cubes that are in the wrong place.',
   skills: ['Count the cubes', 'Pick the target shape', 'Keep what fits'],
-  img: { src: 'img/p2/t11-banner.webp', alt: 'Four learners build towers with colored toy bricks at a table while their teacher leans in to watch.' },
+  img: { src: 'img/p2/t11-banner.webp', alt: 'Four learners build towers with colored cubes at a table while their teacher leans in to watch.' },
   explore: {
     setup: 'Migo has built this wall of 6 cubes. He wants a neat <b>rectangle</b> wall instead. What is the <b>smallest</b> number of cubes he must move?',
     art: () => isoCubes(wall([2, 2, 1, 1]), { label: 'A wall of 6 cubes one deep: towers 2, 2, 1 and 1 high', maxw: 240 }),
@@ -236,7 +236,7 @@ const L2 = {
   img: { src: 'img/p2/l2-banner.webp', alt: 'On the school stage at a talent show, Kidlat holds up a sheet of paper with a dragon drawing while classmates in the audience clap and cheer.' },
   explore: {
     setup: 'At a school talent show, Kidlat cuts a <b>square hole</b> in a sheet of paper. He holds up a metal ring that is <b>wider</b> than the hole. "I will pass this ring through the hole without tearing the paper!" How can he do it?',
-    img: { src: 'img/p2/l2-explore.webp', alt: 'On stage, Kidlat holds up a metal ring in one hand and a sheet of paper with a small square hole in the other, while Amina in the audience looks puzzled.' },
+    img: { src: 'img/p2/l2-explore.webp', alt: 'On stage, Kidlat holds up a metal ring in one hand and a sheet of paper with a square hole, a little narrower than the ring, in the other, while Amina in the audience looks puzzled.' },
     steps: [
       { who: 'aisyah', mood: 'think', text: 'The ring is wider than every side of the hole. It can\'t possibly fit!' },
       { who: 'leo', mood: 'teach', text: 'Watch the trick. Kidlat folds the paper in half along a line through two corners of the square. The hole becomes a triangle on the fold.' },

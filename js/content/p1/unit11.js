@@ -13,7 +13,7 @@ const D1 = {
   title: 'Our Favorite Fruit',
   intro: 'Want to know what your class likes best? Ask everyone, then draw one picture for each answer. A <b>picture graph</b> lets you see the winner at once!',
   skills: ['Ask and record', 'Read a picture graph', 'Compare'],
-  img: { src: 'img/p1/d1-banner.webp', alt: 'At recess, Amina stands by a table of mangoes, bananas and calamansi while her classmates line up, some of them holding a fruit.' },
+  img: { src: 'img/p1/d1-banner.webp', alt: 'At recess, Amina stands by a table of mangoes, bananas and calamansi while five classmates line up; two of them hold a fruit.' },
   explore: {
     setup: 'Amina asks <b>12</b> classmates, "What is your favorite fruit?" Each child picks <b>one</b>: mango, banana or calamansi. How can she show all the answers?',
     img: { src: 'img/p1/d1-explore.webp', alt: 'Amina and Kidlat sit on the classroom floor and place fruit cards in neat rows.' },

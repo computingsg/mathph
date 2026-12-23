@@ -105,10 +105,10 @@ const t18 = {
   title: 'Climbing Stairs',
   intro: 'From level 1 to level 3, you climb <b>2</b> flights of stairs, not 3! The number of flights = top level − bottom level. Like the gaps between trees, the <b>flights</b> are what take time and steps.',
   skills: ['Flights = top − bottom', 'Time per flight', 'Work it out for any level'],
-  img: { src: 'img/p2/t18-banner.webp', alt: 'A cut-away condo building with star parols: the elevator is closed off with a barrier and cones, so residents climb the stairs with vegetables, orchids and a covered dish.' },
+  img: { src: 'img/p2/t18-banner.webp', alt: 'A cut-away condo building with star parols: the elevator is closed off with a barrier and cones, so residents climb the stairs with vegetables, a potted plant and a covered dish.' },
   explore: {
     setup: 'The elevator in Migo\'s condo building in Quezon City is being repaired. He walks up from level <b>1</b> to level <b>4</b> in <b>6</b> minutes. He is bringing his Lola, who lives on level 7, a pack of pancit for lunch. At the same speed, how long will it take him to walk from level 1 to level <b>7</b>?',
-    img: { src: 'img/p2/t18-explore.webp', alt: 'Migo, hot and tired in his school uniform, checks his watch on the stair landing of his condo building while sparrows sit on the ledge.' },
+    img: { src: 'img/p2/t18-explore.webp', alt: 'Migo, hot and tired with his school bag on his back, checks his watch on the stair landing of his condo building.' },
     art: () => floors(7, { mark: [1, 4, 7], label: 'A staircase from level 1 to level 7: 3 flights to level 4 and 6 flights to level 7' }),
     steps: [
       { who: 'weiming', mood: 'think', text: 'Level 4 in 6 minutes… so each level takes 6 ÷ 4 minutes?' },
@@ -153,10 +153,10 @@ const t19 = {
   title: 'Cutting Logs',
   intro: 'Cutting a log <b>once</b> makes <b>2</b> pieces. Each extra cut adds one more piece, so <b>pieces = cuts + 1</b> and <b>cuts = pieces − 1</b>. If each cut takes the same time, the total time depends on the number of <b>cuts</b>.',
   skills: ['Pieces = cuts + 1', 'Time per cut', 'Draw the log'],
-  img: { src: 'img/p2/t19-banner.webp', alt: 'Young scouts set up camp among tents in a green park: one hammers in a tent peg, one carries firewood to a stone fire ring, and a stack of logs waits nearby.' },
+  img: { src: 'img/p2/t19-banner.webp', alt: 'Young scouts set up camp among tents and coconut palms: one hammers in a tent peg, one carries firewood to a stone fire ring, and a stack of logs waits nearby.' },
   explore: {
     setup: 'For a school scout campfire, a scout leader saws a log into <b>4</b> pieces. Each cut takes <b>3</b> minutes. How long does she spend sawing?',
-    img: { src: 'img/p2/t19-explore.webp', alt: 'At a campsite a woman scout leader saws a log on a sawhorse while Amina and Kidlat, in scout uniforms, watch; three cut pieces lie on the ground.' },
+    img: { src: 'img/p2/t19-explore.webp', alt: 'At a campsite a woman scout leader saws a log on a sawhorse while Amina and Kidlat, in scout neckerchiefs, watch; three cut pieces lie on the ground.' },
     art: () => logCuts(3, { label: 'A log with 3 cut lines, making 4 pieces' }),
     steps: [
       { who: 'aisyah', mood: 'think', text: '4 pieces × 3 minutes = 12 minutes?' },
@@ -201,10 +201,10 @@ const S2 = {
   title: 'Counting Oranges in 3s, 5s and 7s',
   intro: 'Nearly 1700 years ago, a Chinese math book asked: "There are some things. Counting in 3s leaves 2. Counting in 5s leaves 3. Counting in 7s leaves 2. How many things?" You can solve it by <b>listing</b> the numbers that fit each clue and finding the <b>first</b> number on every list.',
   skills: ['Left over when grouping', 'List the numbers that fit', 'Find the number on every list'],
-  img: { src: 'img/p2/s2-banner.webp', alt: 'A family visits the grandparents at Chinese New Year: the children offer mandarin oranges and receive ang pao (red envelopes), with a bowl of oranges and festive snacks on the table.' },
+  img: { src: 'img/p2/s2-banner.webp', alt: 'A family visits the grandparents at Chinese New Year: the children offer mandarin oranges and receive ang pao (red envelopes), with a bowl of oranges and a round tikoy on the table.' },
   explore: {
     setup: 'Before Chinese New Year, Migo\'s grandmother, Ama Lim, packs mandarin oranges. "If I pack them in <b>3s</b>, <b>2</b> are left over. In <b>5s</b>, <b>3</b> are left over. In <b>7s</b>, <b>2</b> are left over. I have fewer than 50." How many oranges does she have?',
-    img: { src: 'img/p2/s2-explore.webp', alt: 'Migo and his grandmother pack mandarin oranges from a big basket into red net bags, with small groups of oranges left on the table.' },
+    img: { src: 'img/p2/s2-explore.webp', alt: 'Migo and his grandmother pack mandarin oranges from a big basket into red net bags, with two oranges left on the table.' },
     art: () => groupsOf(23, 5, { label: '23 oranges in groups of 5: 4 groups with 3 left over' }),
     steps: [
       { who: 'weiming', mood: 'think', text: 'Three clues at once! Where do I start?' },

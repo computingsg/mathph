@@ -30,7 +30,7 @@ const t04 = {
   title: 'What × and ÷ Mean',
   intro: '<b>×</b> is a quick way to add <b>equal groups</b>: 4 groups of 3 is 3 + 3 + 3 + 3 = 4 × 3 = 12. <b>÷</b> undoes it. It can mean <b>sharing equally</b> (12 shared by 4 is 3 each) or <b>making groups</b> (how many 3s are in 12? 4).',
   skills: ['Equal groups', 'Rows and columns', 'Sharing and grouping'],
-  img: { src: 'img/p2/t04-banner.webp', alt: 'A tita in her kitchen uses tongs to pack empanadas from a big basket into paper boxes.' },
+  img: { src: 'img/p2/t04-banner.webp', alt: 'A tita in her kitchen uses tongs to pack empanadas from a big basket into four paper boxes.' },
   explore: {
     setup: 'Tala\'s Tita in Cebu City packs empanadas into boxes for her Christmas handaan with the neighbors. There are <b>4</b> boxes and each box holds <b>3</b> empanadas. How many empanadas are there? Then the <b>12</b> empanadas are shared equally by <b>4</b> children. How many does each child get?',
     img: { src: 'img/p2/t04-explore.webp', alt: 'In a home decorated for Christmas, Tita shares empanadas onto plates while four excited children from the neighborhood wait around the dining table.' },
@@ -91,7 +91,7 @@ const t05 = {
   title: 'Parentheses Go First',
   intro: 'When a number sentence has more than one sign, follow the rules. Work out what is inside <b>parentheses ( )</b> first. Then do <b>×</b> and <b>÷</b>, from left to right. Then do <b>+</b> and <b>−</b>, from left to right. Big <b>square brackets [ ]</b> go around parentheses: do the parentheses first, then the square ones.',
   skills: ['Parentheses first', '× and ÷ before + and −', 'Left to right'],
-  img: { src: 'img/p2/t05-banner.webp', alt: 'A girl points at a blank whiteboard while a puzzled boy scratches his head and classmates watch from their desks.' },
+  img: { src: 'img/p2/t05-banner.webp', alt: 'A girl points at a blank green board while a puzzled boy scratches his head and classmates watch from their desks.' },
   explore: {
     setup: 'Kidlat and Tala both work out <b>20 − 4 × 3</b>. Kidlat gets <b>48</b>. Tala gets <b>8</b>. Who is right?',
     img: { src: 'img/p2/t05-explore.webp', alt: 'Kidlat scratches his head over his workbook while Tala smiles and points at her own working on the next desk.' },

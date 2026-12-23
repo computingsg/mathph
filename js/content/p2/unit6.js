@@ -57,7 +57,7 @@ const t12 = {
   img: { src: 'img/p2/t12-banner.webp', alt: 'Two kids do math homework at a kitchen table with a plate of kakanin (sapin-sapin and puto) between them.' },
   explore: {
     setup: 'Migo spilled pandan jam on his homework! In this multiplication, two digits are hidden. What are A and B?',
-    img: { src: 'img/p2/t12-explore.webp', alt: 'Migo spreads his hands in dismay at green pandan jam smeared across his open notebook, with jam on toast and a jar of pandan jam on a plate beside it.' },
+    img: { src: 'img/p2/t12-explore.webp', alt: 'Migo spreads his hands in dismay at green pandan jam smeared across his open notebook, with a jar of pandan jam on one side and jam on toast on the other.' },
     art: () => column(['2A', '3', 'B9'], '×', { label: 'Column multiplication: 2 A times 3 equals B 9' }),
     steps: [
       { who: 'weiming', mood: 'think', text: 'A × 3 must end in 9. Which number times 3 ends in 9?' },
@@ -116,10 +116,10 @@ const t13 = {
   title: 'Missing Digits in Division',
   intro: 'Every division has a matching multiplication: if <b>□ ÷ 4 = 12</b>, then <b>□ = 12 × 4</b>. Use this to find missing numbers. When digits are missing, try the times table and check each one.',
   skills: ['Turn ÷ into ×', 'Try the times table', 'Check by dividing'],
-  img: { src: 'img/p2/t13-banner.webp', alt: 'A teacher gestures at a blank whiteboard while her learners sit at their desks, thinking hard.' },
+  img: { src: 'img/p2/t13-banner.webp', alt: 'A teacher gestures beside a blank green board while her learners sit at their desks, thinking hard.' },
   explore: {
     setup: 'Amina\'s teacher, Teacher Norhaya, writes a puzzle on the board: <b>4A ÷ 3 = 1B</b>. A and B are digits. What could they be? There is more than one answer!',
-    img: { src: 'img/p2/t13-explore.webp', alt: 'Amina holds a marker and thinks while her teacher in a pink hijab points to the blank whiteboard.' },
+    img: { src: 'img/p2/t13-explore.webp', alt: 'Amina holds a marker and thinks while her teacher in a cream hijab points to the blank whiteboard.' },
     steps: [
       { who: 'aisyah', mood: 'think', text: '4A is a number in the 40s. It must divide exactly by 3.' },
       { who: 'leo', mood: 'teach', text: 'Turn it round: <b>1B × 3 = 4A</b>. Which numbers from 10 to 19, times 3, land in the 40s?' },
@@ -164,7 +164,7 @@ const t14 = {
   title: 'Fill in the Signs',
   intro: 'In these puzzles, the numbers are given but the <b>signs</b> are missing. Decide where to put <b>+</b>, <b>−</b>, <b>×</b> or <b>÷</b> to make the answer right. Look at the size of the answer first: a big answer may need ×, a small one may need −.',
   skills: ['Look at the size of the answer', 'Try and adjust', 'Use the odd/even rule'],
-  img: { src: 'img/p2/t14-banner.webp', alt: 'Four kids sit cross-legged on a round rug playing a card game, with blank cards laid out between them.' },
+  img: { src: 'img/p2/t14-banner.webp', alt: 'Four kids sit cross-legged on a round woven mat playing a card game, with blank cards laid out between them.' },
   explore: {
     setup: 'Kidlat writes <b>1 2 3 4 5</b> on the whiteboard and asks: "Put + or − between the numbers to make <b>5</b>." How can it be done?',
     img: { src: 'img/p2/t14-explore.webp', alt: 'Kidlat stands at the whiteboard holding a marker and grins as Migo, Amina and Tala think hard at their table.' },
@@ -222,7 +222,7 @@ const t15 = {
   img: { src: 'img/p2/t15-banner.webp', alt: 'Tala and a friend climb a hillside stairway above the sea in Cebu City beside a mural of repeating suns, waves and triangles; the boy points at the pattern.' },
   explore: {
     setup: 'Tala sees these numbers on the steps of a painted hillside stairway near her home in Cebu City: <b>2, 5, 8, 11, 14, ?</b> What comes next? Then she sees another: <b>1, 2, 4, 7, 11, ?</b>',
-    img: { src: 'img/p2/t15-explore.webp', alt: 'Tala stands on the staircase of an apartment building, finger on her chin, studying a wall mural of painted steps, arches and spotted balls.' },
+    img: { src: 'img/p2/t15-explore.webp', alt: 'Tala stands on a hillside stairway with steps painted in repeating colors, finger on her chin, beside a wall mural of arches and spotted balls.' },
     steps: [
       { who: 'chloe', mood: 'think', text: 'From 2 to 5 is +3. From 5 to 8 is +3. From 8 to 11 is +3!' },
       { who: 'leo', mood: 'teach', text: 'So the rule is <b>add 3</b>. 14 + 3 = <b>17</b>.' },
@@ -266,7 +266,7 @@ const t16 = {
   title: 'Shapes That Stand for Numbers',
   intro: 'Sometimes shapes hide numbers. The <b>same shape</b> is always the <b>same number</b>. Find the easiest shape first, then <b>put its value in</b> (substitute) to find the others. Sometimes a whole group of shapes can be swapped at once.',
   skills: ['Start with the easiest line', 'Substitute the value', 'Swap a whole group'],
-  img: { src: 'img/p2/t16-banner.webp', alt: 'Two children lie on a rug coloring a big activity book of stars, hearts, triangles and circles, with crayons spread beside them.' },
+  img: { src: 'img/p2/t16-banner.webp', alt: 'Two children lie on a woven mat with a big activity book of stars, hearts, triangles and circles, with crayons spread beside them.' },
   explore: {
     setup: 'Migo finds this puzzle in a magazine. What number is each shape?',
     art: () => shapeSum([[[S('star'), S('star'), S('star'), S('star'), S('star')], 25], [[S('star'), S('tri', '×')], 15], [[S('star'), S('ci'), S('tri')], 15]], { label: 'Five stars add up to 25. A star times a triangle is 15. A star plus a circle plus a triangle is 15.' }),
@@ -328,7 +328,7 @@ const L3 = {
   img: { src: 'img/p2/l3-banner.webp', alt: 'Three young detectives with magnifying glasses study a trail of paw prints in the sand on a beach, with a bucket of shells and a hermit crab nearby.' },
   explore: {
     setup: 'On a class field trip to a beach in Batangas, Amina\'s group plays a detective game. A trail of footprints in the sand leads to a hidden treasure box. Each footprint is <b>23 cm</b> long. About how tall is the person who hid the box?',
-    img: { src: 'img/p2/l3-explore.webp', alt: 'On a sandy beach, Amina points ahead as she and two boys follow a trail of shoe prints toward an old treasure chest under the coconut palms.' },
+    img: { src: 'img/p2/l3-explore.webp', alt: 'On a sandy beach, Amina points ahead as she and two boys follow a trail of footprints toward an old treasure chest under the coconut palms.' },
     art: () => footprint(23, { label: 'A footprint marked 23 cm long' }),
     steps: [
       { who: 'aisyah', mood: 'think', text: 'How can a footprint tell us someone\'s height?' },
@@ -377,7 +377,7 @@ const L4 = {
   img: { src: 'img/p2/l4-banner.webp', alt: 'A lush bird park with hornbills, cockatoos and parrots in the trees and ducks swimming in a pool below a waterfall.' },
   explore: {
     setup: 'At the bird park of Avilon Zoo in Rizal, Migo\'s class walks quietly so as not to frighten the birds. Their guide reads out a riddle: "<i>One bird, then one more, / three fours on the shore, / five sixes in the trees, / seven eights on the breeze.</i>" "There are exactly a hundred birds in this rhyme," she says. Can you find them?',
-    img: { src: 'img/p2/l4-explore.webp', alt: 'At the bird park a guide points up at hornbills and parrots in the trees as Migo and his classmates look up excitedly from the boardwalk.' },
+    img: { src: 'img/p2/l4-explore.webp', alt: 'At the bird park a guide points up at a hornbill and parrots in the trees as Migo and his classmates look up excitedly from the boardwalk.' },
     steps: [
       { who: 'weiming', mood: 'think', text: 'I only see small numbers: 1, 3, 4, 5, 6, 7, 8. How can that be a hundred?' },
       { who: 'leo', mood: 'teach', text: '"One bird, then one more" is <b>1 + 1 = 2</b>. "Three fours" means <b>3 × 4 = 12</b>.' },

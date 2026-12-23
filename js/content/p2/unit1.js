@@ -43,7 +43,7 @@ const t01 = {
   title: 'Odd and Even Numbers',
   intro: 'A number is <b>even</b> if you can put that many things into <b>pairs</b> with none left over: 2, 4, 6, 8, 10, … A number is <b>odd</b> if there is always <b>1 left over</b>: 1, 3, 5, 7, 9, … To check a big number, look at its <b>ones digit</b>.',
   skills: ['Pair them up', 'Look at the ones digit', 'Odd and even rules'],
-  img: { src: 'img/p2/t01-banner.webp', alt: 'A class of learners walks in pairs, holding hands, along a school corridor behind their teacher.' },
+  img: { src: 'img/p2/t01-banner.webp', alt: 'Six learners walk in three pairs, holding hands, along a school corridor behind their teacher.' },
   explore: {
     setup: 'After a family party, there is a heap of tsinelas (slippers) by the front door. Migo picks up <b>11</b> slippers of the same kind. Can he put every slipper into a <b>pair</b>?',
     img: { src: 'img/p2/t01-explore.webp', alt: 'At the front door of his family\'s home in Quezon City, Migo puzzles over a pile of tsinelas while his Nanay and Lola look on.' },

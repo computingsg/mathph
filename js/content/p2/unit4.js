@@ -50,7 +50,7 @@ const t06 = {
   title: 'Split and Make Tens',
   intro: 'Numbers that end in <b>0</b> are easy to add and subtract. So <b>split</b> a number into easy parts, or <b>round</b> it to a nearby ten or hundred and then fix the difference. For example, 98 is 100 − 2, so <b>438 + 98 = 438 + 100 − 2</b>.',
   skills: ['Split into hundreds, tens and ones', 'Round, then fix', 'Make tens'],
-  img: { src: 'img/p2/t06-banner.webp', alt: 'In a bright school library a man carries in a box of new books to the librarian while learners read on beanbags.' },
+  img: { src: 'img/p2/t06-banner.webp', alt: 'In a bright school library a man carries in a box of new books to the librarian while three learners read on floor cushions.' },
   explore: {
     setup: 'The school library has <b>438</b> books. A parent donates <b>98</b> more. How many books are there now? Can you do it in your head?',
     img: { src: 'img/p2/t06-explore.webp', alt: 'Migo unpacks a box of new picture books while Amina puts them on the library shelf.' },
@@ -110,7 +110,7 @@ const t07 = {
   img: { src: 'img/p2/t07-banner.webp', alt: 'A teacher with a clipboard waves as learners with backpacks queue and climb aboard yellow school buses at the school gate.' },
   explore: {
     setup: 'Amina\'s class is going to the Manila Zoo. <b>3</b> buses each carry <b>14</b> learners. How many learners are going? She only knows her tables up to 10 × 3.',
-    img: { src: 'img/p2/t07-explore.webp', alt: 'Amina, holding a clipboard, points along a line of eight learners waiting beside the school buses.' },
+    img: { src: 'img/p2/t07-explore.webp', alt: 'Amina, holding a clipboard, points along a line of eight learners waiting beside a school bus.' },
     art: () => areaSplit(10, 4, 3, { label: 'A rectangle 14 wide and 3 tall split into a 10 by 3 part making 30 and a 4 by 3 part making 12' }),
     steps: [
       { who: 'aisyah', mood: 'think', text: '14 × 3 isn\'t in my tables. Do I have to add 14 + 14 + 14?' },
@@ -164,10 +164,10 @@ const t08 = {
   title: 'How Division Works',
   intro: 'To divide a bigger number, <b>split</b> it into parts that are easy to divide, divide each part, then <b>add</b> the answers. For example, 48 ÷ 2 = 40 ÷ 2 + 8 ÷ 2 = 20 + 4 = 24. Check by multiplying back: 24 × 2 = 48.',
   skills: ['Split into easy parts', 'Divide each part', 'Check by multiplying'],
-  img: { src: 'img/p2/t08-banner.webp', alt: 'Learners in PE shirts skip with ropes on the school field while their PE teacher watches.' },
+  img: { src: 'img/p2/t08-banner.webp', alt: 'Two learners in PE shirts jump over a long rope that two classmates turn on the school field, while their PE teacher claps.' },
   explore: {
     setup: '<b>2</b> classes share <b>48</b> skipping ropes equally for PE. How many ropes does each class get?',
-    img: { src: 'img/p2/t08-explore.webp', alt: 'In the school hall a girl hands out skipping ropes from a big basket to classmates while others start skipping.' },
+    img: { src: 'img/p2/t08-explore.webp', alt: 'On the covered court a girl hands out skipping ropes from a big basket to classmates while others start skipping.' },
     art: () => split(48, ['40', '8'], { label: '48 split into 40 and 8' }),
     steps: [
       { who: 'chloe', mood: 'think', text: '48 ÷ 2 is bigger than my tables go. Hmm.' },
@@ -221,10 +221,10 @@ const S1 = {
   title: 'The Magic Square Lantern',
   intro: 'A <b>magic square</b> is a grid of numbers where every <b>row</b>, every <b>column</b> and both <b>diagonals</b> add up to the <b>same total</b>. People have loved them for more than 2000 years. In a 3 × 3 square using 1 to 9, the magic total is <b>15</b> and the middle number is <b>5</b>.',
   skills: ['Find the magic total', 'Fill in missing numbers', 'Check every line'],
-  img: { src: 'img/p2/s1-banner.webp', alt: 'A Mid-Autumn night street in Binondo, Manila, hung with lanterns and a big glowing fish lantern; families with rabbit and dragon lanterns stroll past a mooncake stall.' },
+  img: { src: 'img/p2/s1-banner.webp', alt: 'A Mid-Autumn night street in Binondo, Manila, hung with lanterns and a big glowing fish lantern; children carry rabbit lanterns and families stroll past a mooncake stall.' },
   explore: {
     setup: 'At the Mid-Autumn (Mooncake) Festival in Binondo, Manila, Migo\'s Lolo hangs a lantern with a number puzzle on it. "Put 1 to 9 in the grid so that every row, column and diagonal adds up to the same number." Some numbers are already there. What are A, B and C?',
-    img: { src: 'img/p2/s1-explore.webp', alt: 'In old Binondo at night, Migo and his Lolo look up at a big glowing paper lantern marked with a 3 by 3 grid. Mooncakes and tea are on a small table, with a kalesa and a full moon behind.' },
+    img: { src: 'img/p2/s1-explore.webp', alt: 'In old Binondo at night, Migo and his Lolo look up at a big glowing paper lantern marked with a 3 by 3 grid. Mooncakes and a teapot are on a small table, and a full moon shines over the old houses.' },
     art: () => magic([8, 'A', 6, 3, 5, 'B', 4, 'C', 2], { label: 'A 3 by 3 magic square: top row 8, A, 6; middle row 3, 5, B; bottom row 4, C, 2' }),
     steps: [
       { who: 'chloe', mood: 'think', text: 'First I need to know the magic total.' },
@@ -286,7 +286,7 @@ const L1 = {
   title: 'Did Uncle Really Earn ₱15?',
   intro: 'When someone buys and sells the same thing several times, it is easy to get muddled. The trick is to add up <b>all the money that came in</b> and take away <b>all the money that went out</b>. Then the answer is clear.',
   skills: ['Money in, money out', 'Count each trade', 'Check with a table'],
-  img: { src: 'img/p2/l1-banner.webp', alt: 'At a misty tiangge in Baguio, a vendor in a sweater shows a boy an old toy robot. Woven cloth, wooden carvings, baskets and books cover the stalls.' },
+  img: { src: 'img/p2/l1-banner.webp', alt: 'At a tiangge among the pine trees of Baguio, a vendor in a sweater shows a boy an old toy robot. Woven cloth, wooden carvings and baskets are laid out on the ground.' },
   explore: {
     setup: 'At a weekend tiangge (flea market) in Baguio, Tito Ramon <b>buys</b> an old toy robot for <b>₱30</b> and <b>sells</b> it for <b>₱35</b>. Then he wants it back, so he <b>buys</b> it again for <b>₱40</b> and finally <b>sells</b> it for <b>₱45</b>. Tito Ramon says he earned ₱15. Tita Nena says he only earned ₱5. Who is right?',
     img: { src: 'img/p2/l1-explore.webp', alt: 'At a tiangge stall Tito Ramon proudly holds up an old toy robot while Tita Nena frowns over the bills in her hand and a boy looks up, puzzled.' },

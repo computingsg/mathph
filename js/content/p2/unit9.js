@@ -26,7 +26,7 @@ const t23 = {
   img: { src: 'img/p2/t23-banner.webp', alt: 'A night market under string lights: a vendor sells trays of colorful kakanin while a little girl points and her father holds a takeaway box, with barbecue sticks grilling nearby.' },
   explore: {
     setup: 'At the night market in Iloilo, Aling Nena sells <b>half</b> of her kakanin in the first hour. In the second hour she sells <b>half</b> of what is left. Now she has <b>4</b> kakanin left. How many did she start with?',
-    img: { src: 'img/p2/t23-explore.webp', alt: 'At the night market, smiling Aling Nena stands behind a tray with only four kakanin left, while Tala and Kidlat look at them; bundles of suman sit nearby.' },
+    img: { src: 'img/p2/t23-explore.webp', alt: 'At the night market, smiling Aling Nena stands behind a tray with only four kakanin left, while Tala and Kidlat look at them.' },
     art: () => flow([['sells half', '× 2'], ['sells half', '× 2']], 4, { label: 'Flow chart: a number, sell half, sell half again, gives 4; undo by doubling twice' }),
     steps: [
       { who: 'chloe', mood: 'think', text: 'Do I take half of 4? That gives 2… that can\'t be right, she had more at the start.' },
