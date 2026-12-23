@@ -36,7 +36,7 @@ const t05 = {
   title: 'Group to Add and Subtract',
   intro: 'Long sums get easy when you look for <b>friendly numbers</b>: numbers that add up to a round ten or hundred. You can move a number around a sum, as long as it keeps its own <b>+</b> or <b>−</b> sign.',
   skills: ['Friendly numbers', 'Move a number with its sign', 'Pair up a pattern'],
-  img: { src: 'img/p3/t05-banner.webp', alt: 'A class charity sale in a covered school hall, with learners running stalls of cookies, potted plants, crayons, drinks and books under colored bunting' },
+  img: { src: 'img/p3/t05-banner.webp', alt: 'A class charity sale on a covered court, with learners running stalls of cookies, potted plants, crayons, drinks and books under colored bunting' },
   explore: {
     setup: 'At the class charity sale, Kidlat adds up the money from five stalls: <b>₱37 + ₱26 + ₱63 + ₱74 + ₱45</b>. His calculator\'s battery is dead. Can he do it in his head?',
     art: () => pairArcs([37, 26, 63, 74, 45], [[0, 2], [1, 3]], { ops: ['+', '+', '+', '+'], label: '37 + 26 + 63 + 74 + 45 with arcs joining 37 with 63 and 26 with 74' }),

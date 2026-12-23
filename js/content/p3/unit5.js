@@ -83,7 +83,7 @@ const t10 = {
   title: 'Magic Number Shapes',
   intro: 'In a <b>number shape</b>, you place numbers in circles so that every line adds up to the same total. The secret is the circle where lines <b>meet</b>: it is counted in more than one line, so find it first.',
   skills: ['Find the shared circle', 'Total of all lines', 'Pair up what is left'],
-  img: { src: 'img/p3/t10-banner.webp', alt: 'Learners in a classroom games corner placing round cards into circles on a large mat shaped like a star and a triangle, while their teacher smiles' },
+  img: { src: 'img/p3/t10-banner.webp', alt: 'Three learners in a classroom games corner placing round cards on the circles of a large star-shaped mat, while their teacher smiles' },
   explore: {
     setup: 'For the class games corner, Kidlat puts the number cards <b>1 to 7</b> into the circles of this Y shape. Each line of 3 circles must add up to <b>12</b>. Which card goes in the middle?',
     art: () => numShape(Y.nodes, Y.lines, ['?', '', '', '', '', '', ''], { label: 'A Y shape of 7 circles: a middle circle with three arms of 2 circles each. The middle circle is marked with a question mark' }),
@@ -157,7 +157,7 @@ const t11 = {
   title: 'Reasoning with a Table',
   intro: 'Some puzzles give clues like "Tala is not the one who…". Draw a <b>table</b> with people down the side and choices across the top. Put <b>✗</b> for every "no", and <b>✓</b> when only one choice is left. Each row and each column gets exactly one ✓.',
   skills: ['Turn clues into ✗', 'One ✓ per row and column', 'Fill in the last one'],
-  img: { src: 'img/p3/t11-banner.webp', alt: 'A busy school canteen at recess, with learners lining up at a drinks counter for a chocolate drink, a pink drink and soy milk' },
+  img: { src: 'img/p3/t11-banner.webp', alt: 'Tala, Migo and Amina line up at the school canteen counter at recess, where three jugs hold a chocolate drink, a pink drink and soy milk' },
   explore: {
     setup: 'At recess, Kidlat, Tala and Migo each buy a different drink: <b>Milo</b>, <b>buko juice</b> or <b>soy milk</b>.<br>• Tala\'s drink is not soy milk.<br>• Kidlat sits with the buko juice drinker.<br>• Migo walked to the canteen with the buko juice drinker.<br>• Kidlat doesn\'t like soy milk.<br>Who bought which drink?',
     art: () => tickTable(['Kidlat', 'Tala', 'Migo'], ['Milo', 'buko', 'soy'], [['y', 'n', 'n'], ['n', 'y', 'n'], ['n', 'n', 'y']], { label: 'A reasoning table with Kidlat, Tala and Migo down the side and Milo, buko juice and soy milk across the top. Kidlat: Milo checked. Tala: buko juice checked. Migo: soy milk checked. All other boxes crossed' }),
@@ -223,7 +223,7 @@ const t12 = {
   title: 'Number Patterns',
   intro: 'A <b>number pattern</b> follows a rule. Look at the jump from each number to the next. If the jumps are messy, try looking at <b>every other number</b>, or check whether each number comes from the <b>two before it</b>.',
   skills: ['Find the jump', 'Every other number', 'Add the two before'],
-  img: { src: 'img/p3/t12-banner.webp', alt: 'Three kids hopping along a winding path of colorful round stepping stones of different sizes in a school garden, with a big acacia tree and an apartment building behind' },
+  img: { src: 'img/p3/t12-banner.webp', alt: 'Three kids hopping along a winding path of colorful round stepping stones of different sizes in a school garden, with a big acacia tree and the school building behind' },
   explore: {
     setup: 'Tarsi writes a number train on the whiteboard: <b>3, 8, 4, 10, 5, 12, ?, ?</b>. The numbers go up and down. What comes next?',
     art: () => seq([3, 8, 4, 10, 5, 12, '?', '?'], { label: 'The number train 3, 8, 4, 10, 5, 12 followed by two blank boxes' }),

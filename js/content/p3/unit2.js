@@ -45,10 +45,10 @@ const t03 = {
   title: 'Units of Area',
   intro: '<b>Area</b> is how much flat space a shape covers. We measure it by counting <b>unit squares</b>: a square 1 cm by 1 cm has an area of <b>1 square centimeter (1 cm²)</b>. A square 1 m by 1 m is <b>1 m²</b>.',
   skills: ['Counting unit squares', 'cm² and m²', 'Choosing the right unit'],
-  img: { src: 'img/p3/t03-banner.webp', alt: 'Learners covering a classroom floor with colored foam mat squares and pinning square paper notes on a notice board' },
+  img: { src: 'img/p3/t03-banner.webp', alt: 'Two learners joining colored foam mat squares on a classroom floor and two pinning square paper notes on a notice board' },
   explore: {
     setup: 'Amina covers a notice board in her classroom with square stickers. Each sticker is <b>1 cm by 1 cm</b>. One row holds <b>8</b> stickers, and there are <b>5</b> rows. What is the area of the part she covered?',
-    img: { src: 'img/p3/t03-explore.webp', alt: 'Amina sticking small yellow square stickers in rows on a notice board to fill a rectangle' },
+    img: { src: 'img/p3/t03-explore.webp', alt: 'Amina sticking yellow square stickers on a notice board in 5 rows of 8' },
     art: () => gridRect(8, 5, { label: 'A rectangle made of 8 by 5 square stickers, each 1 cm by 1 cm' }),
     steps: [
       { who: 'aisyah', mood: 'think', text: 'Should I count every sticker one by one?' },
@@ -112,7 +112,7 @@ const t04 = {
   title: 'Units of Volume and Capacity',
   intro: '<b>Volume</b> is how much space a solid takes up. <b>Capacity</b> is how much a container can hold. We measure liquids in <b>liters (L)</b> and <b>milliliters (mL)</b>: <b>1 L = 1000 mL</b>. A 1 cm cube has a volume of <b>1 cm³</b>, and 1 cm³ of water is exactly 1 mL.',
   skills: ['Liters and milliliters', 'Unit cubes', 'Changing units'],
-  img: { src: 'img/p3/t04-banner.webp', alt: 'A smiling drinks-stall vendor at a food court handing a cup of pink fruit drink to a girl, with packet drinks and bottles of water on the counter' },
+  img: { src: 'img/p3/t04-banner.webp', alt: 'A smiling drinks vendor at a market stall handing a cup of pink fruit drink to Tala while Migo holds an orange drink, with two big jars of drink and bottles of water on the counter' },
   explore: {
     setup: 'Migo is mixing a pink fruit-syrup drink for his family. The recipe needs <b>1 L</b> of water. His measuring jug shows <b>650 mL</b>. How much more water does he need?',
     img: { src: 'img/p3/t04-explore.webp', alt: 'Migo pouring water from a jug into a measuring jug beside a glass of pink fruit drink and a bottle of syrup' },

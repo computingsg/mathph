@@ -116,10 +116,10 @@ const t02 = {
   title: 'Fractions: Meet and Compare',
   intro: 'A fraction is part of a whole cut into <b>equal</b> parts. ' + F(3, 5) + ' means 3 of 5 equal parts. To compare fractions, check whether they have the <b>same bottom</b> (denominator) or the <b>same top</b> (numerator).',
   skills: ['Equal parts', 'Same denominator', 'Same numerator'],
-  img: { src: 'img/p3/t02-banner.webp', alt: 'Tala and her nanay in their apartment kitchen with a green pandan chiffon cake and a tray of layered sapin-sapin cut into squares' },
+  img: { src: 'img/p3/t02-banner.webp', alt: 'Tala and her nanay in their kitchen with a green pandan chiffon cake and a tray of layered sapin-sapin cut into squares' },
   explore: {
     setup: 'Tala\'s nanay bakes two same-sized buko pandan cakes for their neighbor Aling Nena\'s fiesta handaan. One is cut into <b>6</b> equal slices and the other into <b>8</b> equal slices. Tala can take <b>one slice</b> from either cake. Which slice is bigger: ' + F(1, 6) + ' or ' + F(1, 8) + '?',
-    img: { src: 'img/p3/t02-explore.webp', alt: 'Tala watching her nanay cut two same-sized pandan cakes on cake stands, one into fewer, bigger slices and one into more, smaller slices' },
+    img: { src: 'img/p3/t02-explore.webp', alt: 'Tala watching her nanay cut two same-sized pandan cakes, one into 6 bigger slices and one into 8 smaller slices' },
     steps: [
       { who: 'chloe', mood: 'think', text: '8 is bigger than 6, so ' + F(1, 8) + ' must be bigger?' },
       { who: 'leo', mood: 'teach', text: 'Let\'s draw it! Two bars the same length. One cut into 6 equal parts, one into 8.',
