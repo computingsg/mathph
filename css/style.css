@@ -468,11 +468,12 @@ svg text[font-family*="Lilita"],svg [font-family*="Lilita"] text{font-family:var
 .lesson-nav button:hover{background:var(--blue-l)}
 .lesson-nav button[aria-current]{background:var(--blue-l);color:var(--blue-d);border-color:var(--blue)}
 .lesson-nav .now{position:sticky;right:0;box-shadow:12px 0 0 #fff,-6px 0 0 #fff;margin-left:auto;background:var(--blue);color:#fff}
+.lesson-nav .now[aria-current]{background:var(--blue-d);color:#fff;border-color:var(--mango)}
 .lesson-nav .now:hover{background:var(--blue-d)}
 .in-lesson .q,.in-lesson .section{scroll-margin-top:76px}
 .q:focus,.section-title h2:focus{outline:3px solid var(--red);outline-offset:4px;border-radius:12px}
 .data-table{margin-top:8px;font-size:16px}
-.data-table summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;color:var(--blue-d)}
+.data-table summary{cursor:pointer;font-weight:800;padding:10px 0;color:var(--blue-d)}
 
 /* Very narrow screens: one answer option per row, and wide tables scroll inside their own box */
 .opt>span:last-child{min-width:0;overflow-wrap:break-word}
@@ -482,5 +483,3 @@ svg text[font-family*="Lilita"],svg [font-family*="Lilita"] text{font-family:var
 @media (max-width:350px){.part-head{flex-wrap:wrap}}
 .dt-scroll{overflow-x:auto}
 @media (max-width:350px){.topbar{gap:4px;padding-left:8px;padding-right:8px}.brand{gap:4px}.brand-logo{width:28px;height:28px}.brand-text{font-size:14.5px}.brand-text small{display:none}.topnav a{padding:5px 3px;font-size:12px}}
-.data-table summary::before{content:"▸";margin-right:8px}
-.data-table[open] summary::before{content:"▾"}

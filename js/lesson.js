@@ -1,6 +1,6 @@
 // The strip of section links that stays in view on a lesson page: worked example, key idea, current question.
 // The site's router uses the address after "#", so these are buttons that move focus, not links.
-import { t } from './i18n.js?v=20261224c';
+import { t } from './i18n.js?v=20261224d';
 
 let stop = null;
 
@@ -15,7 +15,8 @@ export function goTo(el) {
   f.focus({ preventScroll: true });
 }
 
-// parts: [{ label, name?, el }]; name is the longer wording for screen readers.
+// parts: [{ label, name?, el }]; name is the longer wording for screen readers. A part without a label gets no
+// button of its own: while it is in view, the question button is the one marked.
 // isOpen(questionElement) says whether a question still needs an answer.
 export function sectionNav(main, parts, isOpen) {
   clearSectionNav();
@@ -23,6 +24,7 @@ export function sectionNav(main, parts, isOpen) {
   const nav = document.createElement('nav');
   nav.className = 'lesson-nav'; nav.setAttribute('aria-label', t('On this page'));
   const btns = parts.map(p => {
+    if (!p.label) return null;
     const b = document.createElement('button');
     b.type = 'button'; b.textContent = p.label;
     if (p.name) b.setAttribute('aria-label', p.name);
@@ -31,6 +33,7 @@ export function sectionNav(main, parts, isOpen) {
   });
   const qs = [...main.querySelectorAll('.q')], qBtn = document.createElement('button');
   qBtn.type = 'button'; qBtn.className = 'now'; nav.append(qBtn);
+  btns.forEach((b, i) => { if (!b) btns[i] = qBtn; });
   let last = null; // the question the pupil last worked on
   const current = () => last || qs.find(isOpen) || qs[0];
   const label = () => { const q = current(); if (q) qBtn.textContent = t('Question {0}', q.dataset.n); };
@@ -49,7 +52,7 @@ export function sectionNav(main, parts, isOpen) {
     if (on === was) return;
     was = on;
     btns.forEach((b, i) => i === on ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
-    if (on >= 0) nav.scrollLeft = btns[on].offsetLeft - 8; // keep the marked button in view on a phone
+    if (on >= 0 && btns[on] !== qBtn) nav.scrollLeft = btns[on].offsetLeft - 8; // keep the marked button in view on a phone
   };
   let due = 0;
   const onScroll = () => { if (!due) due = requestAnimationFrame(() => { due = 0; mark(); }); };

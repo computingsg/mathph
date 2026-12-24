@@ -1,8 +1,8 @@
 // Graphs for the Data and Chance unit (all grades). Everything is computed from the data passed in, so graphs match the numbers.
 // Words inside a graph are given as [English, Filipino] pairs, because the translation layer does not reach into drawings.
-import { dataTable } from '../datatable.js?v=20261224c';
+import { dataTable } from '../datatable.js?v=20261224d';
 import { svg, T, INK } from './p5/draw.js';
-import { isFil } from '../i18n.js?v=20261224c';
+import { isFil } from '../i18n.js?v=20261224d';
 
 export const w = x => (Array.isArray(x) ? x[isFil ? 1 : 0] : String(x));
 export const C1 = '#0c8b95', C2 = '#c93a2e';
@@ -35,7 +35,7 @@ export function pictograph(rows, { icon = 'child', key = 1, keyText = null, icon
   if (keyText) g += `<g transform="translate(22 ${H - 18})">${ICON[icon]}</g>` + T(40, H - 13, '= ' + w(keyText), { size: 15, anchor: 'start' });
   const W2 = Math.max(W, 230);
   return svg(`0 0 ${W2} ${H}`, g, say(w(label)), `style="max-width:${W2}px"`)
-    + dataTable(['', w(['Pictures', 'Mga larawan'])], rows.map(([n, a]) => [w(n), a / (key || 1)]), keyText ? w(['One picture', 'Isang larawan']) + ' = ' + w(keyText) : '');
+    + dataTable(['', w(['Pictures', 'Mga larawan'])], rows.map(([n, a]) => [w(n), String(a / (key || 1)).replace('.5', '½')]), keyText ? w(['One picture', 'Isang larawan']) + ' = ' + w(keyText) : '');
 }
 // value axis, gridlines and axis titles shared by the bar and line graphs
 function frame({ L, R, top, bot, max, step, ylab }) {

@@ -1,4 +1,4 @@
-import { t } from './i18n.js?v=20261224c';
+import { t } from './i18n.js?v=20261224d';
 // Progress kept on this device (localStorage, falls back to memory).
 // This site's own key: the sister sites (mathsg, mathmy, ...) share the computing.sg origin and the same topic ids.
 const KEY = 'phmath:v1';
