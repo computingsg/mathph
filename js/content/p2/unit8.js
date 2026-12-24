@@ -301,7 +301,7 @@ const L5 = {
       template: '{0} cm by {1} cm', blanks: [{ answer: 8, label: 'length' }, { answer: 8, label: 'width' }],
       hint: 'Each fold halves the longer side: 32 × 32 → 32 × 16 → …', solution: ['32 × 32 → 32 × 16 → 16 × 16 → 16 × 8 → 8 × 8.', 'After 4 folds: <b>8 cm by 8 cm</b>.'] },
     { id: 'i', level: 3, type: 'blanks', prompt: 'A water lily patch doubles in size every day. On day <b>10</b> it covers the whole pond. On which day did it cover <b>a quarter</b> of the pond?',
-      template: 'day {0}', blanks: [{ answer: 8 }], hint: 'Go backwards: half on day 9.', solution: ['Day 10: whole. Day 9: half. Day 8: a quarter.', 'So <b>day 8</b>.'] },
+      template: 'day {0}', blanks: [{ answer: 8, unit: 'days' }], hint: 'Go backwards: half on day 9.', solution: ['Day 10: whole. Day 9: half. Day 8: a quarter.', 'So <b>day 8</b>.'] },
   ],
   adult: '<b>MATATAG link:</b> Doubling and halving use MATATAG Mathematics Grade 2, Q3 (multiplication and division by 2) and Grade 2, Q2 increasing patterns; exponents come in Grade 6, Q2 and exponential growth later, so this is enrichment.<br><b>Where the idea comes from:</b> the "you can\'t fold paper more than 7 times" claim was famously beaten in 2002 by Britney Gallivan, a high-school student, who folded a 1.2 km strip of paper 12 times and worked out a formula for it.<br><b>Tip:</b> try it! Use a big, thin sheet such as newspaper.',
 };

@@ -6,8 +6,9 @@ import { PARTS as P1_PARTS, UNITS as P1_UNITS } from './content/p1/catalog.js';
 import { PARTS as P2_PARTS, UNITS as P2_UNITS } from './content/p2/catalog.js';
 import { TOPICS } from './content/index.js';
 import { fmt } from './format.js';
-import { renderQuestion } from './engine.js';
-import { topicScore, resetTopic, resetAll } from './store.js';
+// The ?v= makes returning visitors load a matching set of files. Change it whenever engine.js or store.js changes.
+import { renderQuestion } from './engine.js?v=20261224';
+import { topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261224';
 import { t as tr, isFil, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js';
 import * as A from './art.js';
 
@@ -282,8 +283,8 @@ function renderTopic(id) {
   const update = () => {
     const sc = topicScore(t);
     main.querySelector('#score').innerHTML = `<div class="bigstars" role="img" aria-label="${tr('{0} of 3 stars', sc.stars)}">${parols(sc.stars)}</div>
-      <div style="flex:1;min-width:200px"><b>${tr('{0} of {1} questions done', sc.done, sc.total)}</b><div class="meter" style="margin-top:6px"><i style="width:${sc.total ? Math.round(100 * sc.done / sc.total) : 0}%"></i></div>
-      <small style="color:var(--ink-soft)">${tr('Get it right on your first try to earn the most stars. ★★★ = 90% or more.')}</small></div>
+      <div style="flex:1;min-width:200px"><b>${tr('{0} of {1} questions solved', sc.done, sc.total)}</b><div>${scoreLine(sc)}</div><div class="meter" style="margin-top:6px"><i style="width:${sc.total ? Math.round(100 * sc.done / sc.total) : 0}%"></i></div>
+      <small style="color:var(--ink-soft)">${tr('Solve questions to earn stars. Your own first tries count most, and opening a solution earns none. ★★★ = 90% or more.')}</small></div>
       <button class="btn alt small" id="resetT">${tr('Start again')}</button>`;
     main.querySelector('#resetT').onclick = () => { if (confirm(tr('Clear your answers for this topic?'))) { resetTopic(t.id); renderTopic(id); } };
   };
@@ -301,15 +302,15 @@ function renderProgress() {
     if (!ts.length) return '';
     return `<tr class="lvl-row"><th colspan="3" style="text-align:left">${L.label}</th></tr>` + ts.map(t => {
       const sc = topicScore(TOPICS[t.id]);
-      return `<tr><td style="text-align:left"><a href="#/t/${t.id}">${t.feature ? t.title : tr('Topic {0}: {1}', t.n, t.title)}</a></td><td>${sc.done}/${sc.total}</td><td style="color:var(--mango);font-size:22px">${starStr(sc.stars)}</td></tr>`;
+      return `<tr><td style="text-align:left"><a href="#/t/${t.id}">${t.feature ? t.title : tr('Topic {0}: {1}', t.n, t.title)}</a></td><td>${sc.done}/${sc.total}${sc.done ? `<br><small>${tr('{0} on your own', sc.independent)}</small>` : ''}</td><td style="color:var(--mango);font-size:22px;white-space:nowrap" aria-label="${tr('{0} of 3 stars', sc.stars)}">${starStr(sc.stars)}</td></tr>`;
     }).join('');
   }).join('');
   const total = allTopics.filter(t => TOPICS[t.id]).reduce((a, t) => a + topicScore(TOPICS[t.id]).stars, 0);
   const big = `<b style="font-size:26px;color:var(--blue)">${total}</b>`;
   main.innerHTML = `<div class="card" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
     <div style="width:120px">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), tr('Tarsi the tarsier'))}</div>
-    <div><h1 style="margin:0">${tr('My Stars')}</h1><p style="margin:0">${tr(total === 1 ? 'You have collected {0} star so far. Keep going!' : 'You have collected {0} stars so far. Keep going!', big)}</p></div></div>
-    <div class="card" style="margin-top:18px;overflow-x:auto"><table class="tbl" style="width:100%"><thead><tr><th style="text-align:left">${tr('Topic')}</th><th>${tr('Done')}</th><th>${tr('Stars')}</th></tr></thead><tbody>${rows}</tbody></table>
+    <div><h1 style="margin:0">${tr('My Stars')}</h1><p style="margin:0">${tr(total === 1 ? 'You have collected {0} star so far. Keep going!' : 'You have collected {0} stars so far. Keep going!', big)}</p><p style="margin:6px 0 0"><small>${tr('This is the work saved in this browser. If several children share this device, their work is mixed together here, so please do not use the stars as a report of what one child can do.')}</small></p></div></div>
+    <div class="card" style="margin-top:18px;overflow-x:auto"><table class="tbl" style="width:100%"><thead><tr><th style="text-align:left">${tr('Topic')}</th><th>${tr('Solved')}</th><th>${tr('Stars')}</th></tr></thead><tbody>${rows}</tbody></table>
     <p><button class="btn alt small" id="resetAll">${tr('Clear all my progress')}</button></p></div>`;
   main.querySelector('#resetAll').onclick = () => { if (confirm(tr('Clear ALL progress on this device?'))) { resetAll(); renderProgress(); } };
 }
@@ -330,14 +331,14 @@ const ABOUT_EN = `
   <ul>
     <li><b>Let's Explore</b>: a short worked example, revealed one step at a time, so children think before they see the next step.</li>
     <li><b>Remember</b>: the key ideas in a few sentences.</li>
-    <li><b>Practice</b>: questions rated ★ to ★★★. A wrong first try gives a <i>hint</i>; a second wrong try shows the <i>worked solution</i>, and the child can try again. Children can also press "Show me how" at any time.</li>
-    <li><b>Stars</b>: earned per topic (★★★ for 90% or more, with first-try answers counting most). Progress is stored only in this browser, so nothing is sent anywhere.</li>
+    <li><b>Practice</b>: questions marked Warm-up, Practice or Challenge. A wrong first try gives a <i>hint</i>; a second, different wrong try shows the <i>worked solution</i>, and the child can try again. Children can also press "Show me how" at any time.</li>
+    <li><b>Stars</b>: earned per topic for solved questions (★★★ for 90% or more, with first tries counting most). Opening a solution earns no star, and a question solved after a hint or a solution is counted separately as "with help". Stars are encouragement, not an assessment: to check understanding, ask your child to explain an answer or solve a similar question with new numbers. Progress is stored only in this browser, so nothing is sent anywhere, and children who share a device share one record.</li>
   </ul>
   <h3>MATATAG alignment</h3>
   <p>The topics are mapped to DepEd's <b>MATATAG Mathematics curriculum</b> (2023 curriculum guide) for Grades 1 to 6, which all of Grades 1 to 6 follow from SY 2026–2027. It has three strands: <b>Number and Algebra</b>; <b>Measurement and Geometry</b>; and <b>Data and Probability</b>. Grades 1 to 3 form Key Stage 1 and Grades 4 to 6 form Key Stage 2.</p>
   <p>Many pages are <b>enrichment</b>: they use the grade's content in non-routine, higher-order problems. Some go <b>beyond MATATAG Grades 1 to 6</b> on purpose for curious learners, for example negative numbers and equations with letters (Grade 7), the volume of cylinders and cones, arrangements, the pigeonhole principle and clock-hand problems. Each topic has a "Notes for parents &amp; teachers" box saying where it fits in MATATAG, common mistakes and a tip. The full topic-by-topic map is in <a href="${MATATAG_DOC}" rel="noopener">docs/MATATAG-ALIGNMENT.md</a>.</p>
   <h3>Typing answers</h3>
-  <p>Answer boxes accept whole numbers, decimals (<code>0.625</code>), fractions (<code>7/4</code>), mixed numbers (<code>1 3/4</code>) and negative numbers (<code>-5</code>). Fractions must be in their <b>simplest form</b>: an equal but unsimplified fraction such as <code>10/24</code> gets a gentle "simplify it" nudge. Units and signs such as <code>₱</code>, <code>pesos</code>, <code>centavos</code>, <code>cm</code>, <code>oras</code> or <code>minuto</code> are ignored, so answers work the same in English and in Filipino.</p>
+  <p>Answer boxes accept whole numbers, decimals (<code>0.625</code>), fractions (<code>7/4</code>), mixed numbers (<code>1 3/4</code>) and negative numbers (<code>-5</code>). Fractions must be in their <b>simplest form</b>: an equal but unsimplified fraction such as <code>10/24</code> gets a gentle "simplify it" nudge. You can leave the unit out. If your child types one, English and Filipino words both work (<code>pesos</code> or <code>piso</code>, <code>minutes</code> or <code>minuto</code>), but it must be the unit the question asks for, so <code>80 kg</code> is not accepted for a length in centimeters.</p>
   <h3>Credits and license</h3>
   <p>PH Math Thinkers is adapted from <a href="${ORIGINAL}" rel="noopener">SG Maths Thinkers</a> by ComputingSG, a Singapore site for Primary 1 to Secondary 1, by way of its Malaysian edition, <a href="${MY_EDITION}" rel="noopener">MY Maths Thinkers</a>. Its Primary 1 to 6 pages were localized for the Philippines and translated into Filipino. Each grade's topic sequence follows the contents list of a math-thinking workbook; no text or images from those books are reproduced. The <b>scene illustrations are AI-generated</b>; Tarsi the tarsier and all math diagrams are hand-coded SVG, and every diagram is drawn to match the numbers in its question. Content and illustrations are shared under <a href="${LICENCE}" rel="noopener">CC BY-NC-SA 4.0</a>; the code is MIT.</p>
   <p class="note">Spotted a mistake or have an idea? Let us know via the <a href="${ISSUES}" rel="noopener">GitHub project page</a>.</p>`;
@@ -350,14 +351,14 @@ const ABOUT_FIL = `
   <ul>
     <li><b>Tuklasin Natin</b>: isang maikling halimbawang may solusyon na ipinapakita nang paisa-isang hakbang, para mag-isip muna ang bata bago makita ang susunod na hakbang.</li>
     <li><b>Tandaan</b>: ang mahahalagang ideya sa ilang pangungusap.</li>
-    <li><b>Pagsasanay</b>: mga tanong na may antas na ★ hanggang ★★★. Kapag mali ang unang subok, may lalabas na <i>pahiwatig</i>; kapag mali ulit, ipapakita ang <i>solusyon</i>, at puwedeng sumubok muli ang bata. Puwede ring pindutin ng bata ang "Ipakita kung paano" anumang oras.</li>
-    <li><b>Mga Bituin</b>: nakukuha sa bawat paksa (★★★ para sa 90% o higit pa, at pinakamabigat ang mga tamang sagot sa unang subok). Sa browser na ito lamang naka-save ang progreso, kaya walang ipinapadala kahit saan.</li>
+    <li><b>Pagsasanay</b>: mga tanong na may markang Pampainit, Pagsasanay o Hamon. Kapag mali ang unang subok, may lalabas na <i>pahiwatig</i>; kapag mali ulit at iba ang sagot, ipapakita ang <i>solusyon</i>, at puwedeng sumubok muli ang bata. Puwede ring pindutin ng bata ang "Ipakita kung paano" anumang oras.</li>
+    <li><b>Mga Bituin</b>: nakukuha sa bawat paksa para sa mga nalutas na tanong (★★★ para sa 90% o higit pa, at pinakamabigat ang mga tamang sagot sa unang subok). Walang bituin sa pagbukas ng solusyon, at hiwalay na binibilang bilang "may tulong" ang tanong na nalutas pagkatapos ng pahiwatig o solusyon. Pampasigla ang mga bituin, hindi pagtatasa: para malaman kung naintindihan ng bata, ipapaliwanag sa kanya ang isang sagot o magbigay ng katulad na tanong na may bagong mga bilang. Sa browser na ito lamang naka-save ang progreso, kaya walang ipinapadala kahit saan, at iisa ang rekord ng mga batang naghihiraman ng device.</li>
   </ul>
   <h3>Pagkakaugnay sa MATATAG</h3>
   <p>Ang mga paksa ay iniugnay sa <b>kurikulum na MATATAG sa Matematika</b> ng DepEd (curriculum guide ng 2023) para sa Baitang 1 hanggang 6, na sinusunod ng lahat ng Baitang 1 hanggang 6 simula SY 2026–2027. Tatlo ang strand nito: <b>Number and Algebra</b> (Bilang at Alhebra); <b>Measurement and Geometry</b> (Pagsukat at Heometriya); at <b>Data and Probability</b> (Datos at Probabilidad). Ang Baitang 1 hanggang 3 ay Key Stage 1, at ang Baitang 4 hanggang 6 ay Key Stage 2.</p>
   <p>Maraming pahina ang <b>pagpapayaman</b> (enrichment): ginagamit nila ang nilalaman ng baitang sa mga problemang hindi karaniwan at nangangailangan ng mataas na antas ng pag-iisip. May ilan pang sadyang <b>lampas sa MATATAG Baitang 1 hanggang 6</b> para sa mga batang mausisa, halimbawa ang mga negatibong bilang at equation na may titik (Baitang 7), ang volume ng cylinder at cone, mga pagkakaayos (arrangements), ang pigeonhole principle at mga problema sa kamay ng orasan. Bawat paksa ay may kahong "Mga tala para sa mga magulang at guro" na nagsasabi kung saan ito bagay sa MATATAG, ang mga karaniwang pagkakamali at isang tip. Nasa <a href="${MATATAG_DOC}" rel="noopener">docs/MATATAG-ALIGNMENT.md</a> ang buong mapa ng bawat paksa.</p>
   <h3>Pag-type ng sagot</h3>
-  <p>Tumatanggap ang mga kahon ng sagot ng whole number, desimal (<code>0.625</code>), fraction (<code>7/4</code>), mixed number (<code>1 3/4</code>) at negatibong bilang (<code>-5</code>). Dapat nasa <b>simplest form</b> (pinakapayak na anyo) ang fraction: ang fraction na kapareho ang halaga pero hindi pa pinapayak, gaya ng <code>10/24</code>, ay makatatanggap ng magiliw na paalala na payakin ito. Hindi pinapansin ang mga yunit at simbolo gaya ng <code>₱</code>, <code>pesos</code>, <code>centavos</code>, <code>cm</code>, <code>oras</code> o <code>minuto</code>, kaya pareho ang pagsuri sa sagot sa Ingles at sa Filipino.</p>
+  <p>Tumatanggap ang mga kahon ng sagot ng whole number, desimal (<code>0.625</code>), fraction (<code>7/4</code>), mixed number (<code>1 3/4</code>) at negatibong bilang (<code>-5</code>). Dapat nasa <b>simplest form</b> (pinakapayak na anyo) ang fraction: ang fraction na kapareho ang halaga pero hindi pa pinapayak, gaya ng <code>10/24</code>, ay makatatanggap ng magiliw na paalala na payakin ito. Puwedeng hindi ilagay ang yunit. Kung mag-type ang bata ng yunit, tinatanggap ang salitang Ingles at Filipino (<code>pesos</code> o <code>piso</code>, <code>minutes</code> o <code>minuto</code>), pero dapat ito ang yunit na hinihingi ng tanong, kaya hindi tinatanggap ang <code>80 kg</code> para sa haba na nasa sentimetro.</p>
   <h3>Pagkilala at lisensiya</h3>
   <p>Ang PH Math Thinkers ay hinango mula sa <a href="${ORIGINAL}" rel="noopener">SG Maths Thinkers</a> ng ComputingSG, isang site sa Singapore para sa Primary 1 hanggang Secondary 1, sa pamamagitan ng bersiyon nito para sa Malaysia, ang <a href="${MY_EDITION}" rel="noopener">MY Maths Thinkers</a>. Ang mga pahina nito para sa Primary 1 hanggang 6 ay iniangkop para sa Pilipinas at isinalin sa Filipino. Ang pagkakasunod-sunod ng mga paksa sa bawat baitang ay sumusunod sa talaan ng nilalaman ng isang workbook sa matematikong pag-iisip; walang teksto o larawang kinopya mula sa mga aklat na iyon. Ang <b>mga larawan ng tagpo ay gawa ng AI</b>; si Tarsi ang tarsier at ang lahat ng diagram sa matematika ay iginuhit sa code na SVG, at bawat diagram ay iginuhit para tumugma sa mga bilang sa tanong nito. Ang nilalaman at mga larawan ay ibinabahagi sa ilalim ng <a href="${LICENCE}" rel="noopener">CC BY-NC-SA 4.0</a>; ang code ay nasa lisensiyang MIT.</p>
   <p class="note">May nakita kang mali o may mungkahi ka? Ipaalam sa amin sa <a href="${ISSUES}" rel="noopener">pahina ng proyekto sa GitHub</a>.</p>`;

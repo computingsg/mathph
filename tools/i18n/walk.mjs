@@ -1,6 +1,6 @@
 // Shared walker: lists every translatable string in a topic object as [path, text].
 // The browser runs the same walk (js/i18n.js) to swap in Filipino, so keep the two in step.
-export const SKIP = new Set(['art', 'src', 'id', 'answer', 'type', 'who', 'mood', 'kind', 'size', 'level', 'think', 'icon', 'color', 'part', 'n', 'nudge', 'simplified']);
+export const SKIP = new Set(['art', 'src', 'id', 'answer', 'type', 'who', 'mood', 'kind', 'unit', 'size', 'level', 'think', 'icon', 'color', 'part', 'n', 'nudge', 'simplified']);
 export const wanted = s => /[A-Za-z]{2}/.test(s) && !s.trim().startsWith('<svg');
 export function walk(v, path, out, key = '') {
   if (typeof v === 'string') { if (!SKIP.has(key) && wanted(v)) out.push([path, v]); return out; }

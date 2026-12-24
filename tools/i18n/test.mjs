@@ -56,7 +56,7 @@ if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir).filter(f => f.endsWi
 
 // 4. UI strings
 const used = new Set();
-for (const f of ['js/app.js', 'js/engine.js', 'js/explorer.js']) {
+for (const f of ['js/app.js', 'js/engine.js', 'js/explorer.js', 'js/store.js']) {
   const src = fs.readFileSync(path.join(ROOT, f), 'utf8');
   // every quoted string inside t( … ) or tr( … ), including both sides of a ternary
   for (const m of src.matchAll(/\b(?:tr|t)\(/g)) {
@@ -70,6 +70,8 @@ for (const f of ['js/app.js', 'js/engine.js', 'js/explorer.js']) {
 }
 const { THINK } = await import(ROOT + '/js/engine.js');
 for (const [, label] of Object.values(THINK)) used.add(label);
+const { SAY } = await import(ROOT + '/js/marking.js'), { SHOW } = await import(ROOT + '/js/units.js');
+for (const s of [...Object.values(SAY).flat(), ...Object.values(SHOW), 'Warm-up', 'Practice', 'Challenge', '✓ First try!', '✓ Solved with help', '✓ Self-checked', 'Solution opened', 'Not solved yet', 'Self-check', 'Not tried']) if (s) used.add(s);
 for (const s of used) if (!(s in FIL)) fail(`js/i18n.js has no Filipino for t('${s}')`);
 
 console.log(`i18n: ${want.size} catalog strings, ${used.size} UI strings, ${files} content files (${keys} keys, ${stale} stale), ${bad} problems`);

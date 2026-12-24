@@ -136,7 +136,7 @@ const S3 = {
       template: '{0}', blanks: [{ answer: 22 }],
       hint: 'Undo from the end: − 2, × 2, − 3, × 2.', solution: ['9 − 2 = 7, 7 × 2 = 14, 14 − 3 = 11, 11 × 2 = <b>22</b>', 'Check: 22 → 11 + 3 = 14 → 7 + 2 = 9 ✓'] },
     { id: 'h', level: 3, type: 'blanks', prompt: 'A water lily patch <b>doubles</b> in size every day. It covers the whole pond on day <b>12</b>. On which day did it cover <b>half</b> the pond?',
-      template: 'day {0}', blanks: [{ answer: 11 }],
+      template: 'day {0}', blanks: [{ answer: 11, unit: 'days' }],
       hint: 'Go back one day.', solution: ['The day before it covers the whole pond, it covered half: day <b>11</b>.'] },
     { id: 'i', level: 3, type: 'blanks', prompt: 'The famous version has <b>five</b> monkeys, each splitting the pile into <b>5</b> equal piles with <b>1</b> left over, eating it and hiding one pile. What is the smallest pile? (Use the borrowing trick!)',
       template: '{0}', blanks: [{ answer: 3121 }],

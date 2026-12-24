@@ -6,7 +6,7 @@ Free, interactive math-thinking (higher-order problem solving) practice for Fili
 
 - 🔍 **Let's Explore** (Tuklasin Natin): worked examples revealed one step at a time
 - 💡 **Remember** (Tandaan): the key ideas in a few sentences
-- ✏️ **Practice** (Pagsasanay): questions rated ★ to ★★★ with instant checking, a hint after a wrong first try, and a worked solution after a second wrong try
+- ✏️ **Practice** (Pagsasanay): questions marked Warm-up, Practice or Challenge with instant checking, a hint after a wrong first try, and a worked solution after a second wrong try
 - ⭐ **Stars** per topic, saved only in the child's browser (localStorage)
 
 ## Why

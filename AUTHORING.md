@@ -185,6 +185,15 @@ Gi asked that Sec 1–3 build in MOE's 21st Century Competencies framework (http
 - **Teachers' notes.** End `adult` with `<b>21st Century Competencies.</b>` and one sentence naming the strands the page's tasks build.
 - **Sec 1** retrofits them from `js/content/s1/think.js` (merged in `s1/index.js`; checks in `tools/verify/s1/think21.py`). **Sec 2 and Sec 3** write them inline in each topic's `practice` and `adult`, together with the §14 features (opening puzzle, try-first, explorers), which already practise the same competencies.
 
+## 16. Marking and saved progress (December 2026)
+
+- **Where:** `js/marking.js` decides what is wrong with an answer and holds every feedback sentence (`SAY`). `js/units.js` holds the units. `js/store.js` holds what counts as solved alone, solved with help, or solution opened. `js/engine.js` only draws the question.
+- **Units:** the engine reads the unit from the text beside the box: `{0} cm`, `₱{0}`, `{0} minuto`. A bare number or that unit is accepted, any other unit is not. If the unit is not printed beside the box, set `unit: 'cm'` on the blank.
+- **Filipino:** the unit is read from the Filipino template on the Filipino page, so both templates need the same unit beside the box (`tests.mjs` checks this). New units go in `UNITS` with their English and Filipino names. New feedback sentences go in `SAY` and in `js/i18n.js`.
+- **Labels:** a screen reader hears the question number, the blank's `label` (or the words before the box) and the unit. Give a blank a `label` when the words before it do not name the quantity.
+- **Tries:** only a wrong value uses up a try. An equal but unsimplified fraction, another unit, a zero denominator or an unreadable answer gets its own message.
+- **After changing `engine.js` or `store.js`:** change the `?v=` date in the imports at the top of `app.js` and `engine.js` and in `index.html`, or returning visitors may get a mix of old and new files.
+
 ## Look and feel
 Hand-painted jeepney lettering and fiesta posters, so that this site does not look like its sister sites.
 - **Colors** (`:root` in `css/style.css`): navy ink, capiz white, signal red, jeepney blue, mango, fiesta pink, sea and leaf green. Unit and part colors in the catalogs use only `#0b4fae`, `#0a7285`, `#b81e6e`, `#ffbf1f`, `#c9261c` and `#0a7a48`. White lettering goes on all of them except mango, which takes navy (`paint()` in `js/app.js` handles this).

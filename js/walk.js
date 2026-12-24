@@ -1,6 +1,6 @@
 // Shared walker: lists every translatable string in a topic object as [path, text].
 // Browser copy of tools/i18n/walk.mjs (identical logic; tools/i18n/test.mjs checks they agree). Used by js/i18n.js.
-export const SKIP = new Set(['art', 'src', 'id', 'answer', 'type', 'who', 'mood', 'kind', 'size', 'level', 'think', 'icon', 'color', 'part', 'n', 'nudge', 'simplified']);
+export const SKIP = new Set(['art', 'src', 'id', 'answer', 'type', 'who', 'mood', 'kind', 'unit', 'size', 'level', 'think', 'icon', 'color', 'part', 'n', 'nudge', 'simplified']);
 export const wanted = s => /[A-Za-z]{2}/.test(s) && !s.trim().startsWith('<svg');
 export function walk(v, path, out, key = '') {
   if (typeof v === 'string') { if (!SKIP.has(key) && wanted(v)) out.push([path, v]); return out; }
