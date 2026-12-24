@@ -1,6 +1,6 @@
 // P4 (Grade 4) Unit 13 · Data and Chance — original content, Philippine context.
 // Single line graphs. Rainfall: PAGASA climatological normals for Port Area, Manila (long-term monthly averages), rounded to the nearest 10 mm.
-import { lines, table, MONTHS, C1 } from './charts.js';
+import { source, lines, table, MONTHS, C1 } from './charts.js';
 
 const MANILA = [20, 10, 20, 20, 150, 250, 420, 430, 360, 230, 120, 70];
 const TEMP = [[6, 9, 12, 3, 6, 9], [14, 17, 21, 22, 18, 16]];                 // a made-up cool day in Baguio
@@ -8,8 +8,9 @@ const TIMES = ['6 a.m.', '9 a.m.', '12 nn', '3 p.m.', '6 p.m.', '9 p.m.'];
 const GAUGE = [0, 10, 35, 40, 40, 55];                                       // a made-up rainy day: water in the gauge so far
 const GT = ['6 a.m.', '8 a.m.', '10 a.m.', '12 nn', '2 p.m.', '4 p.m.'];
 const MM = ['Rainfall (mm)', 'Ulan (mm)'];
-const rain = lines(MONTHS, [{ color: C1, data: MANILA }], { max: 450, step: 50, ylab: MM, label: ['Line graph of the average monthly rainfall in Manila', 'Line graph ng karaniwang buwanang ulan sa Maynila'] });
-const rainTable = `<div style="overflow-x:auto">${[0, 4, 8].map(i => table([['', ...MONTHS.slice(i, i + 4)], ['mm', ...MANILA.slice(i, i + 4)]])).join('')}</div>`;
+const SRC = source(['Port Area station, Manila. Source: PAGASA climatological normals (30-year averages), rounded to the nearest 10 mm.', 'Istasyon ng Port Area, Maynila. Pinagmulan: climatological normals ng PAGASA (30-taong average), na ini-round off sa pinakamalapit na 10 mm.']);
+const rain = lines(MONTHS, [{ color: C1, data: MANILA }], { max: 450, step: 50, ylab: MM, label: ['Line graph of the average monthly rainfall in Manila', 'Line graph ng karaniwang buwanang ulan sa Maynila'] }) + SRC;
+const rainTable = `<div style="overflow-x:auto">${[0, 4, 8].map(i => table([['', ...MONTHS.slice(i, i + 4)], ['mm', ...MANILA.slice(i, i + 4)]])).join('')}</div>` + SRC;
 const temp = lines(TIMES, [{ color: C1, data: TEMP[1] }], { max: 24, step: 2, ylab: ['Temperature (°C)', 'Temperatura (°C)'], label: ['Line graph of the temperature during one day in Baguio', 'Line graph ng temperatura sa isang araw sa Baguio'] });
 const gauge = lines(GT, [{ color: C1, data: GAUGE }], { max: 60, step: 5, ylab: ['Water in the gauge (mm)', 'Tubig sa rain gauge (mm)'], label: ['Line graph of the water level in a rain gauge during one day', 'Line graph ng taas ng tubig sa rain gauge sa isang araw'] });
 
@@ -28,9 +29,9 @@ const D1 = {
       { who: 'leo', mood: 'teach', text: 'Time goes <b>along the bottom</b>. The amount goes <b>up the side</b>. Put one dot for each month, then join the dots in order.', art: () => rain },
       { who: 'aisyah', text: 'The line is low and flat from January to April. Those are the dry months! It climbs fast from May and reaches its peak in <b>August</b>, at 430 mm.' },
       { who: 'arjun', text: 'The <b>steepest</b> climb is from June to July: 420 − 250 = <b>170 mm</b> more. A steep line means a big change.' },
-      { who: 'chloe', text: 'From June to October: 250 + 420 + 430 + 360 + 230 = <b>1690 mm</b>. The whole year has 2100 mm. So most of the rain falls in just 5 months.' },
+      { who: 'chloe', text: 'From June to October: 250 + 420 + 430 + 360 + 230 = <b>1690 mm</b>. The whole year has 2100 mm. (These are estimates, because we added rounded numbers.) So most of the rain falls in just 5 months.' },
       { who: 'weiming', mood: 'happy', text: 'February is the driest, with only 10 mm. Let\'s plan the reunion for February!' },
-      { who: 'leo', text: 'Good choice. Just remember that an average is not a promise. One February can still surprise you.' },
+      { who: 'leo', text: 'Good choice. But an average is not a promise. May\'s average is 150 mm. Does <b>every</b> May get 150 mm? No! Some Mays get much more and some get much less. One February can surprise you too.' },
     ],
   },
   keys: [
@@ -55,10 +56,10 @@ const D1 = {
     { id: 'g', level: 2, type: 'mcq', prompt: 'Which of these is <b>best</b> shown with a line graph?',
       options: ['The favorite ulam of each child in a class', 'The height of a mongo seedling every day for two weeks', 'The number of dogs, cats and birds in a barangay', 'The colors of the jeepneys on a street'], answer: 1, hint: 'Which one changes over time?', solution: ['A line graph shows change over time.', '<b>The height of a mongo seedling every day</b> changes over time. The others compare groups, so use a bar graph.'] },
     { id: 'h', level: 3, type: 'mcq', prompt: 'On a rainy day, Amina reads the water level in her rain gauge every 2 hours. She does <b>not</b> empty it. When did it <b>not rain at all</b>?',
-      art: gauge, options: ['6 a.m. to 8 a.m.', '8 a.m. to 10 a.m.', '10 a.m. to 12 nn', '12 nn to 2 p.m.', '2 p.m. to 4 p.m.'], answer: 3, hint: 'If no rain falls, the water level stays the same. What does the line look like?', solution: ['The line is flat from <b>12 nn to 2 p.m.</b> The level stayed at 40 mm, so no rain fell.'] },
+      art: gauge, options: ['6 a.m. to 8 a.m.', '8 a.m. to 10 a.m.', '10 a.m. to 12 nn', '12 nn to 2 p.m.', '2 p.m. to 4 p.m.'], answer: 3, hint: 'If no rain falls, the water level stays the same. What does the line look like?', solution: ['The line is flat from <b>12 nn to 2 p.m.</b> The level stayed at 40 mm, so no rain fell.', 'Careful: the gauge <b>adds up</b> the rain. In the monthly graph, a flat line would mean that each month gets the <b>same</b> amount, not zero.'] },
     { id: 'i', level: 3, type: 'blanks', prompt: 'Look at Amina\'s rain gauge again. In which 2 hours did it rain the <b>hardest</b>? How many millimeters fell in those 2 hours?',
       art: gauge, template: '{0} mm', blanks: [{ answer: 25 }], hint: 'Find the steepest part. Then subtract the two readings.', solution: ['The steepest part is from 8 a.m. to 10 a.m.', 'The level rose from 10 mm to 35 mm: 35 − 10 = <b>25</b> mm.'] },
   ],
-  adult: '<b>MATATAG link:</b> <b>Grade 4</b>, Q4, Data and Probability: show and interpret data over time in a table or a single line graph, and solve problems with it.<br><b>About the numbers:</b> the monthly rainfall comes from PAGASA\'s climatological normals for Port Area, Manila, rounded to the nearest 10 mm. The Baguio day and Amina\'s rain gauge are made-up examples.<br><b>Common mistakes:</b> reading a flat line in the rain gauge graph as "steady rain", when it means no rain; misreading a scale that does not go up by 1.<br><b>Tip:</b> put a straight-sided clear container outside and measure the rain with a ruler. During a typhoon, stay indoors and follow PAGASA\'s bulletins instead.',
+  adult: '<b>MATATAG link:</b> <b>Grade 4</b>, Q4, Data and Probability: show and interpret data over time in a table or a single line graph, and solve problems with it.<br><b>About the numbers:</b> the monthly rainfall comes from PAGASA\'s climatological normals for Port Area, Manila, rounded to the nearest 10 mm. The <a href="https://www.pagasa.dost.gov.ph/climate/climatological-normals" target="_blank" rel="noopener">PAGASA page</a> says these are 30-year averages but does not say which years. PAGASA\'s separate station sheet for 1991–2020 gives slightly different figures (for example, 476 mm for August in Manila), so don\'t mix the two. The Baguio day and Amina\'s rain gauge are made-up examples.<br><b>Common mistakes:</b> reading a flat line in the rain gauge graph as "steady rain", when it means no rain; misreading a scale that does not go up by 1.<br><b>Tip:</b> put a straight-sided clear container outside and measure the rain with a ruler. During a typhoon, stay indoors and follow PAGASA\'s bulletins instead.',
 };
 export default { D1 };

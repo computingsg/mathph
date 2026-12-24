@@ -1,15 +1,16 @@
 // P5 (Grade 5) Unit 13 · Data and Chance — original content, Philippine context.
 // Double line and double bar graphs; theoretical probability.
 // Rainfall: PAGASA climatological normals for Port Area (Manila) and Davao City (long-term monthly averages), rounded to the nearest 10 mm.
-import { bars, lines, table, MONTHS, C1, C2 } from '../charts.js';
+import { source, bars, lines, table, MONTHS, C1, C2 } from '../charts.js';
 
 const MANILA = [20, 10, 20, 20, 150, 250, 420, 430, 360, 230, 120, 70];
 const DAVAO = [140, 110, 110, 120, 160, 190, 170, 170, 170, 170, 140, 110];
 const SACKS = { plastic: [25, 30, 20], paper: [15, 20, 35] };                 // a made-up clean-up drive
 const cities = [{ name: ['Manila', 'Maynila'], color: C1, data: MANILA }, { name: 'Davao', color: C2, data: DAVAO, dash: true }];
-const rain = lines(MONTHS, cities, { max: 450, step: 50, ylab: ['Rainfall (mm)', 'Ulan (mm)'], label: ['Double line graph of average monthly rainfall in Manila and Davao', 'Double line graph ng karaniwang buwanang ulan sa Maynila at Davao'] });
+const SRC = source(['Port Area (Manila) and Davao City stations. Source: PAGASA climatological normals (30-year averages), rounded to the nearest 10 mm.', 'Mga istasyon ng Port Area (Maynila) at Davao City. Pinagmulan: climatological normals ng PAGASA (30-taong average), na ini-round off sa pinakamalapit na 10 mm.']);
+const rain = lines(MONTHS, cities, { max: 450, step: 50, ylab: ['Rainfall (mm)', 'Ulan (mm)'], label: ['Double line graph of average monthly rainfall in Manila and Davao', 'Double line graph ng karaniwang buwanang ulan sa Maynila at Davao'] }) + SRC;
 const M = ['Manila', 'Maynila'];
-const rainTable = `<div style="overflow-x:auto">${[0, 4, 8].map(i => table([['mm', ...MONTHS.slice(i, i + 4)], [M, ...MANILA.slice(i, i + 4)], ['Davao', ...DAVAO.slice(i, i + 4)]])).join('')}</div>`;
+const rainTable = `<div style="overflow-x:auto">${[0, 4, 8].map(i => table([['mm', ...MONTHS.slice(i, i + 4)], [M, ...MANILA.slice(i, i + 4)], ['Davao', ...DAVAO.slice(i, i + 4)]])).join('')}</div>` + SRC;
 const sacks = bars([['Grade 4', 'Baitang 4'], ['Grade 5', 'Baitang 5'], ['Grade 6', 'Baitang 6']], [{ name: ['Plastic', 'Plastik'], color: C1, data: SACKS.plastic }, { name: ['Paper', 'Papel'], color: C2, data: SACKS.paper }],
   { max: 40, step: 5, ylab: ['Sacks', 'Sako'], label: ['Double bar graph of sacks of plastic and paper collected by Grades 4, 5 and 6', 'Double bar graph ng mga sako ng plastik at papel na nakolekta ng Baitang 4, 5 at 6'] });
 
@@ -25,7 +26,7 @@ const D1 = {
     art: () => rainTable,
     steps: [
       { who: 'leo', mood: 'teach', text: 'Two sets of data, the same months, the same unit. Use a <b>double line graph</b>. The <b>legend</b> tells you which line is which.', art: () => rain },
-      { who: 'weiming', text: 'Add up the months: Manila gets <b>2100 mm</b> a year and Davao gets <b>1760 mm</b>. I win!' },
+      { who: 'weiming', text: 'Add up the months: Manila gets about <b>2100 mm</b> a year and Davao gets about <b>1760 mm</b>. I win!' },
       { who: 'chloe', mood: 'think', text: 'But look at January to March. Davao\'s line is far <b>above</b> Manila\'s. In January it is 140 mm against 20 mm.' },
       { who: 'arjun', text: 'So count the months. Davao has more rain in January, February, March, April, May, November and December. That is <b>7 months out of 12</b>.' },
       { who: 'aisyah', text: 'Then Bea is right too! It depends on the question: the <b>whole year</b>, or <b>most months</b>.' },
@@ -58,7 +59,7 @@ const D1 = {
     { id: 'i', level: 3, type: 'blanks', prompt: 'Manila\'s total for the year is <b>2100 mm</b>. If the same amount fell every month, how much would fall each month? In how many months does Manila <b>really</b> get more than that?',
       art: rainTable, template: '{0} mm each month; more in {1} months', blanks: [{ answer: 175, label: 'mm each month' }, { answer: 5, label: 'number of months' }], hint: 'Divide 2100 by 12. Then compare each month with your answer.', solution: ['2100 ÷ 12 = <b>175</b> mm.', 'June 250, July 420, August 430, September 360 and October 230 are more than 175: <b>5</b> months.'] },
   ],
-  adult: '<b>MATATAG link:</b> <b>Grade 5</b>, Q3, Data and Probability: choose between bar and line graphs, interpret double bar and double line graphs, and draw conclusions. Sharing a total equally (question i) leads to the average, which is enrichment here.<br><b>About the numbers:</b> the rainfall comes from PAGASA\'s climatological normals for Port Area (Manila) and Davao City, rounded to the nearest 10 mm. The clean-up drive is a made-up example.<br><b>Common mistakes:</b> mixing up the two lines; using the yearly total to answer a question about certain months.<br><b>Tip:</b> ask relatives in another province when their rainy months are, then compare with yours.',
+  adult: '<b>MATATAG link:</b> <b>Grade 5</b>, Q3, Data and Probability: choose between bar and line graphs, interpret double bar and double line graphs, and draw conclusions. Sharing a total equally (question i) leads to the average, which is enrichment here.<br><b>About the numbers:</b> the rainfall comes from PAGASA\'s climatological normals for Port Area (Manila) and Davao City, rounded to the nearest 10 mm. The <a href="https://www.pagasa.dost.gov.ph/climate/climatological-normals" target="_blank" rel="noopener">PAGASA page</a> says these are 30-year averages but does not say which years. PAGASA\'s separate station sheet for 1991–2020 gives slightly different figures (for example, 476 mm for August in Manila), so don\'t mix the two. The clean-up drive is a made-up example.<br><b>Common mistakes:</b> mixing up the two lines; using the yearly total to answer a question about certain months.<br><b>Tip:</b> ask relatives in another province when their rainy months are, then compare with yours.',
 };
 
 /* ---------- What are the chances? ---------- */

@@ -11,9 +11,9 @@
  "D1|explore.steps.1.text": "Nasa <b>ibaba</b> ang oras o panahon. Nasa <b>gilid</b> ang dami. Maglagay ng isang tuldok sa bawat buwan, saka pagdugtungin ang mga tuldok ayon sa pagkakasunod-sunod.",
  "D1|explore.steps.2.text": "Mababa at patag ang linya mula Enero hanggang Abril. Iyon ang mga tuyong buwan! Mabilis itong tumataas mula Mayo at umaabot sa tuktok sa <b>Agosto</b>, sa 430 mm.",
  "D1|explore.steps.3.text": "Ang <b>pinakamatarik</b> na pag-akyat ay mula Hunyo hanggang Hulyo: 420 − 250 = <b>170 mm</b> ang dagdag. Malaki ang pagbabago kapag matarik ang linya.",
- "D1|explore.steps.4.text": "Mula Hunyo hanggang Oktubre: 250 + 420 + 430 + 360 + 230 = <b>1690 mm</b>. 2100 mm ang buong taon. Kaya karamihan ng ulan ay bumabagsak sa loob lang ng 5 buwan.",
+ "D1|explore.steps.4.text": "Mula Hunyo hanggang Oktubre: 250 + 420 + 430 + 360 + 230 = <b>1690 mm</b>. 2100 mm ang buong taon. (Tantiya ang mga ito, dahil mga bilang na ini-round off ang pinagsama natin.) Kaya karamihan ng ulan ay bumabagsak sa loob lang ng 5 buwan.",
  "D1|explore.steps.5.text": "Pebrero ang pinakatuyo, na may 10 mm lang. Sa Pebrero natin gawin ang reunion!",
- "D1|explore.steps.6.text": "Magandang pasya. Tandaan lang na hindi pangako ang average. Maaari ka pa ring gulatin ng isang Pebrero.",
+ "D1|explore.steps.6.text": "Magandang pasya. Pero hindi pangako ang average. 150 mm ang average ng Mayo. <b>Bawat</b> Mayo ba ay may 150 mm na ulan? Hindi! May mga Mayo na mas marami at may mga Mayo na mas kaunti. Maaari ka ring gulatin ng isang Pebrero.",
  "D1|keys.0.title": "Panahon sa ibaba",
  "D1|keys.0.text": "Pinakabagay ang line graph sa bagay na <b>nagbabago sa paglipas ng panahon</b>.",
  "D1|keys.1.title": "Basahin ang isang punto",
@@ -64,10 +64,11 @@
  "D1|practice.7.options.4": "2 p.m. hanggang 4 p.m.",
  "D1|practice.7.hint": "Kung walang ulan, hindi nagbabago ang taas ng tubig. Ano ang hitsura ng linya?",
  "D1|practice.7.solution.0": "Patag ang linya mula <b>12 nn hanggang 2 p.m.</b> Nanatili sa 40 mm ang tubig, kaya walang ulan.",
+ "D1|practice.7.solution.1": "Mag-ingat: <b>naiipon</b> ang ulan sa rain gauge. Sa buwanang graph, ang patag na linya ay nangangahulugang <b>magkapareho</b> ang dami ng ulan sa bawat buwan, hindi zero.",
  "D1|practice.8.prompt": "Tingnan ulit ang rain gauge ni Amina. Sa aling 2 oras <b>pinakamalakas</b> ang ulan? Ilang millimeter ang bumagsak sa 2 oras na iyon?",
  "D1|practice.8.template": "{0} mm",
  "D1|practice.8.hint": "Hanapin ang pinakamatarik na bahagi. Pagkatapos, ibawas ang dalawang basa.",
  "D1|practice.8.solution.0": "Ang pinakamatarik na bahagi ay mula 8 a.m. hanggang 10 a.m.",
  "D1|practice.8.solution.1": "Tumaas ang tubig mula 10 mm hanggang 35 mm: 35 − 10 = <b>25</b> mm.",
- "D1|adult": "<b>Ugnay sa MATATAG:</b> <b>Grade 4</b>, Q4, Data and Probability: ipakita at bigyang-kahulugan ang datos sa paglipas ng panahon sa talahanayan o single line graph, at lumutas ng mga suliranin gamit ito.<br><b>Tungkol sa mga bilang:</b> galing ang buwanang ulan sa climatological normals ng PAGASA para sa Port Area, Maynila, na ini-round off sa pinakamalapit na 10 mm. Mga halimbawa lang ang araw sa Baguio at ang rain gauge ni Amina.<br><b>Karaniwang pagkakamali:</b> pag-aakalang \"tuloy-tuloy na ulan\" ang patag na linya sa graph ng rain gauge, gayong ang ibig sabihin nito ay walang ulan; maling pagbasa sa scale na hindi tumataas nang tig-1.<br><b>Tip:</b> maglagay sa labas ng malinaw na lalagyang tuwid ang gilid at sukatin ang ulan gamit ang ruler. Kapag may bagyo, manatili sa loob at sundan na lang ang mga bulletin ng PAGASA."
+ "D1|adult": "<b>Ugnay sa MATATAG:</b> <b>Grade 4</b>, Q4, Data and Probability: ipakita at bigyang-kahulugan ang datos sa paglipas ng panahon sa talahanayan o single line graph, at lumutas ng mga suliranin gamit ito.<br><b>Tungkol sa mga bilang:</b> galing ang buwanang ulan sa climatological normals ng PAGASA para sa Port Area, Maynila, na ini-round off sa pinakamalapit na 10 mm. Ayon sa <a href=\"https://www.pagasa.dost.gov.ph/climate/climatological-normals\" target=\"_blank\" rel=\"noopener\">pahina ng PAGASA</a>, 30-taong average ang mga ito, pero hindi nito sinasabi kung aling mga taon. Bahagyang iba ang mga bilang sa hiwalay na station sheet ng PAGASA para sa 1991–2020 (halimbawa, 476 mm sa Agosto sa Maynila), kaya huwag paghaluin ang dalawa. Mga halimbawa lang ang araw sa Baguio at ang rain gauge ni Amina.<br><b>Karaniwang pagkakamali:</b> pag-aakalang \"tuloy-tuloy na ulan\" ang patag na linya sa graph ng rain gauge, gayong ang ibig sabihin nito ay walang ulan; maling pagbasa sa scale na hindi tumataas nang tig-1.<br><b>Tip:</b> maglagay sa labas ng malinaw na lalagyang tuwid ang gilid at sukatin ang ulan gamit ang ruler. Kapag may bagyo, manatili sa loob at sundan na lang ang mga bulletin ng PAGASA."
 }

@@ -7,6 +7,8 @@ export const w = x => (Array.isArray(x) ? x[isFil ? 1 : 0] : String(x));
 export const C1 = '#0c8b95', C2 = '#c93a2e';
 const GRID = '#cfd8e6';
 export const MONTHS = [['Jan', 'Ene'], ['Feb', 'Peb'], ['Mar', 'Mar'], ['Apr', 'Abr'], ['May', 'May'], ['Jun', 'Hun'], ['Jul', 'Hul'], ['Aug', 'Ago'], ['Sep', 'Set'], ['Oct', 'Okt'], ['Nov', 'Nob'], ['Dec', 'Dis']];
+// Source line under a graph or table: [English, Filipino]
+export const source = pair => `<p class="src">${w(pair)}</p>`;
 const say = s => s.replace(/"/g, '');
 
 // Small pictures for pictographs, each drawn in a 28 × 28 box centred on (0, 0).
