@@ -1,9 +1,9 @@
 import { fmt } from './format.js';
-import { getQ, setQ, noteMiss, noteShown, noteSolved } from './store.js?v=20261224b';
-import { checkBlank, checkQuestion, diagnose, feedback, answerText, answerShow, notSimplest } from './marking.js?v=20261224b';
-import { boxContext, showUnit } from './units.js?v=20261224b';
+import { getQ, setQ, noteMiss, noteShown, noteSolved } from './store.js?v=20261224c';
+import { checkBlank, checkQuestion, diagnose, feedback, answerText, answerShow, notSimplest } from './marking.js?v=20261224c';
+import { boxContext, showUnit } from './units.js?v=20261224c';
 import { leoFace } from './art.js';
-import { t, artLabel, PRAISE, TRY } from './i18n.js?v=20261224b';
+import { t, artLabel, PRAISE, TRY } from './i18n.js?v=20261224c';
 const tr = t; // tag() below has a local `t`
 
 const pick = a => a[Math.floor(Math.random() * a.length)];
@@ -37,7 +37,7 @@ function boxNames(tpl, blanks, n) {
   return blanks.map((b, i) => {
     const c = ctx[i] || { before: '', after: '', unit: '' };
     const near = c.before.replace(/[₱$\s]+$/, '').split(/\n|\s{3,}|[;.]\s/).pop().replace(/[\s:=]+$/, '').trim();
-    const noun = c.unit ? '' : (c.after.match(/^\s*(\p{L}[\p{L}'-]*(?: \p{L}[\p{L}'-]*){0,3})(?![\p{L}'-]| *\p{L}*[^.;,\n]*:)/u) || [])[1];
+    const noun = c.unit ? '' : (c.after.split('\n')[0].match(/^\s*(\p{L}[\p{L}'-]*(?: \p{L}[\p{L}'-]*){0,3})(?![\p{L}'-]| *\p{L}*[^.;,\n]*:)/u) || [])[1];
     return [n ? t('Question {0}', n) : '', b.label || near, part[i] || '', blanks.length > 1 ? t('answer {0} of {1}', i + 1, blanks.length) : t('answer'), c.unit ? t('in {0}', showUnit(c.unit)) : noun || '']
       .filter(Boolean).join(', ').replace(/"/g, '&quot;');
   });
@@ -58,7 +58,7 @@ export const THINK = {
 };
 
 export function renderQuestion(q, n, topicId, onChange) {
-  const el = h('article', { class: 'q', id: 'q-' + q.id, 'aria-label': t('Question {0}', n) });
+  const el = h('article', { class: 'q', id: 'q-' + q.id, 'data-n': n, 'aria-label': t('Question {0}', n) });
   const lv = q.level || 1;
   el.innerHTML = `<div class="q-head"><div class="q-num">${n}</div>
     <div class="q-level l${lv}">${t(LEVEL[lv])}</div>
@@ -110,7 +110,7 @@ export function renderQuestion(q, n, topicId, onChange) {
       body.append(row);
     });
   } else if (q.type === 'proof') {
-    body.append(h('textarea', { class: 'proof-box', rows: '5', 'aria-label': t('Write your working or proof here'), placeholder: t('Write your argument here first. Then reveal the model answer and tick off what you covered.') }));
+    body.append(h('textarea', { class: 'proof-box', rows: '5', 'aria-label': t('Question {0}', n) + ': ' + t('Write your working or proof here'), placeholder: t('Write your argument here first. Then reveal the model answer and tick off what you covered.') }));
   } else if (q.type === 'blanks') {
     body.append(h('div', { class: 'blanks' }, renderTemplate(q.template, q.blanks, n)));
     const HELP = { set: 'For more than one answer, type them all, e.g. <code>3 or -5</code>.', pair: 'Type a pair like <code>(2, -1)</code>.', ineq: 'Type an inequality like <code>m &lt; 2</code> or <code>-1 &lt;= x &lt; 3</code> (use &lt;= for ≤).', expr: 'Type an expression like <code>3x - 4</code> or <code>a^2 + 2ab</code>.' };

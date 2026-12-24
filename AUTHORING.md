@@ -194,6 +194,13 @@ Gi asked that Sec 1–3 build in MOE's 21st Century Competencies framework (http
 - **Tries:** only a wrong value uses up a try. An equal but unsimplified fraction, another unit, a zero denominator or an unreadable answer gets its own message.
 - **After changing `engine.js`, `store.js`, `marking.js`, `units.js`, `i18n.js` or `style.css`:** change the `?v=` date everywhere it appears (`grep -rn '?v=' js index.html`), always to the same value, or returning visitors may get a mix of old and new files.
 
+## 17. Lesson pages: section links and data tables (December 2026)
+
+- **Section links:** `js/lesson.js` draws the strip that stays in view (example, key idea, current question). They are buttons, not `#` links, because the router uses the part after `#`.
+- **Graphs:** the helpers in `charts.js` add "Read this graph as a table". Put in it only what the graph shows, never the answer.
+- **Picture descriptions:** say what is drawn, with its numbers, and leave the reasoning to the pupil.
+- **Narrow phones:** check 320, 360 and 390 px. Nothing should be wider than the screen.
+
 ## Look and feel
 Hand-painted jeepney lettering and fiesta posters, so that this site does not look like its sister sites.
 - **Colors** (`:root` in `css/style.css`): navy ink, capiz white, signal red, jeepney blue, mango, fiesta pink, sea and leaf green. Unit and part colors in the catalogs use only `#0b4fae`, `#0a7285`, `#b81e6e`, `#ffbf1f`, `#c9261c` and `#0a7a48`. White lettering goes on all of them except mango, which takes navy (`paint()` in `js/app.js` handles this).

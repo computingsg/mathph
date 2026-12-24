@@ -254,6 +254,11 @@ export const FIL = {
   '✓ Solved with help': '✓ Nalutas nang may tulong',
   'Solution opened': 'Binuksan ang solusyon',
   'Not solved yet': 'Hindi pa nalulutas',
+  // section links and graph tables
+  'On this page': 'Sa pahinang ito',
+  'Example': 'Halimbawa',
+  'Key idea': 'Tandaan',
+  'Read this graph as a table': 'Basahin ang graph na ito bilang talahanayan',
   // names of the answer boxes, for screen readers
   'Question {0}': 'Tanong {0}',
   'Question {0}, choices': 'Tanong {0}, mga pagpipilian',

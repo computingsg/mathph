@@ -105,6 +105,12 @@ for (const [template, blanks, typed, kind, whys, has, not] of marks) {
   const miss = d.kind !== kind || d.whys.join(',') !== whys || (has && !has.split('|').every(w => text.includes(w))) || (not && not.split('|').some(w => text.includes(w)));
   if (miss) { bad++; console.log(`FAIL marking ${template} ${typed}: ${d.kind} [${d.whys}] ${text}`); }
 }
+// words on the next line, the next box's label and a plural s are not the unit of a box
+for (const [tpl, want] of [['{0} cm<br>{1} kg', ['cm', 'kg']], ['Length = {0}<br>m = {1}', ['', '']], ['Cost:<br>₱{0}', ['₱']], ['A = {0} &nbsp; G = {1}', ['', '']],
+  ['f = {0} &nbsp;&nbsp; g = {1}', ['', '']], ['five {0}s', ['']], ['{0} s', ['s']], ['{0} m³ = {1} L', ['m³', 'l']]]) {
+  const got = boxContext({ template: tpl, blanks: [{}, {}] }).map(c => c.unit);
+  if (got.join() !== want.join()) { bad++; console.log(`FAIL unit beside the box: ${tpl} gave ${got}`); }
+}
 // The printed unit is accepted, and a contradictory one is not, in every number box on the site, on the English and the Filipino page.
 const filText = {};
 for (const lv of ['p1', 'p2', 'p3', 'p4', 'p5', 'p6']) Object.assign(filText, JSON.parse(fs.readFileSync(new URL(`./js/i18n/fil/${lv}.json`, import.meta.url), 'utf8')));

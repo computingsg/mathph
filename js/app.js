@@ -7,9 +7,10 @@ import { PARTS as P2_PARTS, UNITS as P2_UNITS } from './content/p2/catalog.js';
 import { TOPICS } from './content/index.js';
 import { fmt } from './format.js';
 // The ?v= makes returning visitors load a matching set of files. Change it in every file at once: see AUTHORING.md section 16.
-import { renderQuestion } from './engine.js?v=20261224b';
-import { topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261224b';
-import { t as tr, isFil, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=20261224b';
+import { renderQuestion } from './engine.js?v=20261224c';
+import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261224c';
+import { t as tr, isFil, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=20261224c';
+import { sectionNav, clearSectionNav } from './lesson.js?v=20261224c';
 import * as A from './art.js';
 
 const main = document.getElementById('main');
@@ -73,6 +74,7 @@ const starStr = n => `${'★'.repeat(n)}<span class="off">${'★'.repeat(3 - n)}
 let routeNo = 0;
 async function route() {
   const no = ++routeNo;
+  clearSectionNav();
   const hash = location.hash || '#/';
   const [, page, arg] = hash.split('/');
   if (page === 't' && arg) {
@@ -290,6 +292,10 @@ function renderTopic(id) {
   };
   t.practice.forEach((q, k) => ql.append(renderQuestion(q, k + 1, t.id, update)));
   update();
+  sectionNav(main, [
+    { label: tr('Example'), el: main.querySelector('#explore') },
+    { label: tr('Key idea'), el: main.querySelector('#keys') },
+  ], el => !['first', 'later', 'proof'].includes(getQ(t.id, el.id.slice(2))?.status));
 }
 
 // AI illustration: { src, alt, w, h }

@@ -1,0 +1,3 @@
+// The numbers behind a graph, as a table the reader can open. It holds only what the graph shows, never the answer.
+import { t } from './i18n.js?v=20261224c';
+export const dataTable = (head, rows, note = '') => `<details class="data-table"><summary>${t('Read this graph as a table')}</summary><div class="dt-scroll"><table class="tbl"><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(([n, ...v]) => `<tr><th scope="row">${n}</th>${v.map(x => `<td>${x ?? '?'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${note ? `<p>${note}</p>` : ''}</details>`;

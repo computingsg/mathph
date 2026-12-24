@@ -1,7 +1,8 @@
 // Graphs for the Data and Chance unit (all grades). Everything is computed from the data passed in, so graphs match the numbers.
 // Words inside a graph are given as [English, Filipino] pairs, because the translation layer does not reach into drawings.
+import { dataTable } from '../datatable.js?v=20261224c';
 import { svg, T, INK } from './p5/draw.js';
-import { isFil } from '../i18n.js?v=20261224b';
+import { isFil } from '../i18n.js?v=20261224c';
 
 export const w = x => (Array.isArray(x) ? x[isFil ? 1 : 0] : String(x));
 export const C1 = '#0c8b95', C2 = '#c93a2e';
@@ -33,7 +34,8 @@ export function pictograph(rows, { icon = 'child', key = 1, keyText = null, icon
   });
   if (keyText) g += `<g transform="translate(22 ${H - 18})">${ICON[icon]}</g>` + T(40, H - 13, '= ' + w(keyText), { size: 15, anchor: 'start' });
   const W2 = Math.max(W, 230);
-  return svg(`0 0 ${W2} ${H}`, g, say(w(label)), `style="max-width:${W2}px"`);
+  return svg(`0 0 ${W2} ${H}`, g, say(w(label)), `style="max-width:${W2}px"`)
+    + dataTable(['', w(['Pictures', 'Mga larawan'])], rows.map(([n, a]) => [w(n), a / (key || 1)]), keyText ? w(['One picture', 'Isang larawan']) + ' = ' + w(keyText) : '');
 }
 // value axis, gridlines and axis titles shared by the bar and line graphs
 function frame({ L, R, top, bot, max, step, ylab }) {
@@ -44,6 +46,8 @@ function frame({ L, R, top, bot, max, step, ylab }) {
   return { g, y };
 }
 const legend = (series, y, x0) => { let x = x0, g = ''; for (const s of series) { g += `<rect x="${x}" y="${y - 11}" width="14" height="14" rx="3" fill="${s.color}" stroke="${INK}" stroke-width="1.5"/>` + T(x + 20, y + 1, w(s.name), { size: 13, anchor: 'start' }); x += 36 + w(s.name).length * 7.6; } return g; };
+const AMOUNT = () => w(['Amount', 'Dami']);
+const seriesTable = (cats, series, ylab) => dataTable(['', ...series.map(s => (series.length > 1 ? w(s.name) : w(ylab) || AMOUNT()))], cats.map((c, i) => [w(c), ...series.map(s => s.data[i])]), series.length > 1 && ylab ? w(ylab) : '');
 // vertical bars. cats: labels; series: [{ name, color, data }]
 export function bars(cats, series, { max, step, ylab = '', label = 'Bar graph', W = 380 } = {}) {
   const L = 40, R = W - 8, two = series.length > 1, top = two ? 54 : 32, bot = top + 180, H = bot + 28;
@@ -56,7 +60,7 @@ export function bars(cats, series, { max, step, ylab = '', label = 'Bar graph', 
     g += T(mid, bot + 18, w(c), { size: 13 });
   });
   if (two) g += legend(series, 16, L);
-  return svg(`0 0 ${W} ${H}`, g, say(w(label)), `style="max-width:${W}px"`);
+  return svg(`0 0 ${W} ${H}`, g, say(w(label)), `style="max-width:${W}px"`) + seriesTable(cats, series, ylab);
 }
 // horizontal bars, one series
 export function hbars(rows, { max, step, xlab = '', label = 'Bar graph', W = 380, color = C1 } = {}) {
@@ -65,7 +69,8 @@ export function hbars(rows, { max, step, xlab = '', label = 'Bar graph', W = 380
   for (let v = 0; v <= max; v += step) g += `<path d="M${x(v).toFixed(1)} 6 V${bot}" stroke="${v ? GRID : INK}" stroke-width="${v ? 1.3 : 2.5}"/>` + T(x(v), bot + 17, v, { size: 12 });
   rows.forEach(([n, v], i) => { const y = 8 + i * rh; g += `<path d="M${L} ${y + 6} H${(x(v) - 3).toFixed(1)} q3 0 3 3 v${rh - 18} q0 3 -3 3 H${L}z" fill="${color}"/>` + T(L - 8, y + rh / 2 + 5, w(n), { size: 14, anchor: 'end' }); });
   if (xlab) g += T((L + R) / 2, bot + 36, w(xlab), { size: 12.5 });
-  return svg(`0 0 ${W} ${bot + (xlab ? 44 : 26)}`, g, say(w(label)), `style="max-width:${W}px"`);
+  return svg(`0 0 ${W} ${bot + (xlab ? 44 : 26)}`, g, say(w(label)), `style="max-width:${W}px"`)
+    + dataTable(['', w(xlab) || AMOUNT()], rows.map(([n, v]) => [w(n), v]));
 }
 // line graph with a dot at each value
 export function lines(cats, series, { max, step, ylab = '', label = 'Line graph', W = 400 } = {}) {
@@ -79,7 +84,7 @@ export function lines(cats, series, { max, step, ylab = '', label = 'Line graph'
     s.data.forEach((v, i) => { g += s.dash ? `<rect x="${(x(i) - 4.5).toFixed(1)}" y="${(y(v) - 4.5).toFixed(1)}" width="9" height="9" fill="${s.color}" stroke="#fff" stroke-width="1.5"/>` : `<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="5" fill="${s.color}" stroke="#fff" stroke-width="1.5"/>`; });
   }
   if (two) g += legend(series, 16, L);
-  return svg(`0 0 ${W} ${H}`, g, say(w(label)), `style="max-width:${W}px"`);
+  return svg(`0 0 ${W} ${H}`, g, say(w(label)), `style="max-width:${W}px"`) + seriesTable(cats, series, ylab);
 }
 // slices: [[label, share, text?], …]; shares are parts of `total` (100 for percent, 360 for degrees). Text sits outside the circle.
 export function pie(slices, { total = 100, unit = '%', label = 'Pie graph', maxw = 340 } = {}) {
@@ -92,7 +97,8 @@ export function pie(slices, { total = 100, unit = '%', label = 'Pie graph', maxw
     t += T(x, y - 2, w(n), { size: 13.5, anchor }) + T(x, y + 14, txt ?? `${v}${unit}`, { size: 13.5, anchor });
     a = b;
   });
-  return svg('0 0 340 226', g + t, say(w(label)), `style="max-width:${maxw}px"`);
+  return svg('0 0 340 226', g + t, say(w(label)), `style="max-width:${maxw}px"`)
+    + dataTable(['', AMOUNT()], slices.map(([n, v, txt]) => [w(n), txt === undefined ? `${v}${unit}` : txt.trim() || '?']));
 }
 // table with a header row and a header column; cells are numbers or [English, Filipino]
 export const table = rows => `<table class="tbl">${rows.map((r, i) => `<tr>${r.map((c, j) => (i && j ? `<td>${w(c)}</td>` : `<th>${w(c)}</th>`)).join('')}</tr>`).join('')}</table>`;
