@@ -6,10 +6,10 @@ import { PARTS as P1_PARTS, UNITS as P1_UNITS } from './content/p1/catalog.js';
 import { PARTS as P2_PARTS, UNITS as P2_UNITS } from './content/p2/catalog.js';
 import { TOPICS } from './content/index.js';
 import { fmt } from './format.js';
-// The ?v= makes returning visitors load a matching set of files. Change it whenever engine.js or store.js changes.
-import { renderQuestion } from './engine.js?v=20261224';
-import { topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261224';
-import { t as tr, isFil, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js';
+// The ?v= makes returning visitors load a matching set of files. Change it in every file at once: see AUTHORING.md section 16.
+import { renderQuestion } from './engine.js?v=20261224b';
+import { topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261224b';
+import { t as tr, isFil, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=20261224b';
 import * as A from './art.js';
 
 const main = document.getElementById('main');

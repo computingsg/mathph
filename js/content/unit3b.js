@@ -2,7 +2,7 @@
 // Line symmetry, reflections and half turns on woven grids. Every pattern here was made up for this page; none copies a community's own design.
 // 'X' is a colored square, '.' is a plain one. All drawings come from these rows, so pictures and answers match.
 import { svg, T, INK } from './p5/draw.js';
-import { isFil } from '../i18n.js';
+import { isFil } from '../i18n.js?v=20261224b';
 
 const w = (en, fil) => (isFil ? fil : en);
 const RED = '#b3261e', PLAIN = '#fbf3e4', EDGE = '#d9c7a6', MIRROR = '#0b6fb8', TODO = '#e6e9ef';

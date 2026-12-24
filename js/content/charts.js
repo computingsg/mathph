@@ -1,7 +1,7 @@
 // Graphs for the Data and Chance unit (all grades). Everything is computed from the data passed in, so graphs match the numbers.
 // Words inside a graph are given as [English, Filipino] pairs, because the translation layer does not reach into drawings.
 import { svg, T, INK } from './p5/draw.js';
-import { isFil } from '../i18n.js';
+import { isFil } from '../i18n.js?v=20261224b';
 
 export const w = x => (Array.isArray(x) ? x[isFil ? 1 : 0] : String(x));
 export const C1 = '#0c8b95', C2 = '#c93a2e';

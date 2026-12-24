@@ -2,7 +2,7 @@
 // A bare number is always fine. A typed unit must be the one the answer box asks for:
 // the unit is read from the text printed next to the box, or from `unit` on the blank.
 // English and Filipino names both work, whichever language the page is in.
-import { t } from './i18n.js';
+import { t } from './i18n.js?v=20261224b';
 
 export const UNITS = {
   '₱': ['₱', 'php', 'p', 'peso', 'pesos', 'piso', 'pisong'], cents: ['¢', 'cent', 'cents', 'centavo', 'centavos', 'sentimo'], $: ['$', 'dollar', 'dollars'], '%': ['%', 'percent', 'per cent', 'porsiyento'],

@@ -192,7 +192,7 @@ Gi asked that Sec 1–3 build in MOE's 21st Century Competencies framework (http
 - **Filipino:** the unit is read from the Filipino template on the Filipino page, so both templates need the same unit beside the box (`tests.mjs` checks this). New units go in `UNITS` with their English and Filipino names. New feedback sentences go in `SAY` and in `js/i18n.js`.
 - **Labels:** a screen reader hears the question number, the blank's `label` (or the words before the box) and the unit. Give a blank a `label` when the words before it do not name the quantity.
 - **Tries:** only a wrong value uses up a try. An equal but unsimplified fraction, another unit, a zero denominator or an unreadable answer gets its own message.
-- **After changing `engine.js` or `store.js`:** change the `?v=` date in the imports at the top of `app.js` and `engine.js` and in `index.html`, or returning visitors may get a mix of old and new files.
+- **After changing `engine.js`, `store.js`, `marking.js`, `units.js`, `i18n.js` or `style.css`:** change the `?v=` date everywhere it appears (`grep -rn '?v=' js index.html`), always to the same value, or returning visitors may get a mix of old and new files.
 
 ## Look and feel
 Hand-painted jeepney lettering and fiesta posters, so that this site does not look like its sister sites.
