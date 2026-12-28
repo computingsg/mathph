@@ -113,7 +113,7 @@ for (const [tpl, want] of [['{0} cm<br>{1} kg', ['cm', 'kg']], ['Length = {0}<br
 }
 // The printed unit is accepted, and a contradictory one is not, in every number box on the site, on the English and the Filipino page.
 const filText = {};
-for (const lv of ['p1', 'p2', 'p3', 'p4', 'p5', 'p6']) Object.assign(filText, JSON.parse(fs.readFileSync(new URL(`./js/i18n/fil/${lv}.json`, import.meta.url), 'utf8')));
+Object.assign(filText, ...fs.readdirSync(new URL('./js/i18n/fil/topics/', import.meta.url)).map(f => JSON.parse(fs.readFileSync(new URL('./js/i18n/fil/topics/' + f, import.meta.url), 'utf8'))));
 for (const [tid, t] of Object.entries(TOPICS)) (t.practice || []).forEach((q, k) => {
   if (q.type !== 'blanks') return;
   const en = boxContext(q), fil = boxContext({ ...q, template: filText[`${tid}|practice.${k}.template`]?.[1] || q.template });
@@ -145,6 +145,11 @@ for (const [tid, t] of Object.entries(TOPICS)) (t.practice || []).forEach((q, k)
   is('old records', scoreLine(topicScore(topic)), '1 on your own · 1 with help · 1 solution opened · 6 left');
   noteSolved('T', 'c'); is('old reveal, then solved', getQ('T', 'c').status, 'later');
   resetAll();
+}
+// ----- the browser loads one topic at a time: its list of topics is up to date, and each topic arrives whole -----
+{
+  const { execFileSync } = await import('child_process');
+  try { execFileSync(process.execPath, [new URL('./tools/summary.mjs', import.meta.url).pathname, '--check']); } catch (e) { bad++; console.log('FAIL', String(e.stdout || e).trim()); }
 }
 console.log(`${n} questions checked, ${bad} problems`);
 process.exit(bad ? 1 : 0);

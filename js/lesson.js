@@ -1,6 +1,6 @@
 // The strip of section links that stays in view on a lesson page: worked example, key idea, current question.
 // The site's router uses the address after "#", so these are buttons that move focus, not links.
-import { t } from './i18n.js?v=20261228a';
+import { t } from './i18n.js?v=20261228b';
 
 let stop = null;
 
