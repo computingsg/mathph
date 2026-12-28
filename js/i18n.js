@@ -5,7 +5,7 @@
 //  - Topic content: js/i18n/fil/topics/<topic id>.json (built by tools/i18n/build.mjs), applied to a topic just before it is shown.
 //    Each entry is "<topicId>|<path>": [hash of the English, Filipino]; a stale or missing entry leaves the English in place.
 //  - Words inside drawings: js/i18n/fil/labels.json (English label → Filipino), applied at the same time by js/labels.js.
-import { labelTopic } from './labels.js?v=20261228c';
+import { labelTopic } from './labels.js?v=20261229a';
 import { walk, hash } from './walk.js';
 
 const KEY = 'pmt-lang';
@@ -306,6 +306,17 @@ export const FIL = {
   'I cannot read {box}. Type just the number, like <b>12</b>, <b>0.5</b> or <b>3/4</b>.': 'Hindi ko mabasa ang {box}. I-type lang ang bilang, gaya ng <b>12</b>, <b>0.5</b> o <b>3/4</b>.',
   'I cannot read that answer. Look at the example under the box.': 'Hindi ko mabasa ang sagot na iyan. Tingnan ang halimbawa sa ilalim ng kahon.',
   'I cannot read {box}. Look at the example under the boxes.': 'Hindi ko mabasa ang {box}. Tingnan ang halimbawa sa ilalim ng mga kahon.',
+  'How to type numbers': 'Paano mag-type ng bilang',
+  'Type a whole number with digits only. Leave out any comma, point or space you see inside a big number.': 'Mga digit lang ang i-type para sa whole number. Huwag i-type ang kuwit, tuldok o puwang na nakikita mo sa loob ng malaking bilang.',
+  'Accepted': 'Tinatanggap',
+  'Not accepted': 'Hindi tinatanggap',
+  'Whole number': 'Whole number',
+  'Decimal': 'Desimal',
+  'Fraction': 'Fraction',
+  'In a decimal, a point and a comma both work: <b>0.5</b> and <b>0,5</b> are the same.': 'Sa desimal, puwede ang tuldok at puwede rin ang kuwit: magkapareho ang <b>0.5</b> at <b>0,5</b>.',
+  'A fraction must be in its simplest form.': 'Dapat nasa simplest form (pinakapayak na anyo) ang fraction.',
+  'Check how you typed the number. Type <b>20000</b>, not <b>20,000</b>, <b>20.000</b> or <b>20 000</b>.': 'Suriin kung paano mo na-type ang bilang. I-type ang <b>20000</b>, hindi <b>20,000</b>, <b>20.000</b> o <b>20 000</b>.',
+  'Check how you typed {box}. Type <b>20000</b>, not <b>20,000</b>, <b>20.000</b> or <b>20 000</b>.': 'Suriin kung paano mo na-type ang {box}. I-type ang <b>20000</b>, hindi <b>20,000</b>, <b>20.000</b> o <b>20 000</b>.',
   // units.js
   'pesos': 'piso', 'centavos': 'sentimo', 'dollars': 'dolyar', 'liters': 'litro', 'mL': 'mL', 'degrees': 'digri', '°C': '°C', 'seconds': 'segundo', 'minutes': 'minuto', 'hours': 'oras',
   'days': 'araw', 'weeks': 'linggo', 'months': 'buwan', 'years': 'taon', 'pages': 'pahina',

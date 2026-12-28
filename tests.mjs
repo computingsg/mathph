@@ -58,10 +58,10 @@ pc.push([{ kind: 'set', answer: [3, 5] }, '5 or 3', true], [{ kind: 'set', answe
   [{ kind: 'ineq', answer: 'm<2' }, '2>m', true], [{ kind: 'ineq', answer: 'm<2' }, 'm<=2', false], [{ kind: 'ineq', answer: '-1<=x<3' }, '-1 ≤ x < 3', true],
   [{ kind: 'expr', answer: '3x-4' }, '-(4-3x)', true], [{ kind: 'expr', answer: '3x-4', simplified: true }, '-(4-3x)', false], [{ kind: 'expr', answer: '3x-4' }, '3x+4', false]);
 // Commas: thousands only
-pc.push([{ answer: 25 }, '2,5', false], [{ answer: 125 }, '12,5', false], [{ answer: 250 }, '0,250', false], [{ answer: 1200 }, '1,20,0', false], [{ answer: 1200 }, '1,200', true], [{ answer: 1200 }, '1 200', true],
-  [{ answer: 1000000 }, '1,000,000', true], [{ answer: 1200.5 }, '₱1,200.50', true], [{ answer: 1200 }, '1,200 cm', true], [{ answer: 400 }, '1,200/3', true], [{ kind: 'set', answer: [3, 5] }, '3,5', true]);
+pc.push([{ answer: 25 }, '2,5', false], [{ answer: 125 }, '12,5', false], [{ answer: 250 }, '0,250', false], [{ answer: 1200 }, '1,20,0', false], [{ answer: 1200 }, '1,200', false], [{ answer: 1200 }, '1 200', false],
+  [{ answer: 1000000 }, '1,000,000', false], [{ answer: 1200.5 }, '₱1,200.50', false], [{ answer: 1200 }, '1,200 cm', false], [{ answer: 400 }, '1,200/3', false], [{ kind: 'set', answer: [3, 5] }, '3,5', true]);
 // Philippine money and units (English and Filipino)
-pc.push([{ answer: 12.5 }, '₱12.50', true], [{ answer: 12 }, 'PHP 12', true], [{ answer: 12 }, 'P12', true], [{ answer: 12 }, 'p 12', true], [{ answer: 1200 }, '₱1,200', true],
+pc.push([{ answer: 12.5 }, '₱12.50', true], [{ answer: 12 }, 'PHP 12', true], [{ answer: 12 }, 'P12', true], [{ answer: 12 }, 'p 12', true], [{ answer: 1200 }, '₱1,200', false],
   [{ answer: 50 }, '50 centavos', true], [{ answer: 50 }, '50 sentimo', true], [{ answer: 20 }, '20 pesos', true], [{ answer: 20 }, '20 piso', true],
   [{ answer: 3 }, '3 oras', true], [{ answer: 15 }, '15 minuto', true], [{ answer: 15 }, '15 minutes', true], [{ answer: 45 }, '45 segundo', true], [{ answer: 9 }, '9 taon', true],
   [{ answer: 30 }, '30 pahina', true], [{ answer: 90 }, '90 digri', true], [{ answer: 90 }, '90°', true], [{ answer: 60 }, '60 km/h', true], [{ answer: 12 }, 'pp12', false]);
@@ -88,13 +88,13 @@ const marks = [
   ['{f:0,1}', [{ answer: 6 }, { answer: 8 }], ['3', '4'], 'nearly', 'equal,equal', 'another form', 'simplest'],
   ['{f:0,1} and {2}', [{ answer: 1 }, { answer: 2 }, { answer: 9 }], ['2', '4', '8'], 'value', 'form,form,value', 'simplest form|Answer 3 is not right', ''],
   ['₱{0}', one(4.5), ['₱4.50'], '', '', '', ''], ['₱{0}', one(4.5), ['450 centavos'], 'nearly', 'unit', 'pesos', ''], ['{0} centavos', one(80), ['₱80'], 'nearly', 'unit', 'centavos', ''],
-  ['₱{0}', one(1200), ['PHP 1,200'], '', '', '', ''], ['₱{0}', one(20), ['P20'], '', '', '', ''], ['₱{0}', one(20), ['20 piso'], '', '', '', ''], ['₱{0}', one(20), ['$20'], 'nearly', 'unit', 'pesos', ''],
+  ['₱{0}', one(1200), ['PHP 1,200'], 'entry', 'sep', '20000', ''], ['₱{0}', one(20), ['P20'], '', '', '', ''], ['₱{0}', one(20), ['20 piso'], '', '', '', ''], ['₱{0}', one(20), ['$20'], 'nearly', 'unit', 'pesos', ''],
   // English and Filipino unit words both work, whichever language the page is in
   ['{0} minuto', one(15), ['15 minutes'], '', '', '', ''], ['{0} minutes', one(15), ['15 minuto'], '', '', '', ''], ['{0} oras', one(3), ['3 minuto'], 'nearly', 'unit', 'hours', ''], ['{0} araw', one(3), ['3 linggo'], 'nearly', 'unit', 'days', ''],
   ['{0} m²', one(12), ['12 metro kuwadrado'], '', '', '', ''], ['{0} m²', one(12), ['12 square meters'], '', '', '', ''], ['{0} km/h', one(60), ['60 km bawat oras'], '', '', '', ''], ['{0} km/h', one(60), ['60 km per hour'], '', '', '', ''],
   ['{0} dm²', one(6), ['6 dm2'], '', '', '', ''], ['{0} °C', one(22), ['22°'], '', '', '', ''], ['{0} pahina', one(30), ['30 pages'], '', '', '', ''], ['{0} bata', one(20), ['20 bata'], '', '', '', ''],
   ['A = {0} G = {1}', [{ answer: 4 }, { answer: 7 }], ['4', '7 kg'], 'nearly', ',unit', 'does not use the one you typed', ''],
-  ['{0}', one(25), ['2,5'], 'entry', 'syntax', 'cannot read', same],
+  ['{0}', one(25), ['2,5'], 'value', 'value', '', ''],
   ['{0} m²', one(12), ['12 m2'], '', '', '', ''], ['{0} m²', one(12), ['12 sq m'], '', '', '', ''], ['{0} m²', one(12), ['12 m'], 'nearly', 'unit', 'm²', ''], ['{0} m', one(12), ['12 m²'], 'nearly', 'unit', 'in <b>m</b>', ''],
   ['{0} km/h', one(60), ['60 km / h'], '', '', '', ''], ['{0} km/h', one(60), ['60 h'], 'nearly', 'unit', 'km/h', ''], ['{0} hours', one(3), ['3 km/h'], 'nearly', 'unit', 'hours', ''], ['{0} minutes', one(3), ['3 min'], '', '', '', ''],
   ['{0} cm', one(300), ['3 m'], 'nearly', 'unit', 'cm', ''], ['{0} kg', one(80), ['80 kg'], '', '', '', ''], ['{0} pupils', one(20), ['20 pupils.'], '', '', '', ''], ['{0} pupils', one(20), ['20 apples'], 'entry', 'syntax', 'just the number', ''],
@@ -150,6 +150,16 @@ for (const [tid, t] of Object.entries(TOPICS)) (t.practice || []).forEach((q, k)
 {
   const { execFileSync } = await import('child_process');
   try { execFileSync(process.execPath, [new URL('./tools/summary.mjs', import.meta.url).pathname, '--check']); } catch (e) { bad++; console.log('FAIL', String(e.stdout || e).trim()); }
+}
+// ----- typing numbers (js/numbers.js): digits only in a big number, a point or a comma in a decimal -----
+{
+  const { diagnoseBlank } = await import('./js/marking.js');
+  const no = [[20000, '20,000'], [20000, '20.000'], [20000, '20 000'], [20000, '20\u00a0000'], [20, '20.000'], [1250000, '1.250.000'], [1250000, '1,250,000'], [1125, '1,125'], [1125, '1.125'], [1250.5, '1,250.5'], [1250.5, '1.250,5'], [400, '1,200/3'], [-20000, '-20,000']];
+  const yes = [[20000, '20000'], [0.5, '0,5'], [0.5, '0.5'], [-0.5, '-0,5'], [0.625, '0,625'], [1.125, '1,125'], [1.125, '1.125'], [1250.5, '1250,5'], [1250.5, '1250.5'], [0.75, '3/4'], [1.75, '1 3/4']];
+  for (const [answer, v] of no) if (diagnoseBlank({ answer }, v) !== 'sep') { bad++; console.log('TYPING FAIL', answer, v, 'should ask for digits only'); }
+  for (const [answer, v] of yes) if (diagnoseBlank({ answer }, v) !== '') { bad++; console.log('TYPING FAIL', answer, v, 'should be accepted'); }
+  for (const [answer, v] of [[25, '2,5'], [625, '0,625'], [125, '12,5'], [7, '20,5']]) if (checkBlank({ answer }, v)) { bad++; console.log('TYPING FAIL', answer, v, 'should be wrong'); }
+  for (const [answer, v, ok] of [[[2, 5], '2,5', true], [[2, 500], '2,500', true], [[2026, 2027], '2026 or 2027', true], [[2026, 2027], '2,026 or 2,027', false], [[2026, 2027], '2.026 or 2.027', false]]) if (checkBlank({ kind: 'set', answer }, v) !== ok) { bad++; console.log('TYPING FAIL set', answer, v); }
 }
 console.log(`${n} questions checked, ${bad} problems`);
 process.exit(bad ? 1 : 0);
