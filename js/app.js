@@ -13,9 +13,11 @@ import { t as tr, isFil, setLang, artLabel, translateCatalogs, translateTopic, i
 import { sectionNav, clearSectionNav } from './lesson.js?v=20261229a';
 import * as A from './art.js';
 import { mountNumberNote } from './numbers.js?v=20261229a';
+import { fitLabels } from './fit.js';
 import { mountWide } from './wide.js?v=20261229c';
 
 const main = document.getElementById('main');
+fitLabels(main);
 mountWide(main, tr);
 const SITE = 'PH Math Thinkers';
 
@@ -59,7 +61,7 @@ function shell() {
   nav.append(box);
   const foot = document.querySelector('.foot');
   foot.innerHTML = `<p>${tr("Free math-thinking practice for Filipino learners from Grade 1 to Grade 6, built on DepEd's MATATAG curriculum. Questions and stories are set in the Philippines. Scene illustrations are AI-generated; Tarsi and all math diagrams are hand-drawn SVG.")}</p>
-  <p>${tr('Adapted from {0} and {1} by ComputingSG · Progress is saved on this device only.', '<a href="https://github.com/computingsg/mathsg" rel="noopener">SG Maths Thinkers</a>', '<a href="https://github.com/computingsg/mathmy" rel="noopener">MY Maths Thinkers</a>')}</p>
+  <p>${tr('Adapted from {0} and {1} by ComputingSG · Progress is saved on this device only.', '<a href="https://computing.sg/mathsg/" rel="noopener">SG Maths Thinkers</a>', '<a href="https://computing.sg/mathmy/" rel="noopener">MY Maths Thinkers</a>')}</p>
   <p>${tr('Other countries: {0}', '<a href="https://computing.sg/aseanmath/">Maths Thinkers around ASEAN</a>')}</p>`;
 }
 shell();
@@ -337,8 +339,8 @@ function renderProgress() {
 // ---------- For parents & teachers (English and Filipino versions) ----------
 // PISA 2025 source: GMA News, 8 September 2026 (cited by name; no link kept here).
 const MATATAG_DOC = 'https://github.com/computingsg/mathph/blob/main/docs/MATATAG-ALIGNMENT.md';
-const ORIGINAL = 'https://github.com/computingsg/mathsg';
-const MY_EDITION = 'https://github.com/computingsg/mathmy';
+const ORIGINAL = 'https://computing.sg/mathsg/';
+const MY_EDITION = 'https://computing.sg/mathmy/';
 const LICENCE = 'https://creativecommons.org/licenses/by-nc-sa/4.0/';
 const ISSUES = 'https://github.com/computingsg/mathph/issues';
 const ABOUT_EN = `

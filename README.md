@@ -2,7 +2,7 @@
 
 Free, interactive math-thinking (higher-order problem solving) practice for Filipino learners from Grade 1 to Grade 6
 (Baitang 1 to 6), mapped to DepEd's MATATAG Mathematics curriculum. In English, with a full **Filipino** toggle on every page.
-**Live site:** https://computingsg.github.io/mathph/ (the home page lists every grade; pick any grade and jump straight to any topic)
+**Live site:** https://computing.sg/mathph/ (the home page lists every grade; pick any grade and jump straight to any topic)
 
 - 🔍 **Let's Explore** (Tuklasin Natin): worked examples revealed one step at a time
 - 💡 **Remember** (Tandaan): the key ideas in a few sentences
