@@ -30,7 +30,7 @@ export function pictograph(rows, { icon = 'child', key = 1, keyText = null, icon
     const y = 4 + i * rh, k = amount / (key || 1), ic = ICON[icons ? icons[i] : icon];
     g += `<rect x="4" y="${y}" width="${W - 8}" height="${rh}" fill="${i % 2 ? '#fff' : '#f3f6fb'}" stroke="${GRID}" stroke-width="1.5"/>` + T(lw - 8, y + rh / 2 + 5, w(name), { size: 14, anchor: 'end' });
     for (let j = 0; j < Math.floor(k); j++) g += `<g transform="translate(${lw + s / 2 + j * s} ${y + rh / 2})">${ic}</g>`;
-    if (k % 1) g += `<svg x="${lw + Math.floor(k) * s}" y="${y}" width="${s / 2}" height="${rh}" viewBox="${-s / 2} ${-rh / 2} ${s / 2} ${rh}">${ic}</svg>`;
+    if (k % 1) g += `<svg aria-hidden="true" x="${lw + Math.floor(k) * s}" y="${y}" width="${s / 2}" height="${rh}" viewBox="${-s / 2} ${-rh / 2} ${s / 2} ${rh}">${ic}</svg>`;
   });
   if (keyText) g += `<g transform="translate(22 ${H - 18})">${ICON[icon]}</g>` + T(40, H - 13, '= ' + w(keyText), { size: 15, anchor: 'start' });
   const W2 = Math.max(W, 230);
