@@ -2,10 +2,10 @@
 //  - The choice is kept in localStorage ('pmt-lang'); ?lang=fil or ?lang=en in the URL sets it once.
 //  - t(english, ...args) returns the Filipino version of a UI string in Filipino mode ({0}, {1} are filled from args).
 //  - Catalog titles and blurbs: i18n/fil/catalog.json (English → Filipino), applied once at startup.
-//  - Topic content: js/i18n/fil/<level>.json (built by tools/i18n/build.mjs), applied to a topic just before it is shown.
+//  - Topic content: js/i18n/fil/topics/<topic id>.json (built by tools/i18n/build.mjs), applied to a topic just before it is shown.
 //    Each entry is "<topicId>|<path>": [hash of the English, Filipino]; a stale or missing entry leaves the English in place.
 //  - Words inside drawings: js/i18n/fil/labels.json (English label → Filipino), applied at the same time by js/labels.js.
-import { labelTopic } from './labels.js?v=20261228b';
+import { labelTopic } from './labels.js?v=20261228c';
 import { walk, hash } from './walk.js';
 
 const KEY = 'pmt-lang';
@@ -121,6 +121,7 @@ export const FIL = {
   'Choose a grade': 'Pumili ng baitang',
   'All grades': 'Lahat ng baitang',
   'Loading…': 'Naglo-load…',
+  'Other countries: {0}': 'Iba pang bansa: {0}',
   'This page did not load. Check the internet connection, then try again.': 'Hindi na-load ang pahinang ito. Tingnan ang koneksiyon sa internet, saka subukan muli.',
   'Try again': 'Subukan muli',
   // lists

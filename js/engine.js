@@ -1,9 +1,9 @@
 import { fmt } from './format.js';
-import { getQ, setQ, noteMiss, noteShown, noteSolved } from './store.js?v=20261228b';
-import { checkBlank, checkQuestion, diagnose, feedback, answerText, answerShow, notSimplest } from './marking.js?v=20261228b';
-import { boxContext, showUnit } from './units.js?v=20261228b';
+import { getQ, setQ, noteMiss, noteShown, noteSolved } from './store.js?v=20261228c';
+import { checkBlank, checkQuestion, diagnose, feedback, answerText, answerShow, notSimplest } from './marking.js?v=20261228c';
+import { boxContext, showUnit } from './units.js?v=20261228c';
 import { leoFace } from './art.js';
-import { t, artLabel, PRAISE, TRY } from './i18n.js?v=20261228b';
+import { t, artLabel, PRAISE, TRY } from './i18n.js?v=20261228c';
 const tr = t; // tag() below has a local `t`
 
 const pick = a => a[Math.floor(Math.random() * a.length)];
