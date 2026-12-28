@@ -306,6 +306,7 @@ export const FIL = {
   'I cannot read {box}. Type just the number, like <b>12</b>, <b>0.5</b> or <b>3/4</b>.': 'Hindi ko mabasa ang {box}. I-type lang ang bilang, gaya ng <b>12</b>, <b>0.5</b> o <b>3/4</b>.',
   'I cannot read that answer. Look at the example under the box.': 'Hindi ko mabasa ang sagot na iyan. Tingnan ang halimbawa sa ilalim ng kahon.',
   'I cannot read {box}. Look at the example under the boxes.': 'Hindi ko mabasa ang {box}. Tingnan ang halimbawa sa ilalim ng mga kahon.',
+  'Slide sideways to see the rest': 'I-slide pakanan para makita ang iba pa',
   'How to type numbers': 'Paano mag-type ng bilang',
   'Type a whole number with digits only. Leave out any comma, point or space you see inside a big number.': 'Mga digit lang ang i-type para sa whole number. Huwag i-type ang kuwit, tuldok o puwang na nakikita mo sa loob ng malaking bilang.',
   'Accepted': 'Tinatanggap',
