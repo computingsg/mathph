@@ -116,6 +116,12 @@ Rules:
   word (not a symbol or letter), add the Filipino word in the JS answer as an array, e.g. `answer: 'left'` becomes
   `answer: ['left', 'kaliwa']`. If the Filipino text keeps the English word (e.g. "even"), nothing is needed.
 
+## Words inside drawings
+The content files draw pictures with `art()` functions, so their labels are not part of `i18n/fil/*.json`. They are in
+`js/i18n/fil/labels.json` (edit it by hand, there is no build step): the English label with every number written as `#`,
+then the Filipino with the same number of `#`, for example `"Tap A: # h": "Gripo A: # h"`. Keep labels short, because
+the drawing was laid out for the English. `node tools/i18n/test.mjs` lists any label that has no entry.
+
 ## 4. Check, then report
 - `node tests.mjs` must print `0 problems` for your files (other helpers may be mid-edit in other files).
 - Run your level's verify scripts (`python3 tools/verify/p1/*.py`; P4 scripts are `tools/verify/unit*.py`) if they

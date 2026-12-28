@@ -1,21 +1,9 @@
-import { t } from './i18n.js?v=20261224d';
+import { t } from './i18n.js?v=20261228a';
 // Progress kept on this device (localStorage, falls back to memory).
 // This site's own key: the sister sites (mathsg, mathmy, ...) share the computing.sg origin and the same topic ids.
 const KEY = 'phmath:v1';
-// Stars earned before this site had its own key are copied over once. The old key is left as it is for the sister sites.
-const OLD_KEY = 'sgctmath:v1', COPIED = 'phmath:copied';
-const NEW_HERE = ['p3L5', 'p5L4', 'W1']; // pages first written for this site: the same id on a sister site is a different page
+// 'sgctmath:v1' is the Singapore site's key. Never copy from it: its stars were earned there, not here.
 let mem = {};
-function copyOldStars() {
-  try {
-    if (localStorage.getItem(COPIED)) return;
-    const old = JSON.parse(localStorage.getItem(OLD_KEY) || '{}');
-    for (const id of NEW_HERE) delete old[id];
-    if (Object.keys(old).length) localStorage.setItem(KEY, JSON.stringify({ ...old, ...JSON.parse(localStorage.getItem(KEY) || '{}') }));
-    localStorage.setItem(COPIED, '1');
-  } catch { /* private mode etc. */ }
-}
-copyOldStars();
 function load() {
   try { const s = localStorage.getItem(KEY); return s ? JSON.parse(s) : {}; } catch { return mem; }
 }

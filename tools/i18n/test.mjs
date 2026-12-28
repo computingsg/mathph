@@ -3,6 +3,7 @@
 //  2. i18n/fil/catalog.json has a Filipino entry for every catalog title and blurb, and no stale ones.
 //  3. Every js/i18n/fil/<level>.json (if built) parses, and each key names a real string of a topic in that level.
 //  4. Every UI string the shell passes to t('…') has a Filipino entry in js/i18n.js.
+//  5. Every word inside a drawing has an entry in js/i18n/fil/labels.json.
 import fs from 'fs';
 import path from 'path';
 import * as W1 from './walk.mjs';
@@ -39,7 +40,7 @@ for (const k of Object.keys(cat)) if (!want.has(k)) console.log(`note: catalog.j
 // 3. built content files
 const dir = ROOT + '/js/i18n/fil';
 let files = 0, keys = 0, stale = 0;
-if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.json'))) {
+if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.json') && f !== 'labels.json')) {
   files++;
   const lv = f.replace(/\.json$/, '');
   let d;
@@ -74,5 +75,28 @@ const { SAY } = await import(ROOT + '/js/marking.js'), { SHOW } = await import(R
 for (const s of [...Object.values(SAY).flat(), ...Object.values(SHOW), 'Warm-up', 'Practice', 'Challenge', '✓ First try!', '✓ Solved with help', '✓ Self-checked', 'Solution opened', 'Not solved yet', 'Self-check', 'Not tried']) if (s) used.add(s);
 for (const s of used) if (!(s in FIL)) fail(`js/i18n.js has no Filipino for t('${s}')`);
 
-console.log(`i18n: ${want.size} catalog strings, ${used.size} UI strings, ${files} content files (${keys} keys, ${stale} stale), ${bad} problems`);
+// 5. words inside drawings: art() results, and drawings written inside texts
+const { labelKey } = await import(ROOT + '/js/labels.js');
+const labels = JSON.parse(fs.readFileSync(dir + '/labels.json', 'utf8'));
+const seenLabels = new Set();
+const hashes = s => (s.match(/#/g) || []).length;
+const drawn = (id, html) => {
+  for (const m of ('>' + html.replace(/<(title|desc|style)[\s\S]*?<\/\1>/g, '') + '<').matchAll(/>([^<>]+)(?=<)/g)) {
+    const k = labelKey(m[1]);
+    if (!/[A-Za-z]{2}/.test(k) || seenLabels.has(k)) continue;
+    seenLabels.add(k);
+    if (!(k in labels)) fail(`labels.json has no Filipino for "${k}" (${id})`);
+    else if (hashes(labels[k]) !== hashes(k)) fail(`labels.json: "${k}" has a different number of # in Filipino`);
+  }
+};
+const drawings = (id, o) => {
+  for (const [k, v] of Object.entries(o)) {
+    if (typeof v === 'function') { if (k === 'art' && !v.length) drawn(id, String(v())); }
+    else if (typeof v === 'string') for (const m of v.matchAll(/<svg[\s\S]*?<\/svg>|<details class="data-table">[\s\S]*?<\/details>/g)) drawn(id, m[0]);
+    else if (v && typeof v === 'object') drawings(id, v);
+  }
+};
+for (const [tid, t] of Object.entries(TOPICS)) drawings(tid, t);
+
+console.log(`i18n: ${want.size} catalog strings, ${used.size} UI strings, ${files} content files (${keys} keys, ${stale} stale), ${seenLabels.size} drawing labels, ${bad} problems`);
 process.exit(bad ? 1 : 0);
