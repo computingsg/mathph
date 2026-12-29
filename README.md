@@ -62,7 +62,7 @@ How the Filipino text gets to the page:
    then
    ```
    node tools/i18n/build.mjs --check i18n/fil/p1-unit1.json   # check one file (markup, numbers, missing keys)
-   node tools/i18n/build.mjs                                   # build js/i18n/fil/p1.json … p6.json
+   node tools/i18n/build.mjs                                   # build js/i18n/fil/topics/<topic id>.json
    ```
    Each built entry is `"<topicId>|<path>": [hash of the English, Filipino]`. Before a topic is shown in Filipino mode,
    the browser fetches that grade's file once, walks the topic with `js/walk.js` (the same walker as
