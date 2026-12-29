@@ -247,7 +247,7 @@
  "p2L5|practice.2.prompt": "Ilang tupi ang nagbibigay ng <b>16</b> patong?",
  "p2L5|practice.2.template": "{0} tupi",
  "p2L5|practice.2.solution.0": "<b>4</b> na tupi.",
- "p2L5|practice.3.prompt": "Ang isang patong ng <b>10</b> papel ay <b>1 mm</b> ang kapal. Ang isang papel ay tiniklop nang <b>7</b> beses. Mas makapal ba o mas manipis ang tiniklop na papel kaysa sa 1 cm (10 mm)? Ibigay ang kapal nito.",
+ "p2L5|practice.3.prompt": "Ang isang patong ng <b>10</b> papel ay <b>1 mm</b> ang kapal. Ang isang papel ay tiniklop nang <b>7</b> beses. Ilang patong ito? Mas makapal ba o mas manipis ang tiniklop na papel kaysa sa 1 cm (10 mm)?",
  "p2L5|practice.3.template": "{0} patong",
  "p2L5|practice.3.hint": "7 tupi = 128 patong. 10 patong = 1 mm.",
  "p2L5|practice.3.solution.0": "7 tupi: <b>128</b> patong.",
